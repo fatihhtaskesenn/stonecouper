@@ -123,9 +123,20 @@ export function ServicesView({
   initialSelectedId?: string | null;
 }) {
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-4 sm:py-6 sm:px-8 lg:px-12 lg:py-8 space-y-14 sm:space-y-20">
+    <div className="mx-auto max-w-[1440px] px-4 pt-1 pb-4 sm:pt-2 sm:pb-6 sm:px-8 lg:px-12 lg:py-8 space-y-14 sm:space-y-20">
       {/* Interactive Editorial Sector Explorer right at the top */}
       <section>
+        {/* Mobile-only compact top brand mark (scrolls naturally with the page) */}
+        <div className="mb-3 flex justify-center lg:hidden">
+          <Link href="/" aria-label="STONE COUPER Ana Sayfa" className="inline-block overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo/stone-couper-logo.png"
+              alt="STONE COUPER"
+              className="h-auto w-[104px] sm:w-[116px] -my-3 object-contain select-none"
+            />
+          </Link>
+        </div>
         <SectorPackages initialSelectedId={initialSelectedId} />
       </section>
 
