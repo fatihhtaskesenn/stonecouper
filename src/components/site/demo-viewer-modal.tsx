@@ -115,7 +115,16 @@ export function DemoViewerModal({
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (
+        (e.ctrlKey || e.metaKey) &&
+        ["c", "u", "s"].includes(e.key.toLowerCase())
+      ) {
+        e.preventDefault();
+      }
     };
     window.addEventListener("keydown", handleKeyDown);
 
@@ -161,11 +170,21 @@ export function DemoViewerModal({
       aria-modal={open ? "true" : undefined}
       aria-hidden={!open}
       aria-label={`${sector} Canlı Demo Önizleme`}
+      onContextMenu={(e) => e.preventDefault()}
+      onCopy={(e) => e.preventDefault()}
+      onCut={(e) => e.preventDefault()}
+      onDragStart={(e) => e.preventDefault()}
+      onAuxClick={(e) => {
+        if (e.button === 1) e.preventDefault();
+      }}
+      onMouseDown={(e) => {
+        if (e.button === 1) e.preventDefault();
+      }}
       onClick={(e) => {
         if (open && e.target === e.currentTarget) onClose();
       }}
       className={cn(
-        "fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#05192D]/55 p-2.5 backdrop-blur-md transition-opacity duration-200 sm:p-4 lg:p-5",
+        "fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#05192D]/55 p-2.5 backdrop-blur-md transition-opacity duration-200 select-none sm:p-4 lg:p-5",
         open
           ? "opacity-100 pointer-events-auto visible"
           : "opacity-0 pointer-events-none invisible"
@@ -300,7 +319,9 @@ export function DemoViewerModal({
                 title={`${sector} Canlı Demo`}
                 onLoad={() => markLoaded(demoUrl)}
                 referrerPolicy="no-referrer"
-                allow="fullscreen; clipboard-write"
+                sandbox="allow-scripts allow-same-origin allow-forms"
+                allow=""
+                draggable={false}
                 style={
                   isDesktop && scale < 1 && scaledIframeWidth && scaledIframeHeight
                     ? {
