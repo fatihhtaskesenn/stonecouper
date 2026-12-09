@@ -1,0 +1,1719 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { toast } from "sonner";
+import {
+  Armchair,
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  Building2,
+  Car,
+  Check,
+  Coffee,
+  Dumbbell,
+  Eye,
+  Flower2,
+  GraduationCap,
+  HeartHandshake,
+  Link2,
+  PawPrint,
+  Refrigerator,
+  Scale,
+  Scissors,
+  Search,
+  Shirt,
+  ShoppingBag,
+  Sparkles,
+  Utensils,
+  Wrench,
+  X,
+} from "lucide-react";
+import { cn } from "@/lib/utils/cn";
+import { DemoViewerModal } from "@/components/site/demo-viewer-modal";
+
+function ToothIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.85}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M7.5 3.5C5.2 3.5 3.5 5.4 3.5 8c0 2.5 1 4.6 1.7 7 .6 2.1 1.1 5.5 2.5 5.5 1.1 0 1.6-2 2.4-3.7.4-.8 1.1-1.3 1.9-1.3s1.5.5 1.9 1.3c.8 1.7 1.3 3.7 2.4 3.7 1.4 0 1.9-3.4 2.5-5.5.7-2.4 1.7-4.5 1.7-7 0-2.6-1.7-4.5-4-4.5-1.5 0-2.6.6-3.5 1.2-.6.4-1.4.4-2 0-.9-.6-2-1.2-3.5-1.2Z" />
+      <path d="M8.5 7.5c.8.6 1.8.9 3.5.9" />
+    </svg>
+  );
+}
+
+interface SectorPackage {
+  id: string;
+  sector: string;
+  tagline: string;
+  summary: string;
+  vitrin: string;
+  operasyon: string;
+  muhasebe: string;
+  modules: string[];
+  icon: React.ComponentType<{ className?: string }>;
+  emblemStyle: string;
+  demoUrl?: string;
+}
+
+const SECTOR_PACKAGES: SectorPackage[] = [
+  {
+    id: "giyim",
+    sector: "Giyim Mağazaları",
+    tagline: "E-Ticaret + Pazaryeri + Stok & Ciro",
+    icon: Shirt,
+    emblemStyle: "from-sky-50 to-indigo-100 text-indigo-700 border-indigo-200/80",
+    summary:
+      "Kendi markanıza ait komisyonsuz online mağazanızdan satış yaparken Trendyol ve Hepsiburada mağazalarınızı da aynı panelden yönetin. Bir ürün mağazanızda veya pazaryerinde satıldığında tüm kanallardaki beden ve renk stoğu saniyeler içinde güncellenir; gün sonunda gerçek kârınızı net olarak görürsünüz.",
+    vitrin:
+      "Size özel tasarlanmış e-ticaret sitesi, beden/renk/kalıp filtreleri, kombin önerileri, favori listeleri ve iyzico/PayTR sanal POS ödeme altyapısı.",
+    operasyon:
+      "Trendyol & Hepsiburada çift yönlü ürün, fiyat ve stok senkronizasyonu; tek tıkla kargo barkodu oluşturma ve iade/değişim süreci yönetimi.",
+    muhasebe:
+      "Pazaryeri komisyon ve kargo kesintileri düşüldükten sonra kalan net kâr hesabı, günlük/aylık ciro grafikleri, tedarikçi borç-alacak ve ön muhasebe takibi.",
+    modules: [
+      "Trendyol & Hepsiburada Entegrasyonu",
+      "Beden & Renk Varyant Matrisi",
+      "Otomatik Kargo & İade Takibi",
+      "Net Kâr & Ön Muhasebe",
+    ],
+  },
+  {
+    id: "abiyeci-gelinlik",
+    sector: "Abiyeciler & Gelinlikçiler",
+    tagline: "Koleksiyon + Prova Randevu + Kapora & Ciro",
+    icon: ShoppingBag,
+    emblemStyle: "from-amber-50 to-rose-100 text-rose-700 border-rose-200/80",
+    summary:
+      "Özel dikim, kiralama ve satış süreçlerinin yoğun olduğu abiye ve gelinlik mağazaları için tasarlandı. Müşterileriniz koleksiyonunuzu inceleyip prova randevusu alırken, siz arka planda terzi tadilat aşamalarını, kiralama tarih çakışmalarını ve kapora/taksit ödemelerini eksiksiz takip edersiniz.",
+    vitrin:
+      "Yüksek çözünürlüklü koleksiyon vitrini, model/kesim filtreleri, online satış ve tarih seçmeli VIP prova randevusu ekranı.",
+    operasyon:
+      "Model ve beden bazlı kiralama takvimi (aynı tarihe çift kiralama engeli), terzi ölçü ve tadilat aşama takibi, SMS ile prova hatırlatma.",
+    muhasebe:
+      "Sözleşme bazlı kapora, kalan bakiye ve taksit planı takibi; kiralama/satış gelirleri, terzi/kumaş giderleri ve aylık net ciro muhasebesi.",
+    modules: [
+      "Çakışmasız Kiralama Takvimi",
+      "Terzi & Tadilat Aşama Takibi",
+      "Kapora & Taksit Planı",
+      "VIP Prova Randevu Sistemi",
+    ],
+  },
+  {
+    id: "kuaforler",
+    sector: "Kuaförler",
+    tagline: "Vitrin + Randevu + Kasa & Prim",
+    icon: Scissors,
+    emblemStyle: "from-slate-50 to-slate-200 text-slate-800 border-slate-300/80",
+    summary:
+      "Marka imajınızı güçlendiren şık web sitenizin arkasında salonunuzun tüm işleyişini dijitalleştirin. Müşterileriniz istediği uzmanı ve işlemi seçerek randevu oluştururken, siz koltuk doluluğunu, kullanılan boya/bakım stoğunu, personel primlerini ve günlük kasa cirosunu anlık izlersiniz.",
+    vitrin:
+      "Salona özel kurumsal vitrin, işlem kataloğu, öncesi/sonrası galerisi ve 7/24 çalışan online randevu akışı.",
+    operasyon:
+      "Personel bazlı çalışma saatleri ve mola yönetimi, müşteri işlem geçmişi (boya formülü/tercih notları), bakım ürünü stok ve satış takibi.",
+    muhasebe:
+      "Günlük nakit/kart kasa kapanışı, işlem ve ürün satışından doğan personel prim hesaplaması, salon giderleri ve aylık ciro analizi.",
+    modules: [
+      "Personel Seçmeli Online Randevu",
+      "Müşteri Boya & İşlem Geçmişi",
+      "Otomatik Personel Prim Hesabı",
+      "Gün Sonu Kasa & Ciro Raporu",
+    ],
+  },
+  {
+    id: "dis-hekimi",
+    sector: "Diş Hekimleri & Klinikler",
+    tagline: "Klinik Vitrini + Hasta Takibi + Cari & Ciro",
+    icon: ToothIcon,
+    emblemStyle: "from-cyan-50 to-sky-100 text-sky-700 border-sky-200/80",
+    summary:
+      "Hastalara güven veren modern klinik web sitesinin arkasında hekim, koltuk ve tedavi planlamasını tek merkezden yönetin. Hasta kartları, röntgen/tedavi notları, implant ve sarf malzeme stokları ile taksitli hasta cari hesapları tek panelde birleşir.",
+    vitrin:
+      "Tedavi branşlarını ve hekim kadrosunu tanıtan kurumsal klinik sitesi, çoklu dil seçeneği ve online muayene randevu formu.",
+    operasyon:
+      "Hekim ve ünit (koltuk) bazlı randevu takvimi, dijital anamnez ve tedavi planı arşivi, implant/sarf malzeme kritik stok uyarıları.",
+    muhasebe:
+      "Hasta bazlı tedavi fiyatlandırma, parçalı/taksitli tahsilat ve gecikme takibi, hekim hakedişleri ve klinik gelir-gider muhasebesi.",
+    modules: [
+      "Hekim & Ünit Randevu Takvimi",
+      "Dijital Hasta & Tedavi Arşivi",
+      "İmplant & Malzeme Stok Kontrolü",
+      "Hasta Cari & Taksit Muhasebesi",
+    ],
+  },
+  {
+    id: "guzellik-salonlari",
+    sector: "Güzellik Salonları",
+    tagline: "Seans & Paket Takibi + E-Ticaret + Ciro",
+    icon: Sparkles,
+    emblemStyle: "from-fuchsia-50 to-pink-100 text-pink-700 border-pink-200/80",
+    summary:
+      "Paket satışların ve cihaz randevularının yoğun olduğu güzellik merkezleri için özel geliştirildi. Müşterinin kaç seansı kaldığını, hangi odada hangi cihazın dolu olduğunu ve kozmetik mağaza satışlarınızı tek ekrandan hatasız yönetin.",
+    vitrin:
+      "Bakım protokollerini anlatan şık salon vitrini, online randevu ve cilt/bakım ürünleri için entegre e-ticaret mağazası.",
+    operasyon:
+      "Paket satışı ve otomatik seans düşümü, oda/cihaz/uzman çakışma kontrolü, kozmetik ürün stok ve son kullanma tarihi takibi.",
+    muhasebe:
+      "Taksitli paket tahsilatları, yaklaşan ödeme hatırlatmaları, uzman primleri ve hizmet + ürün satışlarının birleşik ciro muhasebesi.",
+    modules: [
+      "Paket & Kalan Seans Takibi",
+      "Oda & Cihaz Çakışma Kontrolü",
+      "Kozmetik E-Ticaret Modülü",
+      "Taksitli Tahsilat & Prim Yönetimi",
+    ],
+  },
+  {
+    id: "psikologlar",
+    sector: "Psikologlar & Danışmanlık",
+    tagline: "Kurumsal Profil + Seans Takvimi + Gelir Takibi",
+    icon: HeartHandshake,
+    emblemStyle: "from-emerald-50 to-teal-100 text-teal-700 border-teal-200/80",
+    summary:
+      "Danışanlara güven veren sade ve huzurlu bir dijital varlık oluştururken seans planlama, online görüşme bağlantıları, şifreli seans notları ve faturalandırma süreçlerinizi düzenli bir sistemle yürütün.",
+    vitrin:
+      "Uzmanlık alanları, özgeçmiş, bilgilendirici yazılar ve danışanın uygun saat seçebildiği online/yüz yüze seans randevu sayfası.",
+    operasyon:
+      "Seans takvimi, otomatik seans hatırlatma ve iptal/erteleme kuralları, yüksek gizlilik standartlı şifreli danışan dosya ve not arşivi.",
+    muhasebe:
+      "Seans bazlı tahsilat ve ödeme linki takibi, aylık kesilen fatura kayıtları, ofis/kira giderleri ve net gelir muhasebesi.",
+    modules: [
+      "Online & Ofis Seans Planlama",
+      "Şifreli Danışan Not Arşivi",
+      "Otomatik Seans Hatırlatma",
+      "Seans Geliri & Fatura Takibi",
+    ],
+  },
+  {
+    id: "cicekciler",
+    sector: "Çiçekçiler",
+    tagline: "Hızlı Sipariş + Pazaryeri + Kurye & Ciro",
+    icon: Flower2,
+    emblemStyle: "from-rose-50 to-pink-100 text-rose-600 border-rose-200/80",
+    summary:
+      "Sevgililer Günü, Anneler Günü gibi yoğun dönemlerde bile siparişleri karıştırmadan yönetin. Kendi sitenizden ve pazaryerlerinden gelen tüm siparişler, not kartı metinleri, teslimat saat dilimleri ve kurye rotaları tek ekranda toplanır.",
+    vitrin:
+      "Teslimat bölgesi ve saat seçimi sunan, not kartı yazılabilen hızlı e-ticaret vitrini ve tek tıkla ödeme.",
+    operasyon:
+      "Pazaryeri siparişlerinin tek panele düşmesi, buket/aranjman reçete stok ve fire takibi, kurye zimmet ve teslim edildi bildirimi.",
+    muhasebe:
+      "Özel gün ve normal gün ciro karşılaştırmaları, çiçek alım maliyetleri, kurye giderleri ve günlük net kâr muhasebesi.",
+    modules: [
+      "Saat Dilimli & Not Kartlı Sipariş",
+      "Pazaryeri Sipariş Birleştirme",
+      "Buket Stok & Fire Kontrolü",
+      "Kurye Dağıtım & Ciro Takibi",
+    ],
+  },
+  {
+    id: "kafeler",
+    sector: "Kafeler",
+    tagline: "QR Menü + Adisyon + Reçete Stok & Kasa",
+    icon: Coffee,
+    emblemStyle: "from-amber-50 to-orange-100 text-amber-800 border-amber-200/80",
+    summary:
+      "Masanızda şık ve hızlı açılan QR menü, kasada ve mutfakta hatasız adisyon takibi. Satılan her kahve veya tatlıda reçetesindeki süt, çekirdek ve şurup miktarı stoktan otomatik düşer; vardiya sonunda kasa açıklarını sıfıra indirirsiniz.",
+    vitrin:
+      "Anlık fiyat ve ürün güncellemesi yapılabilen, fotoğraflı, alerjen bilgili ve kampanyalı dijital QR menü.",
+    operasyon:
+      "Masa, gel-al ve paket adisyon yönetimi; mutfak/bar yazıcı entegrasyonu; reçete bazlı otomatik hammadde stok düşümü.",
+    muhasebe:
+      "Vardiya bazlı nakit/POS kasa sayımı, ürün reçete maliyeti üzerinden gerçek brüt kâr analizi ve günlük ciro muhasebesi.",
+    modules: [
+      "Anlık Güncellenen QR Menü",
+      "Masa & Bar Adisyon Sistemi",
+      "Reçete Bazlı Stok Düşümü",
+      "Vardiya Kasa & Maliyet Analizi",
+    ],
+  },
+  {
+    id: "yemekciler",
+    sector: "Restoranlar & Yemekçiler",
+    tagline: "Komisyonsuz Sipariş + Yemek Platformları + Ciro",
+    icon: Utensils,
+    emblemStyle: "from-orange-50 to-red-100 text-red-700 border-red-200/80",
+    summary:
+      "Yüksek platform komisyonlarına alternatif kendi online sipariş sitenizi kurarken Trendyol Yemek, Getir ve Yemeksepeti siparişlerini tek mutfak ekranında birleştirin. Tüm kanalların net cirosunu ve kurye hesaplaşmasını tek panelden takip edin.",
+    vitrin:
+      "Komisyonsuz kendi web/mobil sipariş siteniz, mahalle/bölge bazlı minimum sepet tutarı ve canlı sipariş takibi.",
+    operasyon:
+      "Tüm yemek platformu siparişlerinin tek mutfak ekranına ve fiş yazıcıya düşmesi, kritik malzeme stok ve porsiyon takibi.",
+    muhasebe:
+      "Platform komisyon kesintileri sonrası elinize geçen net ciro raporu, kurye günlük hesaplaşması, tedarikçi faturaları ve kasa muhasebesi.",
+    modules: [
+      "Komisyonsuz Web Sipariş Sitesi",
+      "Platform Siparişleri Tek Ekranda",
+      "Mutfak Akışı & Stok Uyarıları",
+      "Kesinti Sonrası Net Ciro Hesabı",
+    ],
+  },
+  {
+    id: "kitapcilar",
+    sector: "Kitapçılar & Kırtasiyeler",
+    tagline: "ISBN Stok + E-Ticaret + Pazaryeri & Fatura",
+    icon: BookOpen,
+    emblemStyle: "from-yellow-50 to-amber-100 text-amber-700 border-amber-200/80",
+    summary:
+      "On binlerce kitap ve kırtasiye ürününü ISBN/barkod okutarak saniyeler içinde sisteme ekleyin. Kendi online mağazanızda ve pazaryerlerinde eş zamanlı satış yaparken raf konumlarını, yayınevi iskontolarını ve KDV muhasebenizi kolayca yönetin.",
+    vitrin:
+      "Yazar, yayınevi, tür ve ISBN aramalı hızlı e-ticaret vitrini; çoklu kitap setleri ve kampanya kurguları.",
+    operasyon:
+      "Barkod/ISBN ile toplu ürün ve stok girişi, raf/depo adresleme, kendi siteniz ve pazaryerleri arasında anlık stok senkronizasyonu.",
+    muhasebe:
+      "Kitap (%0 KDV) ve kırtasiye (%10/%20 KDV) ayrışımlı fatura ve ön muhasebe, yayınevi cari hesapları ve günlük ciro takibi.",
+    modules: [
+      "ISBN & Barkodlu Hızlı Stok",
+      "Pazaryeri Eş Zamanlı Satış",
+      "Yazar & Yayınevi Filtreli Vitrin",
+      "KDV Ayrışımlı Ön Muhasebe",
+    ],
+  },
+  {
+    id: "emlakcilar",
+    sector: "Emlakçılar & Gayrimenkul",
+    tagline: "İlan Vitrini + Talep CRM + Komisyon & Ciro",
+    icon: Building2,
+    emblemStyle: "from-blue-50 to-slate-200 text-blue-800 border-blue-200/80",
+    summary:
+      "Portföyünüzü prestijli biçimde sergileyen haritalı web sitesinin arkasında alıcı ve satıcı taleplerini otomatik eşleştiren bir CRM çalışır. Danışmanlarınızın gösterim randevularını, kapora süreçlerini ve ofis komisyon paylaşımlarını şeffaf biçimde yönetin.",
+    vitrin:
+      "İnteraktif haritalı, detaylı filtreli ve sanal tur/video destekli kurumsal emlak portföy sitesi.",
+    operasyon:
+      "Alıcı bütçe ve konum kriterlerine göre otomatik portföy eşleştirme CRM'i, danışman yer gösterim takvimi ve yetki belgesi takibi.",
+    muhasebe:
+      "Satış/kiralama komisyon hesaplamaları, danışman-ofis pay oranları, kapora kayıtları ve aylık ofis ciro muhasebesi.",
+    modules: [
+      "Haritalı & Filtreli İlan Vitrini",
+      "Otomatik Talep Eşleştirme CRM",
+      "Yer Gösterim & Yetki Takibi",
+      "Danışman Komisyon & Ofis Cirosu",
+    ],
+  },
+  {
+    id: "dershaneler",
+    sector: "Dershaneler & Eğitim Kurumları",
+    tagline: "Kurumsal Site + Öğrenci Portalı + Taksit & Ciro",
+    icon: GraduationCap,
+    emblemStyle: "from-violet-50 to-indigo-100 text-violet-700 border-violet-200/80",
+    summary:
+      "Veli ve öğrencilere güven veren kurumsal tanıtım sitesinin arkasında kurumunuzun tüm akademik ve finansal yönetimini toplayın. Yoklama, deneme sınavı analizleri ve kitap dağıtımından öğrenci taksit ve öğretmen hakediş muhasebesine kadar her şey tek panelde.",
+    vitrin:
+      "Eğitim programları, derece yapan öğrenciler galerisi ve online bursluluk sınavı / ön kayıt başvuru sayfası.",
+    operasyon:
+      "Öğrenci, veli ve öğretmen giriş portalları; SMS'li yoklama takibi, deneme sınavı puan/sıralama analizi ve kitap/materyal stok dağıtımı.",
+    muhasebe:
+      "Öğrenci bazlı taksit planı oluşturma, geciken taksit uyarıları, öğretmen ders saati hakedişleri ve kurum ciro muhasebesi.",
+    modules: [
+      "Veli & Öğrenci Takip Portalı",
+      "Yoklama & Sınav Analiz Sistemi",
+      "Kitap & Materyal Stok Kontrolü",
+      "Taksit Planı & Kurum Cirosu",
+    ],
+    demoUrl: "https://dershane-umber.vercel.app/",
+  },
+  {
+    id: "oto-galeri",
+    sector: "Oto Galeriler & Rent a Car",
+    tagline: "Araç Vitrini + Kiralama Takvimi + Kâr-Zarar",
+    icon: Car,
+    emblemStyle: "from-slate-100 to-zinc-200 text-zinc-800 border-zinc-300/80",
+    summary:
+      "Araç portföyünüzü ekspertiz detaylarıyla sergileyen web sitenizin yanında filo kiralama takvimi, sigorta/muayene/bakım hatırlatmaları ve her aracın alış-masraf-satış net kârını hesaplayan kapsamlı otomotiv yönetim sistemi.",
+    vitrin:
+      "Ekspertiz şemalı araç vitrini, taksit/kredi hesaplayıcı ve rent a car için tarih seçmeli online rezervasyon ekranı.",
+    operasyon:
+      "Çakışmasız araç kiralama takvimi, kilometre, bakım, kasko ve muayene günü uyarıları; dijital müşteri sözleşme ve ehliyet arşivi.",
+    muhasebe:
+      "Araç bazlı alış, ekspertiz, boya/bakım masrafı ve satış sonrası net kâr-zarar hesabı; günlük kiralama ciro ve tahsilat takibi.",
+    modules: [
+      "Ekspertizli Vitrin & Rezervasyon",
+      "Filo Bakım & Muayene Uyarıları",
+      "Sözleşme & Evrak Arşivi",
+      "Araç Bazlı Net Kâr-Zarar",
+    ],
+  },
+  {
+    id: "veteriner",
+    sector: "Veteriner Klinikleri",
+    tagline: "Aşı Takibi + Petshop E-Ticaret + Klinik Ciro",
+    icon: PawPrint,
+    emblemStyle: "from-lime-50 to-emerald-100 text-emerald-700 border-emerald-200/80",
+    summary:
+      "Evcil hayvan sahiplerinin online randevu alıp mama/ürün siparişi verebildiği klinik web sitesi; arka planda ise yaklaşan aşıları otomatik hatırlatan hasta takip sistemi, ilaç/mama stoğu ve klinik ciro muhasebesi.",
+    vitrin:
+      "Klinik hizmetleri, acil iletişim, online muayene randevusu ve entegre petshop e-ticaret mağazası.",
+    operasyon:
+      "Pet kimlik ve tedavi geçmişi arşivi, aşı/parazit zamanı gelince otomatik SMS/WhatsApp hatırlatma, mama ve ilaç son kullanma stoğu.",
+    muhasebe:
+      "Muayene, operasyon ve petshop ürün satışlarının tek kasada toplanması; hasta cari hesapları ve klinik gelir-gider muhasebesi.",
+    modules: [
+      "Otomatik Aşı & Kontrol Hatırlatma",
+      "Pet Kimlik & Tedavi Arşivi",
+      "Mama/İlaç Stok & Petshop Satışı",
+      "Birleşik Kasa & Klinik Cirosu",
+    ],
+  },
+  {
+    id: "spor-salonlari",
+    sector: "Spor & Pilates Stüdyoları",
+    tagline: "Ders Rezervasyon + Üyelik + Abonelik Ciro",
+    icon: Dumbbell,
+    emblemStyle: "from-sky-50 to-cyan-100 text-cyan-800 border-cyan-200/80",
+    summary:
+      "Üyelerinizin grup derslerine veya birebir (PT) seanslara kolayca rezervasyon yaptığı modern stüdyo sistemi. QR ile turnike/kapı girişi, üyelik dondurma/yenileme takibi, eğitmen ders ücretleri ve aylık abonelik cirosu tek panelde.",
+    vitrin:
+      "Stüdyo ve eğitmen tanıtımı, haftalık ders programı ve online deneme dersi / üyelik başvuru sayfası.",
+    operasyon:
+      "Kontenjanlı grup dersi ve PT rezervasyonu, QR kodlu giriş ve kalan ders/gün kontrolü, supplement ve spor ekipmanı stok takibi.",
+    muhasebe:
+      "Üyelik yenileme ve taksit takibi, eğitmen ders başı hakediş hesaplaması ve aylık abonelik/ürün cirosu muhasebesi.",
+    modules: [
+      "Kontenjanlı Ders Rezervasyonu",
+      "QR Giriş & Üyelik Süre Takibi",
+      "Eğitmen Hakediş Hesaplama",
+      "Abonelik & Ekipman Cirosu",
+    ],
+  },
+  {
+    id: "teknisyenler",
+    sector: "Teknisyenler & Teknik Servisler",
+    tagline: "Arıza Kaydı + Yedek Parça Stoğu + Servis Cirosu",
+    icon: Wrench,
+    emblemStyle: "from-slate-100 to-blue-100 text-slate-800 border-slate-300/80",
+    summary:
+      "Kombi, klima, beyaz eşya, elektronik ve saha teknik servisleri için uçtan uca servis yönetim sistemi. Müşterileriniz web sitenizden arıza kaydı oluşturup servis durumunu takip eder; ekibiniz ise saha rotası, yedek parça stoğu ve tahsilatlarını tek panelden yönetir.",
+    vitrin:
+      "Hizmet bölgeleri, online arıza/bakım talep formu ve müşterinin SMS/kod ile cihaz veya servis durumunu anlık sorgulayabildiği vitrin.",
+    operasyon:
+      "Teknisyen bazlı saha iş emri atama, cihaz marka/seri no ve garanti geçmişi arşivi, araç/depo yedek parça stoğu ve periyodik bakım hatırlatmaları.",
+    muhasebe:
+      "İşçilik + parça kalemli servis fişi kesimi, sahada nakit/POS/IBAN tahsilat kaydı, teknisyen primleri ve günlük/aylık servis ciro muhasebesi.",
+    modules: [
+      "Online Arıza Kaydı & Durum Sorgulama",
+      "Saha Ekip & İş Emri Yönetimi",
+      "Yedek Parça & Araç Stok Takibi",
+      "Servis Fişi, Prim & Ciro Muhasebesi",
+    ],
+  },
+  {
+    id: "beyaz-esya",
+    sector: "Beyaz Eşya Satıcıları",
+    tagline: "E-Ticaret + Seri No & Garanti + Taksit & Ciro",
+    icon: Refrigerator,
+    emblemStyle: "from-sky-50 to-indigo-100 text-sky-800 border-sky-200/80",
+    summary:
+      "Buzdolabı, çamaşır makinesi ve küçük ev aletleri satan mağazalar ve bayiler için kendi e-ticaret sitenizi, pazaryerlerinizi, depo/sevkiyat sürecinizi ve taksitli müşteri hesaplarınızı tek merkezde birleştiren sistem.",
+    vitrin:
+      "Enerji sınıfı ve teknik özellik karşılaştırmalı ürün kataloğu, kendi sitenizden komisyonsuz satış ve kurulum/teslimat günü seçimi.",
+    operasyon:
+      "Trendyol, Hepsiburada ve mağaza stoklarının anlık senkronizasyonu; ürün seri numarası/garanti kaydı, depo ve nakliye sevkiyat planlaması.",
+    muhasebe:
+      "Elden taksit, senet ve kredi kartı tahsilat takibi; marka/tedarikçi cari hesapları, bayi primleri ve ürün bazlı net kâr-ciro muhasebesi.",
+    modules: [
+      "Katalog, E-Ticaret & Pazaryeri Senkronu",
+      "Seri No, Garanti & Sevkiyat Takibi",
+      "Taksitli Satış & Müşteri Cari Hesabı",
+      "Bayi Kasa, Tedarikçi & Ciro Muhasebesi",
+    ],
+  },
+  {
+    id: "mobilyacilar",
+    sector: "Mobilyacılar & Mobilya Mağazaları",
+    tagline: "Showroom & E-Ticaret + Üretim/Teslimat + Taksit",
+    icon: Armchair,
+    emblemStyle: "from-amber-50 to-stone-200 text-amber-900 border-amber-200/80",
+    summary:
+      "Koltuk takımı, yatak odası ve özel ölçü mobilya üreten/satan mağazalar için kumaş ve renk seçenekli dijital showroom, siparişten atölye üretimine ve ev teslimatına kadar tüm süreci yöneten bütünleşik sistem.",
+    vitrin:
+      "Kumaş, ahşap tonu ve ölçü seçenekli şık showroom/e-ticaret sitesi, takım-parça kombinasyonu ve online teklif/randevu ekranı.",
+    operasyon:
+      "Özel ölçü sipariş fişleri, atölye/tedarikçi üretim aşama takibi, kumaş/hammadde stoğu ve montaj ekibi teslimat takvimi.",
+    muhasebe:
+      "Kapora/peşinat, ara ödeme ve taksit/senet planı takibi; sipariş bazlı hammadde-işçilik maliyeti, nakliye giderleri ve net mağaza cirosu.",
+    modules: [
+      "Kumaş & Ölçü Varyantlı Dijital Showroom",
+      "Atölye Üretim & Teslimat/Montaj Takvimi",
+      "Kapora, Senet & Taksit Planı Takibi",
+      "Sipariş Maliyet & Mağaza Ciro Muhasebesi",
+    ],
+  },
+  {
+    id: "avukatlar",
+    sector: "Avukatlar & Hukuk Büroları",
+    tagline: "Kurumsal Vitrin + Dava & Müvekkil Takibi + Cari",
+    icon: Scale,
+    emblemStyle: "from-stone-100 to-amber-100 text-stone-800 border-stone-300/80",
+    summary:
+      "Hukuk büronuza güven veren kurumsal web sitesinin arkasında tüm dava dosyalarını, duruşma takvimini ve müvekkil süreçlerini dijitalleştirin. Dava aşamaları, yasal süre uyarıları, avans/masraf kalemleri ve vekalet ücreti tahsilatları tek güvenli panelde toplanır.",
+    vitrin:
+      "Uzmanlık alanları, hukuk makaleleri, ekip tanıtımı ve müvekkillerin ön görüşme/danışmanlık randevusu oluşturabildiği kurumsal büro sitesi.",
+    operasyon:
+      "Müvekkil bazlı dava ve icra dosyası arşivi, duruşma ve kesin süre hatırlatma takvimi, evrak paylaşımı ve şifreli müvekkil dosya takip ekranı.",
+    muhasebe:
+      "Vekalet ücreti ve taksit planı takibi, dava harç/masraf ve müvekkil avans hesabı, ortak/avukat hakedişleri ile büro gelir-gider muhasebesi.",
+    modules: [
+      "Dava, İcra & Evrak Dosya Arşivi",
+      "Duruşma & Yasal Süre Hatırlatmaları",
+      "Müvekkil Bilgi & Randevu Portalı",
+      "Vekalet Ücreti, Masraf & Büro Cari",
+    ],
+  },
+];
+
+interface GroundBreakWord {
+  text: string;
+  className?: string;
+}
+
+function GroundBreakWords({
+  words,
+  reduceMotion,
+  delayBase = 0,
+}: {
+  words: GroundBreakWord[];
+  reduceMotion: boolean | null;
+  delayBase?: number;
+}) {
+  return (
+    <>
+      {words.map((word, idx) => (
+        <span
+          key={`${word.text}-${idx}`}
+          className="inline-block overflow-hidden align-bottom mr-[0.26em] pb-[0.06em]"
+        >
+          <motion.span
+            initial={
+              reduceMotion
+                ? false
+                : { y: "120%", rotateX: 28, skewY: 5, opacity: 0 }
+            }
+            animate={{ y: "0%", rotateX: 0, skewY: 0, opacity: 1 }}
+            transition={
+              reduceMotion
+                ? { duration: 0 }
+                : {
+                    duration: 0.55,
+                    delay: delayBase + idx * 0.04,
+                    ease: [0.16, 1, 0.3, 1],
+                  }
+            }
+            className={cn("inline-block will-change-transform origin-bottom", word.className)}
+          >
+            {word.text}
+          </motion.span>
+        </span>
+      ))}
+    </>
+  );
+}
+
+const SECTOR_KEYWORDS: Record<string, string[]> = {
+  giyim: ["tekstil", "butik", "kiyafet", "elbise", "ayakkabi", "moda", "konfeksiyon", "trendyol", "hepsiburada", "eticaret", "magaza"],
+  "abiyeci-gelinlik": ["abiye", "gelinlik", "nisanlik", "kinalik", "modaevi", "terzi", "dikim", "prova", "kiralama"],
+  kuaforler: ["kuafor", "berber", "sac", "sakal", "tras", "tiras", "boya", "fon", "salon", "kadin", "erkek", "bakim"],
+  "dis-hekimi": ["dis", "disci", "klinik", "implant", "ortodonti", "poliklinik", "doktor", "hekim", "saglik"],
+  "guzellik-salonlari": ["guzellik", "lazer", "epilasyon", "cilt", "estetik", "tirnak", "manikur", "protez", "bakim"],
+  psikologlar: ["psikolog", "psikoloji", "terapi", "terapist", "danisman", "danismanlik", "seans", "aile"],
+  cicekciler: ["cicek", "cicekci", "buket", "aranjman", "peyzaj", "bitki", "hediye"],
+  kafeler: ["kafe", "cafe", "kahve", "pastane", "tatli", "firin", "bistro", "cay", "qr", "menu"],
+  yemekciler: ["restoran", "lokanta", "yemek", "yemekci", "kebap", "doner", "pizza", "burger", "mutfak", "catering"],
+  kitapcilar: ["kitap", "kitapci", "kirtasiye", "yayinevi", "sahaf", "defter", "kalem", "isbn"],
+  emlakcilar: ["emlak", "emlakci", "gayrimenkul", "daire", "konut", "arsa", "kiralik", "satilik"],
+  dershaneler: ["dershane", "kurs", "egitim", "okul", "etut", "sinav", "ogrenci", "akademi"],
+  "oto-galeri": ["oto", "galeri", "arac", "araba", "otomobil", "rent", "kiralama", "ekspertiz"],
+  veteriner: ["veteriner", "pet", "petshop", "kedi", "kopek", "hayvan", "mama", "asi"],
+  "spor-salonlari": ["spor", "fitness", "gym", "pilates", "yoga", "salon", "antrenor", "crossfit"],
+  teknisyenler: ["teknisyen", "teknik", "servis", "tamir", "tamirci", "kombi", "klima", "elektronik", "ariza", "bakim", "usta", "elektrik", "tesisat"],
+  "beyaz-esya": ["beyaz", "esya", "buzdolabi", "camasir", "bulasik", "firin", "televizyon", "tv", "ankastre", "bayi", "spot", "elektronik", "ev aletleri"],
+  mobilyacilar: ["mobilya", "mobilyaci", "koltuk", "kanepe", "yatak", "dolap", "masa", "sandalye", "showroom", "dekorasyon", "marangoz", "doseme"],
+  avukatlar: ["avukat", "hukuk", "buro", "dava", "icra", "muvekkil", "durusma", "arabulucu", "danismanlik", "mahkeme", "noter"],
+};
+
+function normalizeTr(text: string): string {
+  return text
+    .toLocaleLowerCase("tr-TR")
+    .replace(/ğ/g, "g")
+    .replace(/ü/g, "u")
+    .replace(/ş/g, "s")
+    .replace(/ı/g, "i")
+    .replace(/ö/g, "o")
+    .replace(/ç/g, "c")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function levenshtein(a: string, b: string): number {
+  if (a === b) return 0;
+  if (!a.length) return b.length;
+  if (!b.length) return a.length;
+  const dp = Array.from({ length: a.length + 1 }, () => new Array<number>(b.length + 1).fill(0));
+  for (let i = 0; i <= a.length; i++) dp[i][0] = i;
+  for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+    }
+  }
+  return dp[a.length][b.length];
+}
+
+function scoreSectorMatch(pkg: SectorPackage, rawQuery: string): { score: number; exact: boolean } {
+  const q = normalizeTr(rawQuery);
+  if (!q) return { score: 1, exact: true };
+
+  const titleNorm = normalizeTr(pkg.sector);
+  const taglineNorm = normalizeTr(pkg.tagline);
+  const keywords = SECTOR_KEYWORDS[pkg.id] ?? [];
+
+  if (titleNorm.includes(q)) return { score: 1, exact: true };
+  if (taglineNorm.includes(q)) return { score: 0.9, exact: true };
+  if (keywords.some((kw) => kw.includes(q) || q.includes(kw))) {
+    return { score: 0.85, exact: false };
+  }
+
+  const qTokens = q.split(" ").filter((t) => t.length >= 2);
+  const targetTokens = [...titleNorm.split(" "), ...taglineNorm.split(" "), ...keywords].filter(
+    (t) => t.length >= 2
+  );
+
+  let bestScore = 0;
+  for (const qt of qTokens) {
+    for (const tt of targetTokens) {
+      if (tt.startsWith(qt) || qt.startsWith(tt)) {
+        bestScore = Math.max(bestScore, 0.8);
+      } else {
+        const dist = levenshtein(qt, tt);
+        const sim = 1 - dist / Math.max(qt.length, tt.length);
+        if (sim > bestScore) bestScore = sim;
+      }
+    }
+  }
+
+  return { score: bestScore, exact: false };
+}
+
+export function SectorPackages({
+  initialSelectedId = null,
+}: {
+  initialSelectedId?: string | null;
+} = {}) {
+  const validInitial =
+    initialSelectedId && SECTOR_PACKAGES.some((p) => p.id === initialSelectedId)
+      ? initialSelectedId
+      : null;
+
+  const [selectedId, setSelectedId] = React.useState<string | null>(validInitial);
+  const [selectedMobileRow, setSelectedMobileRow] = React.useState<1 | 2 | null>(
+    validInitial ? 1 : null
+  );
+  const [mobilePillar, setMobilePillar] = React.useState<
+    "vitrin" | "operasyon" | "muhasebe"
+  >("vitrin");
+  const [mobilePillarLocked, setMobilePillarLocked] = React.useState(false);
+
+  const [copiedId, setCopiedId] = React.useState<string | null>(null);
+  const [activeDemo, setActiveDemo] = React.useState<{
+    sector: string;
+    url: string;
+  } | null>(null);
+  const [searchQuery, setSearchQuery] = React.useState("");
+  const [isHoveringList, setIsHoveringList] = React.useState(false);
+  const shouldReduceMotion = useReducedMotion();
+
+  React.useEffect(() => {
+    if (!selectedId || mobilePillarLocked || shouldReduceMotion) return;
+    const order: Array<"vitrin" | "operasyon" | "muhasebe"> = [
+      "vitrin",
+      "operasyon",
+      "muhasebe",
+    ];
+    const timer = window.setInterval(() => {
+      setMobilePillar((curr) => order[(order.indexOf(curr) + 1) % order.length]);
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, [selectedId, mobilePillarLocked, shouldReduceMotion]);
+
+  const viewportRef = React.useRef<HTMLDivElement>(null);
+  const trackRef = React.useRef<HTMLDivElement>(null);
+  const scrollFloatRef = React.useRef(0);
+  const mobileViewportRef = React.useRef<HTMLDivElement>(null);
+  const mobileTrackRef = React.useRef<HTMLDivElement>(null);
+  const mobileScrollFloatRef = React.useRef(0);
+  const mobileViewportRef2 = React.useRef<HTMLDivElement>(null);
+  const mobileTrackRef2 = React.useRef<HTMLDivElement>(null);
+  const mobileScrollFloatRef2 = React.useRef(0);
+  const isPausedRef = React.useRef(false);
+  const mobileRow1InfiniteRef = React.useRef(true);
+  const mobileRow2InfiniteRef = React.useRef(true);
+  const mobileRow1InteractingRef = React.useRef(false);
+  const mobileRow2InteractingRef = React.useRef(false);
+  const dragStateRef = React.useRef<{
+    row: 1 | 2;
+    startX: number;
+    startScrollLeft: number;
+    moved: boolean;
+  } | null>(null);
+  const suppressNextClickRef = React.useRef(false);
+
+  const centerSectorInList = React.useCallback((id: string, mobileRow?: 1 | 2) => {
+    requestAnimationFrame(() => {
+      const viewportEl = viewportRef.current;
+      if (viewportEl) {
+        const targetBtn = viewportEl.querySelector<HTMLButtonElement>(
+          `button[data-sector-id="${id}"]`
+        );
+        if (targetBtn) {
+          const targetTop =
+            targetBtn.offsetTop - viewportEl.clientHeight / 2 + targetBtn.clientHeight / 2;
+          viewportEl.scrollTop = Math.max(0, targetTop);
+          scrollFloatRef.current = viewportEl.scrollTop;
+        }
+      }
+
+      const mobileTargets: ReadonlyArray<
+        readonly [HTMLDivElement | null, React.MutableRefObject<number>]
+      > =
+        mobileRow === 1
+          ? [[mobileViewportRef.current, mobileScrollFloatRef]]
+          : mobileRow === 2
+            ? [[mobileViewportRef2.current, mobileScrollFloatRef2]]
+            : [[mobileViewportRef.current, mobileScrollFloatRef]];
+
+      for (const [el, floatRef] of mobileTargets) {
+        if (!el) continue;
+        const targetBtn = el.querySelector<HTMLButtonElement>(
+          `button[data-sector-id="${id}"]`
+        );
+        if (targetBtn) {
+          const targetLeft =
+            targetBtn.offsetLeft - el.clientWidth / 2 + targetBtn.clientWidth / 2;
+          el.scrollLeft = Math.max(0, targetLeft);
+          floatRef.current = el.scrollLeft;
+        }
+      }
+    });
+  }, []);
+
+  React.useEffect(() => {
+    if (validInitial) {
+      centerSectorInList(validInitial);
+    }
+  }, [validInitial, centerSectorInList]);
+
+  React.useEffect(() => {
+    const handlePopState = () => {
+      const match = window.location.pathname.match(/^\/services\/([^/]+)\/?$/);
+      const slug = match ? decodeURIComponent(match[1]) : null;
+      const valid = slug && SECTOR_PACKAGES.some((p) => p.id === slug) ? slug : null;
+      setSelectedId(valid);
+      if (valid) {
+        centerSectorInList(valid);
+      } else if (viewportRef.current) {
+        viewportRef.current.scrollTop = 0;
+        scrollFloatRef.current = 0;
+      }
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [centerSectorInList]);
+
+  const isSearching = searchQuery.trim().length > 0;
+  const isInfiniteMode = !shouldReduceMotion && !isSearching && selectedId === null;
+  const isInfiniteModeRef = React.useRef(isInfiniteMode);
+
+  const searchResult = React.useMemo(() => {
+    const q = searchQuery.trim();
+    if (!q) {
+      return { items: SECTOR_PACKAGES, mode: "all" as const };
+    }
+
+    const scored = SECTOR_PACKAGES.map((pkg) => ({
+      pkg,
+      ...scoreSectorMatch(pkg, q),
+    }))
+      .filter((entry) => entry.score >= 0.52)
+      .sort((a, b) => b.score - a.score);
+
+    if (scored.length === 0) {
+      return { items: [] as SectorPackage[], mode: "unrelated" as const };
+    }
+
+    const hasExact = scored.some((s) => s.exact);
+    return {
+      items: scored.slice(0, hasExact ? scored.length : 3).map((s) => s.pkg),
+      mode: hasExact ? ("exact" as const) : ("fuzzy" as const),
+    };
+  }, [searchQuery]);
+
+  const filteredPackages = searchResult.items;
+
+  const mobileRow1Base = filteredPackages;
+  const mobileRow2Base = React.useMemo(() => {
+    const n = filteredPackages.length;
+    if (n <= 4) return [];
+    const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+    let step = Math.max(2, Math.floor(n / 2.6));
+    while (step < n && gcd(step, n) !== 1) step += 1;
+    const offset = Math.floor(n / 2);
+    return Array.from({ length: n }, (_, i) => filteredPackages[(offset + i * step) % n]);
+  }, [filteredPackages]);
+
+  const mobileRow1Infinite =
+    !shouldReduceMotion && !isSearching && selectedMobileRow !== 1;
+  const mobileRow2Infinite =
+    !shouldReduceMotion && !isSearching && selectedMobileRow !== 2;
+
+  const mobileRow1Items = mobileRow1Infinite
+    ? [...mobileRow1Base, ...mobileRow1Base]
+    : mobileRow1Base;
+  const mobileRow2Items = mobileRow2Infinite
+    ? [...mobileRow2Base, ...mobileRow2Base]
+    : mobileRow2Base;
+
+  React.useEffect(() => {
+    isInfiniteModeRef.current = isInfiniteMode;
+    mobileRow1InfiniteRef.current = mobileRow1Infinite;
+    mobileRow2InfiniteRef.current = mobileRow2Infinite;
+    isPausedRef.current = Boolean(
+      shouldReduceMotion || isHoveringList || selectedId !== null || isSearching
+    );
+  }, [
+    shouldReduceMotion,
+    isHoveringList,
+    selectedId,
+    isSearching,
+    isInfiniteMode,
+    mobileRow1Infinite,
+    mobileRow2Infinite,
+  ]);
+
+  // Desktop vertical infinite conveyor
+  React.useEffect(() => {
+    const viewportEl = viewportRef.current;
+    const trackEl = trackRef.current;
+    if (!viewportEl || !trackEl || shouldReduceMotion) return;
+
+    let halfHeight = trackEl.scrollHeight / 2;
+    const ro = new ResizeObserver(() => {
+      halfHeight = trackEl.scrollHeight / 2;
+    });
+    ro.observe(trackEl);
+
+    let lastTime = performance.now();
+    let rafId = 0;
+    const SPEED_PX_PER_SEC = 28;
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      if (!isPausedRef.current && isInfiniteModeRef.current && halfHeight > 0 && window.innerWidth >= 1024) {
+        scrollFloatRef.current += SPEED_PX_PER_SEC * dt;
+        if (scrollFloatRef.current >= halfHeight) {
+          scrollFloatRef.current -= halfHeight;
+        }
+        viewportEl.scrollTop = scrollFloatRef.current;
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(rafId);
+      ro.disconnect();
+    };
+  }, [shouldReduceMotion]);
+
+  // Mobile dual horizontal counter-flowing conveyors (unselected row keeps flowing!)
+  React.useEffect(() => {
+    const mobileEl = mobileViewportRef.current;
+    const mobileTrack = mobileTrackRef.current;
+    const mobileEl2 = mobileViewportRef2.current;
+    const mobileTrack2 = mobileTrackRef2.current;
+    if ((!mobileEl || !mobileTrack) || shouldReduceMotion) return;
+
+    let halfWidth1 = mobileTrack.scrollWidth / 2;
+    let halfWidth2 = mobileTrack2 ? mobileTrack2.scrollWidth / 2 : 0;
+
+    if (mobileEl2 && halfWidth2 > 0 && mobileScrollFloatRef2.current === 0) {
+      mobileScrollFloatRef2.current = halfWidth2;
+      mobileEl2.scrollLeft = halfWidth2;
+    }
+
+    const ro = new ResizeObserver(() => {
+      halfWidth1 = mobileTrack.scrollWidth / 2;
+      if (mobileTrack2) {
+        halfWidth2 = mobileTrack2.scrollWidth / 2;
+      }
+    });
+    ro.observe(mobileTrack);
+    if (mobileTrack2) ro.observe(mobileTrack2);
+
+    let lastTime = performance.now();
+    let rafId = 0;
+    const SPEED_PX_PER_SEC = 34;
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      if (window.innerWidth < 1024) {
+        if (
+          mobileRow1InfiniteRef.current &&
+          !mobileRow1InteractingRef.current &&
+          halfWidth1 > 0
+        ) {
+          mobileScrollFloatRef.current += SPEED_PX_PER_SEC * dt;
+          if (mobileScrollFloatRef.current >= halfWidth1) {
+            mobileScrollFloatRef.current -= halfWidth1;
+          }
+          mobileEl.scrollLeft = mobileScrollFloatRef.current;
+        }
+
+        if (
+          mobileEl2 &&
+          mobileRow2InfiniteRef.current &&
+          !mobileRow2InteractingRef.current &&
+          halfWidth2 > 0
+        ) {
+          mobileScrollFloatRef2.current -= SPEED_PX_PER_SEC * dt;
+          if (mobileScrollFloatRef2.current <= 0) {
+            mobileScrollFloatRef2.current += halfWidth2;
+          }
+          mobileEl2.scrollLeft = mobileScrollFloatRef2.current;
+        }
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(rafId);
+      ro.disconnect();
+    };
+  }, [shouldReduceMotion]);
+
+  const handleMobileScroll = () => {
+    const mobileEl = mobileViewportRef.current;
+    const mobileTrack = mobileTrackRef.current;
+    if (!mobileEl || !mobileTrack || shouldReduceMotion) return;
+
+    if (mobileRow1InfiniteRef.current && mobileRow1InteractingRef.current) {
+      const halfWidth = mobileTrack.scrollWidth / 2;
+      if (halfWidth > 0) {
+        if (mobileEl.scrollLeft >= halfWidth) {
+          mobileEl.scrollLeft -= halfWidth;
+        }
+      }
+    }
+    mobileScrollFloatRef.current = mobileEl.scrollLeft;
+  };
+
+  const handleMobileScroll2 = () => {
+    const mobileEl2 = mobileViewportRef2.current;
+    const mobileTrack2 = mobileTrackRef2.current;
+    if (!mobileEl2 || !mobileTrack2 || shouldReduceMotion) return;
+
+    if (mobileRow2InfiniteRef.current && mobileRow2InteractingRef.current) {
+      const halfWidth = mobileTrack2.scrollWidth / 2;
+      if (halfWidth > 0) {
+        if (mobileEl2.scrollLeft <= 0) {
+          mobileEl2.scrollLeft += halfWidth;
+        } else if (mobileEl2.scrollLeft >= halfWidth) {
+          mobileEl2.scrollLeft -= halfWidth;
+        }
+      }
+    }
+    mobileScrollFloatRef2.current = mobileEl2.scrollLeft;
+  };
+
+  const handleRowPointerDown = (row: 1 | 2, e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const el = row === 1 ? mobileViewportRef.current : mobileViewportRef2.current;
+    if (!el) return;
+    if (row === 1) mobileRow1InteractingRef.current = true;
+    else mobileRow2InteractingRef.current = true;
+    dragStateRef.current = {
+      row,
+      startX: e.clientX,
+      startScrollLeft: el.scrollLeft,
+      moved: false,
+    };
+  };
+
+  const handleRowPointerMove = (row: 1 | 2, e: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragStateRef.current;
+    if (!drag || drag.row !== row) return;
+    const el = row === 1 ? mobileViewportRef.current : mobileViewportRef2.current;
+    if (!el) return;
+    const dx = e.clientX - drag.startX;
+    if (Math.abs(dx) > 5) {
+      drag.moved = true;
+    }
+    if (drag.moved) {
+      el.scrollLeft = drag.startScrollLeft - dx;
+      if (row === 1) mobileScrollFloatRef.current = el.scrollLeft;
+      else mobileScrollFloatRef2.current = el.scrollLeft;
+    }
+  };
+
+  const handleRowPointerEnd = (row: 1 | 2) => {
+    const drag = dragStateRef.current;
+    if (drag && drag.row === row) {
+      if (drag.moved) {
+        suppressNextClickRef.current = true;
+        window.setTimeout(() => {
+          suppressNextClickRef.current = false;
+        }, 80);
+      }
+      dragStateRef.current = null;
+    }
+    if (row === 1) mobileRow1InteractingRef.current = false;
+    else mobileRow2InteractingRef.current = false;
+  };
+
+  const handleViewportScroll = () => {
+    const viewportEl = viewportRef.current;
+    const trackEl = trackRef.current;
+    if (!viewportEl || !trackEl || shouldReduceMotion) return;
+
+    if (isInfiniteModeRef.current) {
+      const halfHeight = trackEl.scrollHeight / 2;
+      if (halfHeight > 0 && isPausedRef.current) {
+        if (viewportEl.scrollTop >= halfHeight) {
+          viewportEl.scrollTop -= halfHeight;
+        }
+        scrollFloatRef.current = viewportEl.scrollTop;
+      }
+    } else {
+      scrollFloatRef.current = viewportEl.scrollTop;
+    }
+  };
+
+  const handleSelectSector = (id: string, mobileRow?: 1 | 2) => {
+    if (suppressNextClickRef.current) return;
+    const wasInfinite = selectedId === null;
+    setSelectedId(id);
+    if (mobileRow) {
+      setSelectedMobileRow(mobileRow);
+    }
+
+    if (typeof window !== "undefined") {
+      const targetPath = `/services/${id}`;
+      if (window.location.pathname !== targetPath) {
+        window.history.pushState(null, "", targetPath);
+      }
+      if (window.innerWidth < 1024) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    if (wasInfinite || (typeof window !== "undefined" && window.innerWidth < 1024)) {
+      centerSectorInList(id, mobileRow);
+    }
+  };
+
+  const handleResetToOverview = () => {
+    setSelectedId(null);
+    setSelectedMobileRow(null);
+    if (typeof window !== "undefined" && window.location.pathname !== "/services") {
+      window.history.pushState(null, "", "/services");
+    }
+    if (viewportRef.current) {
+      viewportRef.current.scrollTop = 0;
+      scrollFloatRef.current = 0;
+    }
+    if (mobileViewportRef.current) {
+      mobileViewportRef.current.scrollLeft = 0;
+      mobileScrollFloatRef.current = 0;
+    }
+  };
+
+  const handleCopySectorLink = async (id: string) => {
+    if (typeof window === "undefined") return;
+    const shareUrl = `${window.location.origin}/services/${id}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedId(id);
+      toast.success("Sektör bağlantısı kopyalandı.");
+      window.setTimeout(() => {
+        setCopiedId((curr) => (curr === id ? null : curr));
+      }, 2000);
+    } catch {
+      toast.error("Bağlantı kopyalanamadı.");
+    }
+  };
+
+  const activePkg = selectedId
+    ? SECTOR_PACKAGES.find((item) => item.id === selectedId) ?? null
+    : null;
+  const ActiveIcon = activePkg?.icon;
+
+  const loopedPackages = isInfiniteMode
+    ? [...filteredPackages, ...filteredPackages]
+    : filteredPackages;
+
+  return (
+    <div className="grid grid-cols-1 gap-6 lg:gap-8 lg:grid-cols-12 lg:items-start">
+      {/* Left (Desktop) / Top Horizontal Ribbon (Mobile) */}
+      <div className="lg:col-span-5">
+        <div className="mb-2.5 sm:mb-3 flex items-center justify-between">
+          <h2 className="text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-neutral-500 font-mono">
+            Sektörünüze Özel Sistemler
+          </h2>
+          {activePkg ? (
+            <button
+              type="button"
+              onClick={handleResetToOverview}
+              className="text-xs font-medium text-[#0284C7] hover:text-[#05192D] transition-colors cursor-pointer"
+            >
+              Genel Bakışa Dön
+            </button>
+          ) : null}
+        </div>
+
+        {/* Subtle Unobtrusive Search */}
+        <div className="relative mb-3">
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-neutral-400" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              if (viewportRef.current) {
+                viewportRef.current.scrollTop = 0;
+                scrollFloatRef.current = 0;
+              }
+              if (mobileViewportRef.current) {
+                mobileViewportRef.current.scrollLeft = 0;
+                mobileScrollFloatRef.current = 0;
+              }
+            }}
+            placeholder="Meslek grubu ara..."
+            aria-label="Meslek grubu ara"
+            className="h-10 sm:h-9 w-full rounded-full border border-neutral-950/10 bg-white/65 pl-9 pr-8 text-base sm:text-xs text-[#05192D] placeholder:text-neutral-400 transition-colors focus:border-[#0284C7]/50 focus:bg-white/95 focus:outline-none"
+          />
+          {searchQuery ? (
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              aria-label="Aramayı temizle"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-neutral-400 hover:text-[#05192D] cursor-pointer"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          ) : null}
+        </div>
+
+        {/* MOBILE: Compact Horizontal Infinite-Looping Sector Strip (< lg) */}
+        <div className="lg:hidden">
+          {searchResult.mode === "unrelated" ? (
+            <div className="rounded-2xl border border-neutral-950/10 bg-white/70 p-5 text-center space-y-3">
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#0284C7]">
+                Özel Çözüm
+              </p>
+              <h3 className="text-sm font-bold text-[#05192D]">
+                &ldquo;{searchQuery.trim()}&rdquo; için özel proje geliştirebiliriz
+              </h3>
+              <Link
+                href={`/contact?service=${encodeURIComponent(searchQuery.trim() + " — Özel Proje Talebi")}`}
+                className="btn-sc-primary group inline-flex h-10 items-center justify-center gap-2 px-5 text-xs"
+              >
+                Özel Proje Talebinde Bulun
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          ) : (
+            <div className="space-y-1 select-none">
+              {/* Row 1: Flows right-to-left (keeps flowing if selection is in Row 2) */}
+              <div
+                ref={mobileViewportRef}
+                onScroll={handleMobileScroll}
+                onTouchStart={() => {
+                  mobileRow1InteractingRef.current = true;
+                }}
+                onTouchEnd={() => {
+                  mobileRow1InteractingRef.current = false;
+                }}
+                onPointerDown={(e) => handleRowPointerDown(1, e)}
+                onPointerMove={(e) => handleRowPointerMove(1, e)}
+                onPointerUp={() => handleRowPointerEnd(1)}
+                onPointerCancel={() => handleRowPointerEnd(1)}
+                onMouseLeave={() => handleRowPointerEnd(1)}
+                className="relative -mx-4 px-4 overflow-x-auto touch-pan-x cursor-grab active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]"
+              >
+                <div ref={mobileTrackRef} className="flex w-max items-stretch gap-2 py-1">
+                  {mobileRow1Items.map((pkg, idx) => {
+                    const isActive =
+                      pkg.id === activePkg?.id &&
+                      (selectedMobileRow === 1 || selectedMobileRow === null);
+                    const Icon = pkg.icon;
+                    return (
+                      <button
+                        key={`m1-${pkg.id}-${idx}`}
+                        type="button"
+                        data-sector-id={pkg.id}
+                        onClick={() => handleSelectSector(pkg.id, 1)}
+                        className={cn(
+                          "flex h-[82px] w-[82px] shrink-0 flex-col items-center justify-center gap-1.5 rounded-2xl border p-2 text-center select-none transition-all duration-200 cursor-pointer",
+                          isActive
+                            ? "border-[#05192D] bg-[#05192D] text-white shadow-[0_10px_22px_-10px_rgba(5,25,45,0.45)]"
+                            : "border-[#05192D]/10 bg-white/85 text-[#05192D] hover:bg-white"
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border bg-gradient-to-br shadow-[inset_0_1px_1px_rgba(255,255,255,0.85)]",
+                            pkg.emblemStyle
+                          )}
+                        >
+                          <Icon className="h-4 w-4" />
+                        </span>
+                        <span className="line-clamp-2 w-full text-[11px] font-semibold leading-[1.15] tracking-tight">
+                          {pkg.sector}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Row 2: Counter-flows in opposite direction (keeps flowing if selection is in Row 1) */}
+              {mobileRow2Items.length > 0 ? (
+                <div
+                  ref={mobileViewportRef2}
+                  onScroll={handleMobileScroll2}
+                  onTouchStart={() => {
+                    mobileRow2InteractingRef.current = true;
+                  }}
+                  onTouchEnd={() => {
+                    mobileRow2InteractingRef.current = false;
+                  }}
+                  onPointerDown={(e) => handleRowPointerDown(2, e)}
+                  onPointerMove={(e) => handleRowPointerMove(2, e)}
+                  onPointerUp={() => handleRowPointerEnd(2)}
+                  onPointerCancel={() => handleRowPointerEnd(2)}
+                  onMouseLeave={() => handleRowPointerEnd(2)}
+                  className="relative -mx-4 px-4 overflow-x-auto touch-pan-x cursor-grab active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]"
+                >
+                  <div ref={mobileTrackRef2} className="flex w-max items-stretch gap-2 py-1">
+                    {mobileRow2Items.map((pkg, idx) => {
+                      const isActive =
+                        pkg.id === activePkg?.id && selectedMobileRow === 2;
+                      const Icon = pkg.icon;
+                      return (
+                        <button
+                          key={`m2-${pkg.id}-${idx}`}
+                          type="button"
+                          data-sector-id={pkg.id}
+                          onClick={() => handleSelectSector(pkg.id, 2)}
+                          className={cn(
+                            "flex h-[82px] w-[82px] shrink-0 flex-col items-center justify-center gap-1.5 rounded-2xl border p-2 text-center select-none transition-all duration-200 cursor-pointer",
+                            isActive
+                              ? "border-[#05192D] bg-[#05192D] text-white shadow-[0_10px_22px_-10px_rgba(5,25,45,0.45)]"
+                              : "border-[#05192D]/10 bg-white/85 text-[#05192D] hover:bg-white"
+                          )}
+                        >
+                          <span
+                            className={cn(
+                              "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border bg-gradient-to-br shadow-[inset_0_1px_1px_rgba(255,255,255,0.85)]",
+                              pkg.emblemStyle
+                            )}
+                          >
+                            <Icon className="h-4 w-4" />
+                          </span>
+                          <span className="line-clamp-2 w-full text-[11px] font-semibold leading-[1.15] tracking-tight">
+                            {pkg.sector}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          )}
+        </div>
+
+        {/* DESKTOP: Vertical Infinite-Looping Sector Conveyor (lg+) */}
+        <div
+          ref={viewportRef}
+          onScroll={handleViewportScroll}
+          onMouseEnter={() => setIsHoveringList(true)}
+          onMouseLeave={() => setIsHoveringList(false)}
+          className="hidden lg:block relative h-[760px] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-y border-neutral-950/10 [mask-image:linear-gradient(to_bottom,transparent,black_5%,black_95%,transparent)]"
+        >
+          {searchResult.mode === "unrelated" ? (
+            <div className="p-6 text-center space-y-4">
+              <div className="space-y-2 pt-4">
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#0284C7]">
+                  Özel Çözüm
+                </p>
+                <h3 className="text-base font-bold text-[#05192D]">
+                  &ldquo;{searchQuery.trim()}&rdquo; için özel proje geliştirebiliriz
+                </h3>
+                <p className="text-xs leading-relaxed text-neutral-600">
+                  Hazır sektör paketlerimizin dışında kalan iş kolları için de web sitesi, stok, randevu ve muhasebe süreçlerinizi kapsayan tamamen size özel bir sistem kuruyoruz.
+                </p>
+              </div>
+              <Link
+                href={`/contact?service=${encodeURIComponent(searchQuery.trim() + " — Özel Proje Talebi")}`}
+                className="btn-sc-primary group inline-flex h-10 items-center justify-center gap-2 px-5 text-xs"
+              >
+                Özel Proje Talebinde Bulun
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+            </div>
+          ) : (
+            <div ref={trackRef} className="divide-y divide-neutral-950/8">
+              {searchResult.mode === "fuzzy" ? (
+                <div className="px-4 py-2 text-[11px] font-medium text-[#0284C7] bg-sky-50/70">
+                  Tam eşleşme bulunamadı — en yakın sektörler önerildi:
+                </div>
+              ) : null}
+              {loopedPackages.map((pkg, idx) => {
+                const isActive = pkg.id === activePkg?.id;
+                const Icon = pkg.icon;
+                return (
+                  <button
+                    key={`${pkg.id}-${idx}`}
+                    type="button"
+                    data-sector-id={pkg.id}
+                    onClick={() => handleSelectSector(pkg.id)}
+                    className={cn(
+                      "relative group flex w-full items-center justify-between px-4 py-4 text-left transition-all duration-200 cursor-pointer",
+                      isActive
+                        ? "bg-white/95 text-[#05192D] pl-5 border-l-2 border-[#05192D] shadow-[0_6px_20px_rgba(5,25,45,0.04)]"
+                        : "text-neutral-600 hover:bg-white/65 hover:text-[#05192D]"
+                    )}
+                  >
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <span
+                        className={cn(
+                          "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border bg-gradient-to-br transition-transform duration-200 shadow-[inset_0_1px_1px_rgba(255,255,255,0.85),0_3px_8px_rgba(5,25,45,0.08)]",
+                          pkg.emblemStyle,
+                          isActive
+                            ? "scale-105 opacity-100"
+                            : "opacity-90 group-hover:opacity-100 group-hover:scale-105"
+                        )}
+                      >
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <span
+                        className={cn(
+                          "truncate text-[15px] sm:text-base",
+                          isActive ? "font-semibold" : "font-medium"
+                        )}
+                      >
+                        {pkg.sector}
+                      </span>
+                    </div>
+                    <ArrowRight
+                      className={cn(
+                        "h-4 w-4 shrink-0 transition-all duration-200",
+                        isActive
+                          ? "text-[#0284C7] translate-x-0 opacity-100"
+                          : "-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-70"
+                      )}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Right: Animated Box-free Editorial Overview OR Selected Sector Detail */}
+      <div className="lg:col-span-7 lg:sticky lg:top-24">
+        <AnimatePresence mode="wait">
+          {!activePkg ? (
+            <motion.div
+              key="overview"
+              initial={
+                shouldReduceMotion
+                  ? false
+                  : { opacity: 0, y: 14, filter: "blur(4px)" }
+              }
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              exit={
+                shouldReduceMotion
+                  ? undefined
+                  : { opacity: 0, y: -10, filter: "blur(4px)" }
+              }
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              className="py-2 sm:py-4 lg:pl-10 space-y-6 sm:space-y-9"
+            >
+              <motion.div
+                initial={shouldReduceMotion ? false : { opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.4, delay: 0.05 }}
+                className="flex items-center gap-3"
+              >
+                <span className="h-[1px] w-8 bg-[#0284C7]" />
+                <span className="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-neutral-600">
+                  Ürünler
+                </span>
+              </motion.div>
+
+              <h1 className="text-[1.75rem] sm:text-4xl lg:text-[2.85rem] font-semibold tracking-[-0.022em] text-[#05192D] leading-[1.13] [perspective:800px]">
+                <GroundBreakWords
+                  reduceMotion={shouldReduceMotion}
+                  words={[
+                    { text: "Sadece", className: "font-normal text-[#05192D]/55" },
+                    { text: "tanıtım", className: "font-normal text-[#05192D]/55" },
+                    { text: "sitesi", className: "font-normal text-[#05192D]/55" },
+                    { text: "değil;", className: "font-normal text-[#05192D]/55" },
+                    { text: "ciro," },
+                    { text: "muhasebe," },
+                    { text: "stok" },
+                    { text: "ve" },
+                    { text: "satışınızı" },
+                    { text: "tek", className: "text-[#0369A1]" },
+                    { text: "panelde", className: "text-[#0369A1]" },
+                    { text: "yönetin." },
+                  ]}
+                />
+              </h1>
+
+              <motion.p
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.18 }}
+                className="max-w-xl text-[17px] text-neutral-700 leading-[1.7]"
+              >
+                Müşterilerinize açılan modern web sitenizin veya e-ticaret mağazanızın arkasında;{" "}
+                <span className="font-medium text-[#05192D]">randevularınızı</span>,{" "}
+                <span className="font-medium text-[#05192D]">stoklarınızı</span>, Trendyol ve Hepsiburada gibi pazaryerlerinizi,{" "}
+                <span className="font-medium text-[#05192D]">günlük kasanızı</span> ve{" "}
+                <span className="font-medium text-[#05192D]">ön muhasebenizi</span> tutabileceğiniz eksiksiz bir sistem kuruyor;{" "}
+                <span className="font-medium text-[#05192D]">
+                  hayalinizdeki yönetim panelini
+                </span>{" "}
+                işletmenizin çalışma düzenine göre birebir şekillendiriyoruz.{" "}
+                <span className="font-semibold text-[#05192D] underline decoration-[#0284C7]/60 decoration-2 underline-offset-4">
+                  Tek seferlik ücretle anahtar teslim kurulur; sistem tamamen sizin olur.
+                </span>
+              </motion.p>
+
+              <motion.div
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.24 }}
+                className="grid grid-cols-1 gap-7 border-t border-neutral-950/12 pt-7 sm:grid-cols-3"
+              >
+                <div className="space-y-2">
+                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0369A1]">
+                    Vitrin &amp; E-Ticaret
+                  </span>
+                  <p className="text-[14.5px] text-neutral-700 leading-relaxed">
+                    Müşteriye açılan hızlı web sitesi, online randevu ve komisyonsuz satış altyapısı.
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#05192D]">
+                    Ciro, Stok &amp; Muhasebe
+                  </span>
+                  <p className="text-[14.5px] text-neutral-700 leading-relaxed">
+                    Günlük kasa, gelir-gider, pazaryeri senkronizasyonu ve kişiye özel yönetim paneli.
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0369A1]">
+                    Alan Adı &amp; Güvenli Sunucu
+                  </span>
+                  <p className="text-[14.5px] text-neutral-700 leading-relaxed">
+                    Tamamen size özel{" "}
+                    <span className="font-mono text-[13px] font-semibold text-[#05192D]">
+                      www.isletmenizinadi.com
+                    </span>{" "}
+                    alan adı, SSL güvenlik ve kesintisiz yüksek hızlı sunucu altyapısı.
+                  </p>
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={shouldReduceMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.4, delay: 0.32 }}
+                className="flex items-center gap-2.5 border-t border-neutral-950/10 pt-6 text-sm font-medium text-[#05192D]"
+              >
+                <span className="hidden lg:inline-block font-mono text-[#0284C7]">←</span>
+                <span>
+                  İşletme türünüzü <span className="lg:hidden">yukarıdaki</span>
+                  <span className="hidden lg:inline">soldaki</span> listeden seçerek size özel sistemi inceleyin.
+                </span>
+              </motion.div>
+            </motion.div>
+          ) : (
+            <motion.div
+              key={activePkg.id}
+              initial={
+                shouldReduceMotion
+                  ? false
+                  : { opacity: 0, y: 12, filter: "blur(4px)" }
+              }
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              exit={
+                shouldReduceMotion
+                  ? undefined
+                  : { opacity: 0, y: -10, filter: "blur(4px)" }
+              }
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="py-2 lg:pl-10 space-y-5"
+            >
+            {/* Mobile Back + Share Header */}
+            <div className="lg:hidden flex items-center justify-between border-b border-[#05192D]/10 pb-3 mb-2">
+              <button
+                type="button"
+                onClick={handleResetToOverview}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0284C7] hover:text-[#05192D] transition-colors cursor-pointer"
+              >
+                <span>←</span>
+                <span>Tüm Meslek Grupları</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleCopySectorLink(activePkg.id)}
+                title="Bu sektörün paylaşılabilir bağlantısını kopyala"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-950/10 bg-white/80 px-2.5 text-xs font-medium text-[#05192D]/75 transition-all hover:border-[#05192D]/30 hover:bg-white hover:text-[#05192D] cursor-pointer"
+              >
+                {copiedId === activePkg.id ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-emerald-600" />
+                    Kopyalandı
+                  </>
+                ) : (
+                  <>
+                    <Link2 className="h-3.5 w-3.5 text-[#0284C7]" />
+                    Paylaş
+                  </>
+                )}
+              </button>
+            </div>
+
+            <div className="flex items-start justify-between gap-3 border-b border-neutral-950/10 pb-4">
+              <div className="space-y-1.5 min-w-0">
+                <div className="flex items-center gap-2.5">
+                  <span className="h-[1px] w-5 bg-neutral-400 shrink-0" />
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
+                    {activePkg.tagline}
+                  </span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#05192D] [perspective:800px]">
+                  <GroundBreakWords
+                    reduceMotion={shouldReduceMotion}
+                    words={activePkg.sector.split(" ").map((w) => ({ text: w }))}
+                  />
+                </h2>
+              </div>
+              <div className="flex items-center gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => handleCopySectorLink(activePkg.id)}
+                  title="Bu sektörün paylaşılabilir bağlantısını kopyala"
+                  className="hidden lg:inline-flex h-10 items-center gap-1.5 rounded-xl border border-neutral-950/10 bg-white/75 px-3 text-xs font-medium text-[#05192D]/75 transition-all hover:border-[#05192D]/30 hover:bg-white hover:text-[#05192D] cursor-pointer"
+                >
+                  {copiedId === activePkg.id ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-emerald-600" />
+                      Kopyalandı
+                    </>
+                  ) : (
+                    <>
+                      <Link2 className="h-3.5 w-3.5 text-[#0284C7]" />
+                      Paylaş
+                    </>
+                  )}
+                </button>
+                {ActiveIcon ? (
+                  <div
+                    className={cn(
+                      "inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border bg-gradient-to-br shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_6px_14px_rgba(5,25,45,0.08)]",
+                      activePkg.emblemStyle
+                    )}
+                  >
+                    <ActiveIcon className="h-6 w-6" />
+                  </div>
+                ) : null}
+              </div>
+            </div>
+
+            {/* Eye-catching top ownership & custom-build callout */}
+            <div className="rounded-xl border border-[#0284C7]/25 bg-gradient-to-r from-sky-50/90 via-white/90 to-transparent px-4 py-3.5 shadow-[0_6px_20px_-14px_rgba(2,132,199,0.28)]">
+              <p className="text-[14px] sm:text-[14.5px] font-semibold text-[#05192D] leading-relaxed">
+                Size özel{" "}
+                <span className="font-mono text-[#0284C7]">www.isletmeadi.com</span>{" "}
+                alan adıyla{" "}
+                <span className="underline decoration-[#0284C7]/65 decoration-2 underline-offset-4">
+                  anahtar teslim
+                </span>{" "}
+                kurulur —{" "}
+                <span className="text-[#0369A1]">aylık ücret olmadan</span>, tamamen işletmenize özel geliştirilip revize edilmiş sistemin sahibi olursunuz.
+              </p>
+            </div>
+
+          <p className="text-[15px] leading-relaxed text-neutral-700">
+            {activePkg.summary}
+          </p>
+
+          {/* 3-Layer System Breakdown — Mobile: compact 3-tab card with warm gold active state & 3s auto-cycle */}
+          <div className="sm:hidden rounded-2xl border border-[#05192D]/12 bg-white/90 p-3 shadow-[0_10px_26px_-14px_rgba(5,25,45,0.14)] space-y-3">
+            <div className="grid grid-cols-3 gap-1.5 rounded-xl bg-[#F4F3EF] p-1">
+              {(
+                [
+                  { key: "vitrin" as const, label: "Vitrin" },
+                  { key: "operasyon" as const, label: "Operasyon" },
+                  { key: "muhasebe" as const, label: "Ciro" },
+                ] as const
+              ).map((tab) => {
+                const isTabActive = mobilePillar === tab.key;
+                return (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    onClick={() => {
+                      setMobilePillar(tab.key);
+                      setMobilePillarLocked(true);
+                    }}
+                    className={cn(
+                      "flex items-center justify-center gap-1.5 rounded-lg py-2 px-1 text-xs font-semibold transition-all duration-300 cursor-pointer border",
+                      isTabActive
+                        ? "border-[#C8A45D]/60 bg-gradient-to-b from-[#FCF7E8] to-[#F5E6C4] text-[#5C4312] shadow-[0_4px_12px_-6px_rgba(180,136,48,0.45),inset_0_1px_0_rgba(255,255,255,0.85)]"
+                        : "border-transparent text-neutral-500 hover:text-[#05192D]"
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "h-1.5 w-1.5 rounded-full shrink-0 transition-colors",
+                        isTabActive ? "bg-[#B8892D]" : "bg-neutral-300"
+                      )}
+                    />
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="px-1.5 pb-1 min-h-[72px]">
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={`${activePkg.id}-${mobilePillar}`}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={shouldReduceMotion ? undefined : { opacity: 0, y: -4 }}
+                  transition={{ duration: 0.22 }}
+                  className="text-[13.5px] leading-relaxed text-neutral-700"
+                >
+                  {mobilePillar === "vitrin"
+                    ? activePkg.vitrin
+                    : mobilePillar === "operasyon"
+                      ? activePkg.operasyon
+                      : activePkg.muhasebe}
+                </motion.p>
+              </AnimatePresence>
+            </div>
+          </div>
+
+          {/* 3-Layer System Breakdown — Desktop/Tablet */}
+          <div className="hidden sm:block divide-y divide-neutral-950/8 border-y border-neutral-950/10">
+            <div className="py-3.5 grid grid-cols-12 gap-5">
+              <span className="col-span-4 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0284C7]">
+                Vitrin &amp; E-Ticaret
+              </span>
+              <p className="col-span-8 text-[13.5px] text-neutral-700 leading-relaxed">
+                {activePkg.vitrin}
+              </p>
+            </div>
+
+            <div className="py-3.5 grid grid-cols-12 gap-5">
+              <span className="col-span-4 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#05192D]">
+                Operasyon &amp; Stok
+              </span>
+              <p className="col-span-8 text-[13.5px] text-neutral-700 leading-relaxed">
+                {activePkg.operasyon}
+              </p>
+            </div>
+
+            <div className="py-3.5 grid grid-cols-12 gap-5">
+              <span className="col-span-4 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
+                Ciro &amp; Muhasebe
+              </span>
+              <p className="col-span-8 text-[13.5px] text-neutral-700 leading-relaxed">
+                {activePkg.muhasebe}
+              </p>
+            </div>
+          </div>
+
+          {/* Highlighted Modules */}
+          <div className="space-y-2.5">
+            <span className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-400">
+              Sistemde Yer Alan Başlıca Modüller
+            </span>
+            <div className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
+              {activePkg.modules.map((mod) => (
+                <div key={mod} className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#0284C7] shrink-0" />
+                  <span className="text-[13px] font-medium text-[#05192D]">{mod}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-3 border-t border-neutral-950/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs text-neutral-500">
+              Mobil uyumlu yönetim paneliyle anahtar teslim kurulum.
+            </p>
+            <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5">
+              {activePkg.demoUrl ? (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveDemo({
+                      sector: activePkg.sector,
+                      url: activePkg.demoUrl!,
+                    })
+                  }
+                  className="btn-sc-secondary group inline-flex h-11 sm:h-10 w-full sm:w-auto shrink-0 items-center justify-center gap-2 px-5 text-sm cursor-pointer"
+                >
+                  <Eye className="h-4 w-4 text-[#0284C7] transition-transform duration-300 group-hover:scale-110" />
+                  Demoyu Görüntüle
+                </button>
+              ) : null}
+              <Link
+                href={`/contact?service=${encodeURIComponent(activePkg.sector + " Sistemi")}`}
+                className="btn-sc-primary group inline-flex h-11 sm:h-10 w-full sm:w-auto shrink-0 items-center justify-center gap-2.5 px-6 text-sm"
+              >
+                Bu Sistemi Talep Et
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+            </div>
+          </div>
+          </motion.div>
+        )}
+        </AnimatePresence>
+      </div>
+
+      <DemoViewerModal
+        open={Boolean(activeDemo)}
+        sector={activeDemo?.sector ?? activePkg?.sector ?? ""}
+        demoUrl={activeDemo?.url ?? activePkg?.demoUrl ?? ""}
+        onClose={() => setActiveDemo(null)}
+      />
+    </div>
+  );
+}

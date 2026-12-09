@@ -1,26 +1,300 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f4f3ef;
+  --foreground: #05192d;
+  --surface: #ffffff;
+  --surface-muted: #eceae4;
+  --border: rgba(5, 25, 45, 0.1);
+  --border-strong: rgba(2, 132, 199, 0.35);
+  --muted: #52525b;
+  --primary: #05192d;
+  --accent: #0284c7;
+  --danger: #dc2626;
+  --success: #059669;
+  --warning: #d97706;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* ---------- Ambient white-on-white tonal wave (GPU transform & opacity only) ---------- */
+@keyframes tone-warm-cycle {
+  0%,
+  100% {
+    opacity: 0.92;
+    transform: translate3d(-4%, -2%, 0) scale(1.08);
+  }
+  50% {
+    opacity: 0.15;
+    transform: translate3d(4%, 2%, 0) scale(1.12);
+  }
+}
+
+@keyframes tone-cool-cycle {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: translate3d(4%, 3%, 0) scale(1.1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate3d(-4%, -3%, 0) scale(1.06);
+  }
+}
+
+@keyframes white-wave-drift {
+  0% {
+    transform: translate3d(-12%, -4%, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(12%, 4%, 0) rotate(3deg);
+  }
+  100% {
+    transform: translate3d(-12%, -4%, 0) rotate(-3deg);
+  }
+}
+
+@keyframes sc-boot-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-sc-boot-bar {
+  animation: sc-boot-bar 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.ambient-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #f6f5f1;
+}
+
+/* Warm ivory / alabaster off-white wash */
+.ambient-tone-warm {
+  position: absolute;
+  inset: -12%;
+  background: linear-gradient(
+    125deg,
+    #ffffff 0%,
+    #f5f3ec 46%,
+    #eae7de 100%
+  );
+  will-change: transform, opacity;
+  animation: tone-warm-cycle 16s ease-in-out infinite;
+}
+
+/* Crisp porcelain / pearl cool-white wash */
+.ambient-tone-cool {
+  position: absolute;
+  inset: -12%;
+  background: linear-gradient(
+    235deg,
+    #ffffff 0%,
+    #f3f5f7 50%,
+    #e9edf0 100%
+  );
+  will-change: transform, opacity;
+  animation: tone-cool-cycle 20s ease-in-out infinite;
+}
+
+/* Soft undulating pure-white light wave across the viewport */
+.ambient-wave {
+  position: absolute;
+  inset: -18%;
+  background:
+    radial-gradient(ellipse 68% 52% at 24% 34%, rgba(255, 255, 255, 0.95), transparent 72%),
+    radial-gradient(ellipse 62% 48% at 78% 68%, rgba(255, 255, 255, 0.9), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 52% 18%, rgba(236, 234, 227, 0.55), transparent 72%);
+  will-change: transform;
+  animation: white-wave-drift 18s ease-in-out infinite;
+}
+
+/* Subtle paper grain keeps tonal transitions silky and banding-free */
+.ambient-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.02  0 0 0 0 0.1  0 0 0 0 0.18  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(5, 25, 45, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(5, 25, 45, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ---------- Signature STONE COUPER architectural buttons ---------- */
+.btn-sc-primary {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid #05192d;
+  background: linear-gradient(180deg, #0b2643 0%, #05192d 100%);
+  color: #ffffff;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 1px 2px rgba(5, 25, 45, 0.14),
+    0 10px 22px -12px rgba(5, 25, 45, 0.45);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 260ms ease,
+    border-color 260ms ease;
+}
+
+.btn-sc-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 28%,
+    rgba(255, 255, 255, 0.16) 50%,
+    transparent 72%
+  );
+  transform: translateX(-125%);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-sc-primary:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(180deg, #103257 0%, #072039 100%);
+  border-color: #103257;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 4px 10px -2px rgba(5, 25, 45, 0.18),
+    0 16px 28px -12px rgba(5, 25, 45, 0.5);
+}
+
+.btn-sc-primary:hover::after {
+  transform: translateX(125%);
+}
+
+.btn-sc-primary:active {
+  transform: translateY(0);
+}
+
+.btn-sc-secondary {
+  border-radius: 10px;
+  border: 1px solid rgba(5, 25, 45, 0.16);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+  color: #05192d;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(5, 25, 45, 0.05);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease,
+    background-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.btn-sc-secondary:hover {
+  transform: translateY(-1px);
+  border-color: rgba(5, 25, 45, 0.45);
+  background: #ffffff;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 10px 22px -12px rgba(5, 25, 45, 0.22);
+}
+
+.btn-sc-secondary:active {
+  transform: translateY(0);
+}
+
+.btn-sc-light {
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: #ffffff;
+  color: #05192d;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 12px 26px -12px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.btn-sc-light:hover {
+  transform: translateY(-1px);
+  background: #f4f3ef;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 16px 32px -12px rgba(0, 0, 0, 0.55);
+}
+
+.btn-sc-icon {
+  border-radius: 10px;
+  border: 1px solid rgba(5, 25, 45, 0.16);
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(8px);
+  color: rgba(5, 25, 45, 0.75);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease,
+    background-color 260ms ease,
+    color 260ms ease;
+}
+
+.btn-sc-icon:hover {
+  transform: translateY(-1px);
+  border-color: #05192d;
+  background: #05192d;
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ambient-tone-warm,
+  .ambient-tone-cool,
+  .ambient-wave {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
