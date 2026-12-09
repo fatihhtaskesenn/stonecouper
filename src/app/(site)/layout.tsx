@@ -8,10 +8,10 @@ async function SiteShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col pb-24 lg:pb-0">
-      <Suspense fallback={<div className="h-[60px] lg:h-20" />}>
+      <Suspense fallback={<div className="hidden lg:block lg:h-20" />}>
         <SiteHeader settings={settings} />
       </Suspense>
-      <main className="flex-1 pt-[60px] lg:pt-20">
+      <main className="flex-1 pt-2 lg:pt-20">
         <Suspense fallback={<div className="min-h-[60vh]" />}>{children}</Suspense>
       </main>
       <SiteFooter settings={settings} />

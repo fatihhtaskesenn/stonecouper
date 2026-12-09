@@ -181,6 +181,8 @@ export function PendulumHero({
   const containerRef = React.useRef<HTMLElement>(null);
   const textStageRef = React.useRef<HTMLDivElement>(null);
   const pivotAnchorRef = React.useRef<HTMLDivElement>(null);
+  const bottomBarRef = React.useRef<HTMLDivElement>(null);
+  const tagRef = React.useRef<HTMLDivElement>(null);
   const [phraseIndex, setPhraseIndex] = React.useState(0);
   const [questionIndex, setQuestionIndex] = React.useState(0);
 
@@ -226,8 +228,14 @@ export function PendulumHero({
       const halfReach = textW * 0.5 + 40;
       const maxAngle = Math.min(Math.max(Math.atan(halfReach / distTop), 0.78), 1.2);
       geom = { textW, px, distTop, distBottom, maxAngle };
-      // Always extend the string past the bottom of the logo/headline/device stage
-      const stringLen = Math.round(distBottom + 6);
+      // Keep the hanging tag cleanly above the bottom rotating question on all screen heights
+      const idealLen = distBottom - textH * 0.22;
+      const bRect = bottomBarRef.current?.getBoundingClientRect();
+      const tagH = tagRef.current?.offsetHeight ?? 140;
+      const maxSafeLen = bRect
+        ? bRect.top - pRect.top - tagH - 36
+        : idealLen;
+      const stringLen = Math.round(Math.max(150, Math.min(idealLen, maxSafeLen)));
       el.style.setProperty("--string-len", `${stringLen}px`);
     };
 
@@ -367,7 +375,7 @@ export function PendulumHero({
           />
 
           {/* Matte-Black 3D Tag with exact STONE COUPER logo */}
-          <div className="relative -mt-1 flex flex-col items-center">
+          <div ref={tagRef} className="relative -mt-1 flex flex-col items-center">
             <div className="h-3 w-3 rounded-full border-2 border-neutral-800 bg-neutral-950 shadow-inner" />
 
             <div className="relative -mt-1 flex h-22 w-18 sm:h-32 sm:w-28 md:h-36 md:w-32 flex-col items-center justify-center rounded-2xl border border-white/15 bg-gradient-to-b from-[#1a1d23] via-[#0d0f13] to-[#050608] p-2.5 sm:p-4 shadow-[0_24px_50px_-10px_rgba(5,25,45,0.45),0_10px_20px_-6px_rgba(0,0,0,0.3),inset_0_1px_1px_rgba(255,255,255,0.18)]">
@@ -383,7 +391,10 @@ export function PendulumHero({
       </div>
 
       {/* BOTTOM ROTATING MAGNETIC SECTOR QUESTION */}
-      <div className="relative z-30 mx-auto flex w-full max-w-5xl flex-col items-center justify-center px-4 text-center sm:px-6 lg:px-8">
+      <div
+        ref={bottomBarRef}
+        className="relative z-30 mx-auto flex w-full max-w-5xl flex-col items-center justify-center px-4 text-center sm:px-6 lg:px-8"
+      >
         <Link
           href="/services"
           aria-label="Size özel sistemi keşfedin"

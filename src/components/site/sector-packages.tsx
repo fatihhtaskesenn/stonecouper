@@ -8,22 +8,26 @@ import {
   Armchair,
   ArrowRight,
   ArrowUpRight,
+  BarChart3,
   BookOpen,
   Building2,
   Car,
   Check,
   Coffee,
   Dumbbell,
-  Eye,
   Flower2,
+  Globe,
   GraduationCap,
   HeartHandshake,
+  Layers,
   Link2,
   PawPrint,
+  Play,
   Refrigerator,
   Scale,
   Scissors,
   Search,
+  ShieldCheck,
   Shirt,
   ShoppingBag,
   Sparkles,
@@ -48,6 +52,80 @@ function ToothIcon({ className }: { className?: string }) {
     >
       <path d="M7.5 3.5C5.2 3.5 3.5 5.4 3.5 8c0 2.5 1 4.6 1.7 7 .6 2.1 1.1 5.5 2.5 5.5 1.1 0 1.6-2 2.4-3.7.4-.8 1.1-1.3 1.9-1.3s1.5.5 1.9 1.3c.8 1.7 1.3 3.7 2.4 3.7 1.4 0 1.9-3.4 2.5-5.5.7-2.4 1.7-4.5 1.7-7 0-2.6-1.7-4.5-4-4.5-1.5 0-2.6.6-3.5 1.2-.6.4-1.4.4-2 0-.9-.6-2-1.2-3.5-1.2Z" />
       <path d="M8.5 7.5c.8.6 1.8.9 3.5.9" />
+    </svg>
+  );
+}
+
+function TurnkeyEmblem({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 32 32"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient
+          id="sc-gold-key"
+          x1="4"
+          y1="4"
+          x2="28"
+          y2="28"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#FFF3CE" />
+          <stop offset="42%" stopColor="#E2BC63" />
+          <stop offset="78%" stopColor="#B8872B" />
+          <stop offset="100%" stopColor="#F3D88B" />
+        </linearGradient>
+        <linearGradient
+          id="sc-gold-rim"
+          x1="2"
+          y1="2"
+          x2="30"
+          y2="30"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#F7E09B" stopOpacity="0.85" />
+          <stop offset="50%" stopColor="#B58529" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="#FFF1C2" stopOpacity="0.7" />
+        </linearGradient>
+      </defs>
+      {/* Subtle octagonal architectural hallmark frame */}
+      <rect
+        x="1.5"
+        y="1.5"
+        width="29"
+        height="29"
+        rx="8.5"
+        stroke="url(#sc-gold-rim)"
+        strokeWidth="1"
+      />
+      {/* Architectural luxury key oriented diagonally (bottom-left to top-right) */}
+      <g
+        stroke="url(#sc-gold-key)"
+        strokeWidth="1.65"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {/* Diamond-cut bow (key head) */}
+        <path d="M19.8 6.8L25.2 12.2L20.5 16.9L15.1 11.5L19.8 6.8Z" />
+        {/* Inner jewel facet */}
+        <circle
+          cx="20.15"
+          cy="11.85"
+          r="1.35"
+          fill="url(#sc-gold-key)"
+          stroke="none"
+        />
+        {/* Collar ring */}
+        <path d="M14.6 14.4L17.6 17.4" strokeWidth="1.4" />
+        {/* Precision shaft */}
+        <path d="M16.1 15.9L7.6 24.4" strokeWidth="1.8" />
+        {/* Machined key teeth (bit) */}
+        <path d="M10.4 21.6L12.7 23.9" />
+        <path d="M8.3 23.7L10.2 25.6" />
+      </g>
     </svg>
   );
 }
@@ -626,6 +704,7 @@ export function SectorPackages({
   const [activeDemo, setActiveDemo] = React.useState<{
     sector: string;
     url: string;
+    openedAt: number;
   } | null>(null);
   const [searchQuery, setSearchQuery] = React.useState("");
   const [isHoveringList, setIsHoveringList] = React.useState(false);
@@ -1390,73 +1469,144 @@ export function SectorPackages({
                 />
               </h1>
 
-              <motion.p
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.18 }}
-                className="max-w-xl text-[17px] text-neutral-700 leading-[1.7]"
-              >
-                Müşterilerinize açılan modern web sitenizin veya e-ticaret mağazanızın arkasında;{" "}
-                <span className="font-medium text-[#05192D]">randevularınızı</span>,{" "}
-                <span className="font-medium text-[#05192D]">stoklarınızı</span>, Trendyol ve Hepsiburada gibi pazaryerlerinizi,{" "}
-                <span className="font-medium text-[#05192D]">günlük kasanızı</span> ve{" "}
-                <span className="font-medium text-[#05192D]">ön muhasebenizi</span> tutabileceğiniz eksiksiz bir sistem kuruyor;{" "}
-                <span className="font-medium text-[#05192D]">
-                  hayalinizdeki yönetim panelini
-                </span>{" "}
-                işletmenizin çalışma düzenine göre birebir şekillendiriyoruz.{" "}
-                <span className="font-semibold text-[#05192D] underline decoration-[#0284C7]/60 decoration-2 underline-offset-4">
-                  Tek seferlik ücretle anahtar teslim kurulur; sistem tamamen sizin olur.
-                </span>
-              </motion.p>
-
+              {/* Editorial Lead Statement */}
               <motion.div
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.24 }}
-                className="grid grid-cols-1 gap-7 border-t border-neutral-950/12 pt-7 sm:grid-cols-3"
+                transition={{ duration: 0.45, delay: 0.16 }}
+                className="relative max-w-2xl pl-4 sm:pl-5 before:absolute before:inset-y-1 before:left-0 before:w-[3px] before:rounded-full before:bg-gradient-to-b before:from-[#0284C7] before:via-[#0369A1] before:to-[#05192D]/30 space-y-2.5"
               >
-                <div className="space-y-2">
-                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0369A1]">
-                    Vitrin &amp; E-Ticaret
+                <p className="font-[family-name:var(--font-display)] text-[18px] sm:text-[20px] font-medium tracking-[-0.015em] text-[#05192D] leading-[1.48]">
+                  Modern web sitenizin veya e-ticaret mağazanızın arkasında;{" "}
+                  <span className="font-bold text-[#0369A1]">randevu</span>,{" "}
+                  <span className="font-bold text-[#0369A1]">stok</span>,{" "}
+                  <span className="font-bold text-[#05192D]">Trendyol &amp; Hepsiburada</span>,{" "}
+                  <span className="font-bold text-[#0369A1]">günlük kasa</span> ve{" "}
+                  <span className="font-bold text-[#0369A1]">ön muhasebenizi</span>{" "}
+                  tek çatıdan yöneten eksiksiz bir sistem kuruyoruz.
+                </p>
+                <p className="text-[14.5px] sm:text-[15.5px] text-neutral-600 leading-relaxed">
+                  <span className="font-semibold text-[#05192D]">
+                    Hayalinizdeki yönetim panelini
+                  </span>{" "}
+                  işletmenizin çalışma düzenine göre birebir şekillendiriyoruz.
+                </p>
+              </motion.div>
+
+              {/* Standout Ownership & Turnkey Highlight */}
+              <motion.div
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.22 }}
+                className="relative overflow-hidden rounded-2xl border border-[#D4AF37]/35 bg-gradient-to-r from-[#FDFBF2] via-[#FAF4DF]/80 to-[#F3F9FC]/90 px-4 py-3.5 sm:px-5 sm:py-4 shadow-[0_10px_28px_-18px_rgba(160,115,24,0.28)]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-[#C99A2E] via-[#B48222] to-[#0284C7]"
+                />
+                <div className="flex items-start gap-3.5 pl-1.5">
+                  <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#13263B] via-[#091828] to-[#040D17] shadow-[inset_0_1px_0_rgba(255,235,175,0.28),0_8px_18px_-6px_rgba(5,25,45,0.45)]">
+                    <TurnkeyEmblem className="h-9 w-9" />
                   </span>
-                  <p className="text-[14.5px] text-neutral-700 leading-relaxed">
-                    Müşteriye açılan hızlı web sitesi, online randevu ve komisyonsuz satış altyapısı.
-                  </p>
-                </div>
-                <div className="space-y-2">
-                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#05192D]">
-                    Ciro, Stok &amp; Muhasebe
-                  </span>
-                  <p className="text-[14.5px] text-neutral-700 leading-relaxed">
-                    Günlük kasa, gelir-gider, pazaryeri senkronizasyonu ve kişiye özel yönetim paneli.
-                  </p>
-                </div>
-                <div className="space-y-2">
-                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0369A1]">
-                    Alan Adı &amp; Güvenli Sunucu
-                  </span>
-                  <p className="text-[14.5px] text-neutral-700 leading-relaxed">
-                    Tamamen size özel{" "}
-                    <span className="font-mono text-[13px] font-semibold text-[#05192D]">
-                      www.isletmenizinadi.com
-                    </span>{" "}
-                    alan adı, SSL güvenlik ve kesintisiz yüksek hızlı sunucu altyapısı.
-                  </p>
+                  <div className="space-y-0.5">
+                    <p className="font-[family-name:var(--font-display)] text-[15.5px] sm:text-[17px] font-bold tracking-[-0.012em] text-[#05192D] leading-snug">
+                      Tek seferlik ücretle anahtar teslim kurulur; sistem tamamen sizin olur.
+                    </p>
+                    <p className="text-[12.5px] sm:text-[13px] font-medium text-[#6B5420]/90">
+                      Aylık abonelik yok · İşletmenize özel geliştirilip eksiksiz teslim edilir.
+                    </p>
+                  </div>
                 </div>
               </motion.div>
 
+              {/* 3 Brushed Champagne-Gold Plaques */}
               <motion.div
-                initial={shouldReduceMotion ? false : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.4, delay: 0.32 }}
-                className="flex items-center gap-2.5 border-t border-neutral-950/10 pt-6 text-sm font-medium text-[#05192D]"
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.28 }}
+                className="grid grid-cols-1 gap-3.5 sm:grid-cols-3 sm:gap-4"
               >
-                <span className="hidden lg:inline-block font-mono text-[#0284C7]">←</span>
-                <span>
-                  İşletme türünüzü <span className="lg:hidden">yukarıdaki</span>
-                  <span className="hidden lg:inline">soldaki</span> listeden seçerek size özel sistemi inceleyin.
+                {[
+                  {
+                    icon: Globe,
+                    title: "Vitrin & E-Ticaret",
+                    body: (
+                      <>
+                        Müşteriye açılan hızlı web sitesi, online randevu ve komisyonsuz satış altyapısı.
+                      </>
+                    ),
+                  },
+                  {
+                    icon: BarChart3,
+                    title: "Ciro, Stok & Muhasebe",
+                    body: (
+                      <>
+                        Günlük kasa, gelir-gider, pazaryeri senkronizasyonu ve kişiye özel yönetim paneli.
+                      </>
+                    ),
+                  },
+                  {
+                    icon: ShieldCheck,
+                    title: "Alan Adı & Sunucu",
+                    body: (
+                      <>
+                        Size özel{" "}
+                        <span className="inline-block rounded border border-[#A8802C]/35 bg-white/55 px-1.5 py-0.5 font-mono text-[11.5px] font-semibold text-[#1C1406] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]">
+                          www.isletmenizinadi.com
+                        </span>{" "}
+                        alan adı, SSL güvenlik ve kesintisiz hızlı sunucu.
+                      </>
+                    ),
+                  },
+                ].map((item) => {
+                  const PillarIcon = item.icon;
+                  return (
+                    <div
+                      key={item.title}
+                      className="group relative overflow-hidden rounded-xl border border-[#C7A14A]/55 bg-[linear-gradient(145deg,#FCF7EA_0%,#F3E4BE_42%,#E8CF96_78%,#F5E9CB_100%)] p-4 sm:p-5 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.88),inset_0_-2px_0_rgba(138,98,24,0.26),0_12px_24px_-14px_rgba(112,78,18,0.34),0_3px_8px_-2px_rgba(112,78,18,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B89034]/75 hover:shadow-[inset_0_1.5px_0_rgba(255,255,255,0.95),inset_0_-2px_0_rgba(138,98,24,0.32),0_18px_32px_-14px_rgba(112,78,18,0.4),0_6px_12px_-3px_rgba(112,78,18,0.18)]"
+                    >
+                      {/* Subtle metallic sheen & brushed bevel */}
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-[linear-gradient(122deg,rgba(255,255,255,0.58)_0%,rgba(255,255,255,0.06)_38%,rgba(255,255,255,0)_58%,rgba(255,250,235,0.34)_100%)]"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-[3px] rounded-[9px] border border-[#9E7524]/18"
+                      />
+
+                      <div className="relative space-y-2.5">
+                        <div className="flex items-center gap-2">
+                          <PillarIcon className="h-[18px] w-[18px] shrink-0 text-[#865F14] drop-shadow-[0_1px_0_rgba(255,255,255,0.65)]" />
+                          <h2 className="font-[family-name:var(--font-display)] text-[15px] font-bold tracking-[-0.012em] text-[#1D1507] [text-shadow:0_1px_0_rgba(255,255,255,0.55)]">
+                            {item.title}
+                          </h2>
+                        </div>
+                        <div className="h-[1px] w-full bg-gradient-to-r from-[#9A7120]/40 via-[#9A7120]/15 to-transparent" />
+                        <p className="text-[13.5px] text-[#3F3116] leading-[1.6] [text-shadow:0_1px_0_rgba(255,255,255,0.38)]">
+                          {item.body}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </motion.div>
+
+              {/* Inviting Interactive Direction Prompt */}
+              <motion.div
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.34 }}
+                className="flex items-center gap-3 pt-1"
+              >
+                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#0284C7]/25 bg-sky-50/90 font-mono text-xs font-bold text-[#0284C7]">
+                  <span className="hidden lg:inline">←</span>
+                  <span className="lg:hidden">↑</span>
                 </span>
+                <p className="font-[family-name:var(--font-display)] text-[14px] sm:text-[14.5px] font-semibold text-[#05192D]">
+                  İşletme türünüzü <span className="lg:hidden text-[#0284C7]">yukarıdaki</span>
+                  <span className="hidden lg:inline text-[#0284C7]">soldaki</span> listeden seçin, sektörünüze özel sistemi anında inceleyin.
+                </p>
               </motion.div>
             </motion.div>
           ) : (
@@ -1571,9 +1721,9 @@ export function SectorPackages({
             {activePkg.summary}
           </p>
 
-          {/* 3-Layer System Breakdown — Mobile: compact 3-tab card with warm gold active state & 3s auto-cycle */}
-          <div className="sm:hidden rounded-2xl border border-[#05192D]/12 bg-white/90 p-3 shadow-[0_10px_26px_-14px_rgba(5,25,45,0.14)] space-y-3">
-            <div className="grid grid-cols-3 gap-1.5 rounded-xl bg-[#F4F3EF] p-1">
+          {/* 3-Layer System Breakdown — Mobile: compact 3-tab brushed-gold plaque with 3s auto-cycle */}
+          <div className="sm:hidden rounded-2xl border border-[#C7A14A]/50 bg-[linear-gradient(155deg,#FDF9EE_0%,#F6E9C8_48%,#ECD6A2_100%)] p-3 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.9),inset_0_-2px_0_rgba(138,98,24,0.24),0_12px_24px_-14px_rgba(112,78,18,0.34)] space-y-3">
+            <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-[#B89034]/25 bg-[#1D1507]/[0.06] p-1">
               {(
                 [
                   { key: "vitrin" as const, label: "Vitrin" },
@@ -1591,16 +1741,16 @@ export function SectorPackages({
                       setMobilePillarLocked(true);
                     }}
                     className={cn(
-                      "flex items-center justify-center gap-1.5 rounded-lg py-2 px-1 text-xs font-semibold transition-all duration-300 cursor-pointer border",
+                      "flex items-center justify-center gap-1.5 rounded-lg py-2 px-1 text-xs font-bold transition-all duration-300 cursor-pointer border",
                       isTabActive
-                        ? "border-[#C8A45D]/60 bg-gradient-to-b from-[#FCF7E8] to-[#F5E6C4] text-[#5C4312] shadow-[0_4px_12px_-6px_rgba(180,136,48,0.45),inset_0_1px_0_rgba(255,255,255,0.85)]"
-                        : "border-transparent text-neutral-500 hover:text-[#05192D]"
+                        ? "border-[#B8892D]/70 bg-gradient-to-b from-[#1A2B3E] to-[#0B1929] text-[#F7E09B] shadow-[0_6px_14px_-6px_rgba(5,25,45,0.55),inset_0_1px_0_rgba(255,235,175,0.28)]"
+                        : "border-transparent text-[#5E481A] hover:text-[#1D1507]"
                     )}
                   >
                     <span
                       className={cn(
                         "h-1.5 w-1.5 rounded-full shrink-0 transition-colors",
-                        isTabActive ? "bg-[#B8892D]" : "bg-neutral-300"
+                        isTabActive ? "bg-[#E6BE62]" : "bg-[#A88438]/45"
                       )}
                     />
                     <span>{tab.label}</span>
@@ -1609,54 +1759,93 @@ export function SectorPackages({
               })}
             </div>
 
-            <div className="px-1.5 pb-1 min-h-[72px]">
+            <div className="relative overflow-hidden rounded-xl border border-[#B89034]/30 bg-white/55 px-3.5 py-3 min-h-[96px] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
               <AnimatePresence mode="wait">
-                <motion.p
+                <motion.div
                   key={`${activePkg.id}-${mobilePillar}`}
-                  initial={shouldReduceMotion ? false : { opacity: 0, y: 4 }}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 5 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={shouldReduceMotion ? undefined : { opacity: 0, y: -4 }}
+                  exit={shouldReduceMotion ? undefined : { opacity: 0, y: -5 }}
                   transition={{ duration: 0.22 }}
-                  className="text-[13.5px] leading-relaxed text-neutral-700"
+                  className="space-y-1.5"
                 >
-                  {mobilePillar === "vitrin"
-                    ? activePkg.vitrin
-                    : mobilePillar === "operasyon"
-                      ? activePkg.operasyon
-                      : activePkg.muhasebe}
-                </motion.p>
+                  <div className="flex items-center gap-2">
+                    {mobilePillar === "vitrin" ? (
+                      <Globe className="h-4 w-4 shrink-0 text-[#865F14]" />
+                    ) : mobilePillar === "operasyon" ? (
+                      <Layers className="h-4 w-4 shrink-0 text-[#865F14]" />
+                    ) : (
+                      <BarChart3 className="h-4 w-4 shrink-0 text-[#865F14]" />
+                    )}
+                    <span className="font-[family-name:var(--font-display)] text-[13px] font-bold tracking-[-0.01em] text-[#1D1507]">
+                      {mobilePillar === "vitrin"
+                        ? "Vitrin & E-Ticaret"
+                        : mobilePillar === "operasyon"
+                          ? "Operasyon & Stok"
+                          : "Ciro & Muhasebe"}
+                    </span>
+                  </div>
+                  <div className="h-[1px] w-full bg-gradient-to-r from-[#9A7120]/35 via-[#9A7120]/12 to-transparent" />
+                  <p className="text-[14.5px] font-medium leading-[1.6] text-[#1E1608]">
+                    {mobilePillar === "vitrin"
+                      ? activePkg.vitrin
+                      : mobilePillar === "operasyon"
+                        ? activePkg.operasyon
+                        : activePkg.muhasebe}
+                  </p>
+                </motion.div>
               </AnimatePresence>
             </div>
           </div>
 
-          {/* 3-Layer System Breakdown — Desktop/Tablet */}
-          <div className="hidden sm:block divide-y divide-neutral-950/8 border-y border-neutral-950/10">
-            <div className="py-3.5 grid grid-cols-12 gap-5">
-              <span className="col-span-4 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0284C7]">
-                Vitrin &amp; E-Ticaret
-              </span>
-              <p className="col-span-8 text-[13.5px] text-neutral-700 leading-relaxed">
-                {activePkg.vitrin}
-              </p>
-            </div>
+          {/* 3-Layer System Breakdown — Desktop/Tablet Horizontal Brushed-Gold Plaques */}
+          <div className="hidden sm:flex flex-col gap-2.5">
+            {[
+              {
+                icon: Globe,
+                label: "Vitrin & E-Ticaret",
+                text: activePkg.vitrin,
+              },
+              {
+                icon: Layers,
+                label: "Operasyon & Stok",
+                text: activePkg.operasyon,
+              },
+              {
+                icon: BarChart3,
+                label: "Ciro & Muhasebe",
+                text: activePkg.muhasebe,
+              },
+            ].map((row) => {
+              const RowIcon = row.icon;
+              return (
+                <div
+                  key={row.label}
+                  className="group relative overflow-hidden rounded-xl border border-[#C7A14A]/55 bg-[linear-gradient(135deg,#FCF7EA_0%,#F3E4BE_45%,#E9D29B_82%,#F5E9CB_100%)] px-4 py-3.5 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.88),inset_0_-2px_0_rgba(138,98,24,0.24),0_10px_20px_-14px_rgba(112,78,18,0.32),0_2px_6px_-2px_rgba(112,78,18,0.14)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B89034]/75 hover:shadow-[inset_0_1.5px_0_rgba(255,255,255,0.95),inset_0_-2px_0_rgba(138,98,24,0.3),0_14px_26px_-14px_rgba(112,78,18,0.38),0_4px_10px_-2px_rgba(112,78,18,0.16)]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.56)_0%,rgba(255,255,255,0.05)_40%,rgba(255,255,255,0)_60%,rgba(255,250,235,0.3)_100%)]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-[3px] rounded-[9px] border border-[#9E7524]/16"
+                  />
 
-            <div className="py-3.5 grid grid-cols-12 gap-5">
-              <span className="col-span-4 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#05192D]">
-                Operasyon &amp; Stok
-              </span>
-              <p className="col-span-8 text-[13.5px] text-neutral-700 leading-relaxed">
-                {activePkg.operasyon}
-              </p>
-            </div>
-
-            <div className="py-3.5 grid grid-cols-12 gap-5">
-              <span className="col-span-4 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
-                Ciro &amp; Muhasebe
-              </span>
-              <p className="col-span-8 text-[13.5px] text-neutral-700 leading-relaxed">
-                {activePkg.muhasebe}
-              </p>
-            </div>
+                  <div className="relative grid grid-cols-12 items-start gap-4">
+                    <div className="col-span-4 flex items-center gap-2 pt-0.5">
+                      <RowIcon className="h-4 w-4 shrink-0 text-[#865F14] drop-shadow-[0_1px_0_rgba(255,255,255,0.65)]" />
+                      <span className="font-[family-name:var(--font-display)] text-[13.5px] font-bold tracking-[-0.01em] text-[#1D1507] [text-shadow:0_1px_0_rgba(255,255,255,0.55)]">
+                        {row.label}
+                      </span>
+                    </div>
+                    <p className="col-span-8 border-l border-[#9A7120]/25 pl-4 text-[13.5px] text-[#3A2C12] leading-[1.6] [text-shadow:0_1px_0_rgba(255,255,255,0.38)]">
+                      {row.text}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
 
           {/* Highlighted Modules */}
@@ -1675,10 +1864,10 @@ export function SectorPackages({
           </div>
 
           <div className="flex flex-col gap-3 border-t border-neutral-950/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-neutral-500">
+            <p className="text-xs text-neutral-500 leading-snug">
               Mobil uyumlu yönetim paneliyle anahtar teslim kurulum.
             </p>
-            <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5">
+            <div className="flex items-center gap-2.5 shrink-0">
               {activePkg.demoUrl ? (
                 <button
                   type="button"
@@ -1686,17 +1875,20 @@ export function SectorPackages({
                     setActiveDemo({
                       sector: activePkg.sector,
                       url: activePkg.demoUrl!,
+                      openedAt: Date.now(),
                     })
                   }
-                  className="btn-sc-secondary group inline-flex h-11 sm:h-10 w-full sm:w-auto shrink-0 items-center justify-center gap-2 px-5 text-sm cursor-pointer"
+                  className="group relative overflow-hidden inline-flex h-11 sm:h-10 flex-1 sm:flex-none shrink-0 items-center justify-center gap-2 rounded-[10px] border border-[#38BDF8]/40 bg-gradient-to-r from-[#0284C7] via-[#0369A1] to-[#0284C7] bg-[length:200%_100%] px-4 sm:px-5 font-[family-name:var(--font-display)] text-[13.5px] font-semibold tracking-[0.01em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_10px_22px_-10px_rgba(2,132,199,0.68)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-right hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_14px_28px_-10px_rgba(2,132,199,0.82)] active:translate-y-0 cursor-pointer whitespace-nowrap"
                 >
-                  <Eye className="h-4 w-4 text-[#0284C7] transition-transform duration-300 group-hover:scale-110" />
-                  Demoyu Görüntüle
+                  <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/18 ring-1 ring-white/30 transition-transform duration-300 group-hover:scale-110">
+                    <Play className="h-2.5 w-2.5 fill-white text-white translate-x-[0.5px]" />
+                  </span>
+                  <span>Demoyu Görüntüle</span>
                 </button>
               ) : null}
               <Link
                 href={`/contact?service=${encodeURIComponent(activePkg.sector + " Sistemi")}`}
-                className="btn-sc-primary group inline-flex h-11 sm:h-10 w-full sm:w-auto shrink-0 items-center justify-center gap-2.5 px-6 text-sm"
+                className="btn-sc-primary group inline-flex h-11 sm:h-10 flex-1 sm:flex-none shrink-0 items-center justify-center gap-2 px-4 sm:px-5 text-[13.5px] whitespace-nowrap"
               >
                 Bu Sistemi Talep Et
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -1710,6 +1902,7 @@ export function SectorPackages({
 
       <DemoViewerModal
         open={Boolean(activeDemo)}
+        openedAt={activeDemo?.openedAt ?? 0}
         sector={activeDemo?.sector ?? activePkg?.sector ?? ""}
         demoUrl={activeDemo?.url ?? activePkg?.demoUrl ?? ""}
         onClose={() => setActiveDemo(null)}

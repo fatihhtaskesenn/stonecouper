@@ -8,9 +8,12 @@ import { ArrowUpRight, Monitor, Smartphone, X } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
 
 const DESKTOP_VIRTUAL_WIDTH = 1760;
+const MIN_BOOT_DURATION_MS = 2000;
+const emptySubscribe = () => () => {};
 
 interface DemoViewerModalProps {
   open: boolean;
+  openedAt?: number;
   sector: string;
   demoUrl: string;
   onClose: () => void;
@@ -60,10 +63,16 @@ function DemoBootScreen({
 
 export function DemoViewerModal({
   open,
+  openedAt = 0,
   sector,
   demoUrl,
   onClose,
 }: DemoViewerModalProps) {
+  const isClient = React.useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
   const [viewport, setViewport] = React.useState<"desktop" | "mobile">(() =>
     typeof window !== "undefined" && window.innerWidth < 768 ? "mobile" : "desktop"
   );
@@ -71,6 +80,7 @@ export function DemoViewerModal({
     typeof window !== "undefined" ? window.innerWidth < 768 : false
   );
   const [loadedUrls, setLoadedUrls] = React.useState<Record<string, boolean>>({});
+  const [settledOpenedAt, setSettledOpenedAt] = React.useState(0);
   const screenBoxRef = React.useRef<HTMLDivElement>(null);
   const [screenSize, setScreenSize] = React.useState({ width: 0, height: 0 });
 
@@ -81,7 +91,18 @@ export function DemoViewerModal({
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  const isLoading = Boolean(demoUrl) && !loadedUrls[demoUrl];
+  React.useEffect(() => {
+    if (!open || !openedAt) return;
+    const timer = window.setTimeout(() => {
+      setSettledOpenedAt(openedAt);
+    }, MIN_BOOT_DURATION_MS);
+    return () => window.clearTimeout(timer);
+  }, [open, openedAt]);
+
+  const isIframeLoaded = Boolean(demoUrl) && Boolean(loadedUrls[demoUrl]);
+  const isMinBootWaiting =
+    open && openedAt > 0 && settledOpenedAt !== openedAt;
+  const isLoading = Boolean(demoUrl) && (!isIframeLoaded || isMinBootWaiting);
 
   const markLoaded = React.useCallback((url: string) => {
     setLoadedUrls((prev) => (prev[url] ? prev : { ...prev, [url]: true }));
@@ -121,7 +142,7 @@ export function DemoViewerModal({
     return () => ro.disconnect();
   }, [demoUrl, open, viewport]);
 
-  if (!demoUrl || typeof document === "undefined") return null;
+  if (!demoUrl || !isClient) return null;
 
   const isDesktop = !isMobileScreen && viewport === "desktop";
   const scale =

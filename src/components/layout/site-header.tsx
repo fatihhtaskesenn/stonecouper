@@ -38,10 +38,10 @@ export function SiteHeader({ settings: _settings }: { settings: SiteSettings }) 
     <>
       <header
         className={cn(
-          "fixed top-0 inset-x-0 z-50 transition-all duration-300",
+          "hidden lg:block fixed top-0 inset-x-0 z-50 transition-all duration-300",
           scrolled
-            ? "bg-[#F4F3EF]/90 backdrop-blur-xl py-3 lg:py-4 border-b border-neutral-950/8"
-            : "bg-transparent py-3.5 lg:py-5"
+            ? "bg-[#F4F3EF]/90 backdrop-blur-xl py-4 border-b border-neutral-950/8"
+            : "bg-transparent py-5"
         )}
       >
         <div className="mx-auto flex w-full max-w-7xl items-center justify-center px-4 sm:px-6 lg:px-8 relative">
@@ -86,24 +86,6 @@ export function SiteHeader({ settings: _settings }: { settings: SiteSettings }) 
             >
               Proje Başlat
               <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          {/* Mobile Minimal Top Bar (no hamburger — nav lives in bottom app bar) */}
-          <div className="flex w-full items-center justify-between gap-3 lg:hidden">
-            <Link
-              href="/"
-              className="font-[family-name:var(--font-display)] text-[13px] font-bold tracking-[0.18em] text-[#05192D]"
-            >
-              STONE COUPER
-            </Link>
-
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#05192D] hover:text-[#0284C7] transition-colors"
-            >
-              Proje Başlat
-              <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
         </div>
