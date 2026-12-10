@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import {
-  ArrowUpRight,
   Home,
   LayoutGrid,
   Mail,
@@ -77,17 +76,6 @@ export function SiteHeader({ settings: _settings }: { settings: SiteSettings }) 
               );
             })}
           </nav>
-
-          {/* Desktop Right CTA */}
-          <div className="hidden lg:flex items-center absolute right-4 sm:right-6 lg:right-8">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-1.5 text-[15px] font-semibold tracking-[0.02em] text-[#05192D] hover:text-[#0284C7] transition-colors"
-            >
-              Proje Başlat
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </div>
         </div>
       </header>
 
