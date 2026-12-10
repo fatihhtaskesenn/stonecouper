@@ -19,38 +19,60 @@ const spaceGrotesk = Space_Grotesk({
   weight: ["600", "700"],
 });
 
+const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.stonecouper.com"
+).replace(/\/$/, "");
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "STONE COUPER | Dijital Ürün ve Yazılım Mühendisliği",
-    template: "%s | STONE COUPER",
+    default: "Stone Couper | İşletmelere Özel Yazılım ve Dijital Çözümler",
+    template: "%s | Stone Couper",
   },
   description:
-    "Web, mobil ve özel yazılım çözümleriyle fikirlerinizi gerçek, ölçeklenebilir dijital ürünlere dönüştürüyoruz.",
+    "Stone Couper; işletmelere özel dijital vitrin, e-ticaret, satış, ciro takibi, ön muhasebe ve yönetim sistemleri geliştiren yazılım ve teknoloji şirketidir.",
+  applicationName: "Stone Couper",
+  authors: [{ name: "Stone Couper", url: SITE_URL }],
+  creator: "Stone Couper",
+  publisher: "Stone Couper",
   keywords: [
-    "STONE COUPER",
-    "yazılım şirketi",
-    "web geliştirme",
-    "mobil uygulama geliştirme",
-    "özel yazılım",
-    "dijital ürün stüdyosu",
-    "otomasyon",
+    "Stone Couper",
+    "StoneCouper",
+    "Stone Couper Yazılım",
+    "Stone Couper Teknoloji",
+    "Stone Couper Software",
+    "işletmelere özel yazılım",
+    "işletme yönetim sistemleri",
+    "işletmelere özel web sitesi",
+    "satış takip sistemi",
+    "ciro takip sistemi",
+    "ön muhasebe yazılımı",
+    "özel yazılım geliştirme",
+    "dijital işletme sistemleri",
   ],
   openGraph: {
     type: "website",
     locale: "tr_TR",
-    siteName: "STONE COUPER",
-    title: "STONE COUPER | Dijital Ürün ve Yazılım Mühendisliği",
+    url: SITE_URL,
+    siteName: "Stone Couper",
+    title: "Stone Couper | İşletmelere Özel Yazılım ve Dijital Çözümler",
     description:
-      "Web, mobil ve özel yazılım çözümleriyle fikirlerinizi gerçek, ölçeklenebilir dijital ürünlere dönüştürüyoruz.",
+      "Stone Couper; işletmelere özel dijital vitrin, e-ticaret, satış, ciro takibi, ön muhasebe ve yönetim sistemleri geliştiren yazılım ve teknoloji şirketidir.",
     images: [
       {
         url: "/logo/stone-couper-logo.png",
         width: 1200,
         height: 630,
-        alt: "STONE COUPER",
+        alt: "Stone Couper — İşletmelere Özel Yazılım ve Dijital Çözümler",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Stone Couper | İşletmelere Özel Yazılım ve Dijital Çözümler",
+    description:
+      "İşletmelere özel dijital vitrin, e-ticaret, ciro takibi, ön muhasebe ve yönetim sistemleri.",
+    images: ["/logo/stone-couper-logo.png"],
   },
   icons: {
     icon: "/logo/stone-couper-logo.png",

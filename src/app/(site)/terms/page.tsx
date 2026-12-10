@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Kullanım Koşulları",
+  description: "Stone Couper web sitesi kullanım koşulları.",
+  alternates: {
+    canonical: "/terms",
+  },
 };
 
 export default function TermsPage() {

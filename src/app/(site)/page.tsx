@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import {
@@ -9,6 +10,17 @@ import { Reveal } from "@/components/motion/reveal";
 import { PendulumHero } from "@/components/site/pendulum-hero";
 import { ComputerScreen, DeviceShowcase } from "@/components/site/computer-screen";
 import { Badge } from "@/components/ui/badge";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "Stone Couper | İşletmelere Özel Yazılım ve Dijital Çözümler",
+  },
+  description:
+    "Stone Couper; işletmelere özel dijital vitrin, e-ticaret, satış, ciro takibi, ön muhasebe ve yönetim sistemleri geliştiren yazılım ve teknoloji şirketidir.",
+  alternates: {
+    canonical: "/",
+  },
+};
 
 const PRODUCT_STATUS_LABELS: Record<
   string,

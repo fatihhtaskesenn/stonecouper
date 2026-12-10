@@ -2,7 +2,10 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ServicesView } from "@/components/site/services-view";
+import { JsonLd } from "@/components/seo/json-ld";
 import { SECTOR_META_LIST, getSectorMetaById } from "@/lib/content/sectors";
+
+const SITE_URL = "https://www.stonecouper.com";
 
 export function generateStaticParams() {
   return SECTOR_META_LIST.map((item) => ({ slug: item.id }));
@@ -21,9 +24,13 @@ export async function generateMetadata({
   return {
     title: `${sector.sector} Yazılım Sistemi`,
     description: sector.description,
+    alternates: {
+      canonical: `/services/${sector.id}`,
+    },
     openGraph: {
-      title: `${sector.sector} Yazılım Sistemi | STONE COUPER`,
+      title: `${sector.sector} Yazılım Sistemi | Stone Couper`,
       description: sector.description,
+      url: `/services/${sector.id}`,
     },
   };
 }
@@ -38,7 +45,51 @@ async function SectorServiceLoader({
   if (!sector) {
     notFound();
   }
-  return <ServicesView initialSelectedId={sector.id} />;
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Ana Sayfa",
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Ürünler",
+            item: `${SITE_URL}/services`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: sector.sector,
+            item: `${SITE_URL}/services/${sector.id}`,
+          },
+        ],
+      },
+      {
+        "@type": "Service",
+        name: `${sector.sector} Yazılım Sistemi`,
+        description: sector.description,
+        url: `${SITE_URL}/services/${sector.id}`,
+        provider: {
+          "@id": `${SITE_URL}/#organization`,
+        },
+        areaServed: "TR",
+      },
+    ],
+  };
+
+  return (
+    <>
+      <JsonLd data={schema} />
+      <ServicesView initialSelectedId={sector.id} />
+    </>
+  );
 }
 
 export default function SectorServicePage({

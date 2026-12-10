@@ -50,6 +50,14 @@ export async function generateMetadata({
   return {
     title: `${meta.shortLabel} — Proje Başlat`,
     description: meta.description,
+    alternates: {
+      canonical: `/proje-baslat/${type}`,
+    },
+    openGraph: {
+      title: `${meta.shortLabel} — Proje Başlat | Stone Couper`,
+      description: meta.description,
+      url: `/proje-baslat/${type}`,
+    },
   };
 }
 

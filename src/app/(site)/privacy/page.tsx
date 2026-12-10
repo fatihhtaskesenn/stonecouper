@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Gizlilik Politikası",
+  description: "Stone Couper gizlilik ve kişisel veri güvenliği politikası.",
+  alternates: {
+    canonical: "/privacy",
+  },
 };
 
 export default function PrivacyPage() {

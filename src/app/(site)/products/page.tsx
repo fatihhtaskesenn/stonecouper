@@ -5,8 +5,18 @@ import { Reveal } from "@/components/motion/reveal";
 import { ProductsFilter } from "@/components/site/products-filter";
 
 export const metadata: Metadata = {
-  title: "Projeler",
-  description: "STONE COUPER tarafından geliştirilen projeler ve bu projeleri kullanan kurumlar.",
+  title: "Yaptığımız İşler ve Projeler",
+  description:
+    "Stone Couper tarafından geliştirilen işletmelere özel web, randevu, ciro takibi ve yönetim sistemi projeleri.",
+  alternates: {
+    canonical: "/products",
+  },
+  openGraph: {
+    title: "Yaptığımız İşler ve Projeler | Stone Couper",
+    description:
+      "Stone Couper tarafından geliştirilen işletmelere özel web, randevu, ciro takibi ve yönetim sistemi projeleri.",
+    url: "/products",
+  },
 };
 
 export default async function ProductsPage() {

@@ -26,7 +26,17 @@ function InstagramIcon({ className }: { className?: string }) {
 
 export const metadata: Metadata = {
   title: "İletişim",
-  description: "STONE COUPER iletişim kanalları, Instagram ve mesaj bırakma formu.",
+  description:
+    "Stone Couper ile iletişime geçin; işletmenize özel web sitesi, e-ticaret, ciro takibi ve yönetim sistemi teklifi alın.",
+  alternates: {
+    canonical: "/contact",
+  },
+  openGraph: {
+    title: "İletişim | Stone Couper",
+    description:
+      "İşletmenize özel yazılım ve dijital yönetim sistemleri için Stone Couper ile iletişime geçin.",
+    url: "/contact",
+  },
 };
 
 async function ContactFormLoader({

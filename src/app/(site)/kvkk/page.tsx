@@ -4,7 +4,10 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "KVKK Aydınlatma Metni",
   description:
-    "6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında STONE COUPER aydınlatma metni.",
+    "6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında Stone Couper aydınlatma metni.",
+  alternates: {
+    canonical: "/kvkk",
+  },
 };
 
 export default function KvkkPage() {

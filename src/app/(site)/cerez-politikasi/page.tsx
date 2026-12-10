@@ -5,7 +5,10 @@ import { CookieSettingsButton } from "@/components/site/cookie-settings-button";
 export const metadata: Metadata = {
   title: "Çerez Politikası",
   description:
-    "STONE COUPER web sitesinde kullanılan çerez türleri ve 6698 sayılı KVKK kapsamında çerez tercih yönetimi.",
+    "Stone Couper web sitesinde kullanılan çerez türleri ve 6698 sayılı KVKK kapsamında çerez tercih yönetimi.",
+  alternates: {
+    canonical: "/cerez-politikasi",
+  },
 };
 
 export default function CookiePolicyPage() {
