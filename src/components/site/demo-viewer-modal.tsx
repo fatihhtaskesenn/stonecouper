@@ -318,7 +318,7 @@ export function DemoViewerModal({
                 src={demoUrl}
                 title={`${sector} Canlı Demo`}
                 onLoad={() => markLoaded(demoUrl)}
-                referrerPolicy="no-referrer"
+                referrerPolicy="origin"
                 sandbox="allow-scripts allow-same-origin allow-forms"
                 allow=""
                 draggable={false}
