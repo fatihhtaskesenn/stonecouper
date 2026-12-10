@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { CookieConsent } from "@/components/site/cookie-consent";
 import { getSiteSettings } from "@/lib/content/queries";
 
 async function SiteShell({ children }: { children: React.ReactNode }) {
@@ -15,6 +16,7 @@ async function SiteShell({ children }: { children: React.ReactNode }) {
         <Suspense fallback={<div className="min-h-[60vh]" />}>{children}</Suspense>
       </main>
       <SiteFooter settings={settings} />
+      <CookieConsent />
     </div>
   );
 }

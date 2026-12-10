@@ -1,130 +1,240 @@
 import Link from "next/link";
-import { Box, FolderKanban, Mail, FileCheck2, ArrowRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  Box,
+  FolderKanban,
+  Mail,
+  MailOpen,
+  Phone,
+  Tag,
+} from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
+import { localList } from "@/lib/admin/local-store";
 import { formatDate } from "@/lib/utils/cn";
-import { Badge } from "@/components/ui/badge";
 import type { ContactMessage } from "@/types/database";
 
 export default async function AdminDashboardPage() {
   const supabase = await createClient();
 
+  let totalProducts = 0;
+  let totalProjects = 0;
+  let totalMessages = 0;
+  let unreadMessages = 0;
+  let recentMessages: ContactMessage[] = [];
+
   if (!supabase) {
-    return (
-      <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-6 text-sm text-amber-200">
-        Veritabanı bağlantısı yapılandırılmamış.
-      </div>
-    );
+    const localProducts = localList("products");
+    const localProjects = localList("projects");
+    const localMessages = localList("contact_messages") as unknown as ContactMessage[];
+
+    totalProducts = localProducts.length;
+    totalProjects = localProjects.length;
+    totalMessages = localMessages.length;
+    unreadMessages = localMessages.filter((m) => !m.is_read).length;
+    recentMessages = localMessages.slice(0, 6);
+  } else {
+    const [
+      productsRes,
+      projectsRes,
+      messagesRes,
+      unreadRes,
+      recentMessagesRes,
+    ] = await Promise.all([
+      supabase.from("products").select("id", { count: "exact", head: true }),
+      supabase.from("projects").select("id", { count: "exact", head: true }),
+      supabase.from("contact_messages").select("id", { count: "exact", head: true }),
+      supabase
+        .from("contact_messages")
+        .select("id", { count: "exact", head: true })
+        .eq("is_read", false),
+      supabase
+        .from("contact_messages")
+        .select("*")
+        .order("created_at", { ascending: false })
+        .limit(6)
+        .returns<ContactMessage[]>(),
+    ]);
+
+    totalProducts = productsRes.count ?? 0;
+    totalProjects = projectsRes.count ?? 0;
+    totalMessages = messagesRes.count ?? 0;
+    unreadMessages = unreadRes.count ?? 0;
+    recentMessages = recentMessagesRes.data ?? [];
   }
 
-  const [
-    productsRes,
-    projectsRes,
-    messagesRes,
-    publishedProductsRes,
-    publishedProjectsRes,
-    publishedPostsRes,
-    recentMessagesRes,
-  ] = await Promise.all([
-    supabase.from("products").select("id", { count: "exact", head: true }),
-    supabase.from("projects").select("id", { count: "exact", head: true }),
-    supabase.from("contact_messages").select("id", { count: "exact", head: true }),
-    supabase
-      .from("products")
-      .select("id", { count: "exact", head: true })
-      .eq("status", "published"),
-    supabase
-      .from("projects")
-      .select("id", { count: "exact", head: true })
-      .eq("status", "published"),
-    supabase
-      .from("blog_posts")
-      .select("id", { count: "exact", head: true })
-      .eq("status", "published"),
-    supabase
-      .from("contact_messages")
-      .select("*")
-      .order("created_at", { ascending: false })
-      .limit(5)
-      .returns<ContactMessage[]>(),
-  ]);
-
-  const totalProducts = productsRes.count ?? 0;
-  const totalProjects = projectsRes.count ?? 0;
-  const totalMessages = messagesRes.count ?? 0;
-  const publishedTotal =
-    (publishedProductsRes.count ?? 0) +
-    (publishedProjectsRes.count ?? 0) +
-    (publishedPostsRes.count ?? 0);
-  const recentMessages = recentMessagesRes.data ?? [];
-
   const stats = [
-    { label: "Toplam Ürün", value: totalProducts, icon: Box, href: "/admin/products" },
-    { label: "Toplam Proje", value: totalProjects, icon: FolderKanban, href: "/admin/projects" },
-    { label: "İletişim Talepleri", value: totalMessages, icon: Mail, href: "/admin/messages" },
-    { label: "Yayındaki İçerikler", value: publishedTotal, icon: FileCheck2, href: "/admin/pages" },
+    {
+      label: "Okunmamış Talep",
+      value: unreadMessages,
+      icon: MailOpen,
+      href: "/admin/messages",
+      accent: "from-[#0284C7] to-[#38BDF8]",
+      iconClass: "bg-sky-50 text-[#0284C7] border-sky-200/80",
+    },
+    {
+      label: "Toplam Mesaj",
+      value: totalMessages,
+      icon: Mail,
+      href: "/admin/messages",
+      accent: "from-[#143528] to-[#2B6E52]",
+      iconClass: "bg-emerald-50 text-emerald-700 border-emerald-200/80",
+    },
+    {
+      label: "Ürünler",
+      value: totalProducts,
+      icon: Box,
+      href: "/admin/products",
+      accent: "from-[#05192D] to-[#1D3B58]",
+      iconClass: "bg-slate-100 text-[#05192D] border-slate-200",
+    },
+    {
+      label: "Projeler",
+      value: totalProjects,
+      icon: FolderKanban,
+      href: "/admin/projects",
+      accent: "from-[#B48222] to-[#DEC17A]",
+      iconClass: "bg-amber-50 text-[#8A6218] border-amber-200/80",
+    },
   ];
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold text-[#05192D]">Dashboard</h1>
-        <p className="mt-1 text-sm text-neutral-600">
-          STONE COUPER içerik ve talep durum özeti.
-        </p>
+    <div className="space-y-7">
+      {/* Executive Deep Forest-Green Welcome Banner */}
+      <div className="relative overflow-hidden rounded-2xl border border-[#2B5B47]/70 bg-[linear-gradient(135deg,#143528_0%,#0E281E_55%,#091D15_100%)] p-6 sm:p-7 text-white shadow-[0_18px_40px_-18px_rgba(8,28,20,0.5)]">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-[4px] rounded-[13px] border border-[#DEC17A]/18"
+        />
+        <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1.5">
+            <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#DEC17A]">
+              STONE COUPER · Kontrol Merkezi
+            </span>
+            <h1 className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl font-bold tracking-tight text-[#F7F4EC]">
+              Hoş geldiniz
+            </h1>
+            <p className="text-sm text-[#CBE0D6]">
+              {unreadMessages > 0
+                ? `Şu an yanıt bekleyen ${unreadMessages} okunmamış talebiniz bulunuyor.`
+                : "Tüm gelen talepler güncel durumda; yeni başvurular anında buraya düşer."}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <Link
+              href="/admin/messages"
+              className="inline-flex h-10 items-center gap-2 rounded-[10px] border border-[#DEC17A]/45 bg-[#DEC17A] px-4 text-xs font-bold text-[#0E281E] shadow-sm hover:bg-[#ebd394] transition-colors"
+            >
+              Talepleri İncele
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+            <Link
+              href="/admin/settings"
+              className="inline-flex h-10 items-center gap-2 rounded-[10px] border border-white/15 bg-white/8 px-4 text-xs font-semibold text-white hover:bg-white/15 transition-colors"
+            >
+              Genel Ayarlar
+            </Link>
+          </div>
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      {/* 4 Minimal High-Craft KPI Cards */}
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {stats.map((stat) => {
           const Icon = stat.icon;
           return (
             <Link
               key={stat.label}
               href={stat.href}
-              className="rounded-2xl border border-neutral-950/10 bg-white p-5 transition-colors hover:border-[#0284C7]/45"
+              className="group relative overflow-hidden rounded-2xl border border-[#05192D]/8 bg-white p-5 shadow-[0_8px_24px_-16px_rgba(5,25,45,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0284C7]/35 hover:shadow-[0_14px_30px_-14px_rgba(5,25,45,0.22)]"
             >
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-neutral-500">{stat.label}</span>
-                <Icon className="h-4 w-4 text-[#0284C7]" />
+              <span
+                aria-hidden="true"
+                className={`absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r ${stat.accent}`}
+              />
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-neutral-500">
+                  {stat.label}
+                </span>
+                <span
+                  className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border ${stat.iconClass}`}
+                >
+                  <Icon className="h-4 w-4" />
+                </span>
               </div>
-              <p className="mt-3 text-3xl font-bold text-[#05192D]">{stat.value}</p>
+              <p className="mt-4 font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-bold tracking-tight tabular-nums text-[#05192D]">
+                {stat.value}
+              </p>
             </Link>
           );
         })}
       </div>
 
-      <div className="rounded-2xl border border-neutral-950/10 bg-white p-6">
-        <div className="flex items-center justify-between">
-          <h2 className="text-base font-bold text-[#05192D]">Son İletişim Mesajları</h2>
+      {/* Recent Requests Feed */}
+      <div className="rounded-2xl border border-[#05192D]/8 bg-white p-5 sm:p-6 shadow-[0_10px_30px_-18px_rgba(5,25,45,0.14)]">
+        <div className="flex items-center justify-between gap-4 border-b border-neutral-950/8 pb-4">
+          <div>
+            <h2 className="font-[family-name:var(--font-display)] text-base sm:text-lg font-bold text-[#05192D]">
+              Son Gelen Talepler
+            </h2>
+            <p className="text-xs text-neutral-500">
+              İletişim ve Proje Başlat sayfalarından gelen son başvurular.
+            </p>
+          </div>
           <Link
             href="/admin/messages"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-[#0284C7] hover:text-[#05192D]"
+            className="inline-flex items-center gap-1 rounded-lg border border-[#05192D]/10 px-3 py-1.5 text-xs font-semibold text-[#05192D] hover:border-[#0284C7]/40 hover:text-[#0284C7] transition-colors"
           >
-            Tümünü Gör <ArrowRight className="h-3.5 w-3.5" />
+            Tümünü Gör
+            <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
         {recentMessages.length === 0 ? (
-          <p className="mt-6 text-sm text-neutral-500">
-            Henüz gelen iletişim talebi bulunmuyor.
-          </p>
+          <div className="py-12 text-center space-y-2">
+            <p className="text-sm font-medium text-[#05192D]">
+              Henüz gelen talep bulunmuyor
+            </p>
+            <p className="text-xs text-neutral-500">
+              Sitedeki iletişim veya proje başlat formları doldurulduğunda anında burada listelenir.
+            </p>
+          </div>
         ) : (
-          <div className="mt-4 divide-y divide-neutral-950/8">
+          <div className="divide-y divide-neutral-950/6">
             {recentMessages.map((msg) => (
-              <div
+              <Link
                 key={msg.id}
-                className="flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between"
+                href="/admin/messages"
+                className="group flex flex-col gap-2.5 py-4 sm:flex-row sm:items-center sm:justify-between hover:bg-[#F8F7F3] -mx-3 px-3 rounded-xl transition-colors"
               >
-                <div>
-                  <div className="flex items-center gap-2">
-                    <p className="text-sm font-semibold text-[#05192D]">{msg.full_name}</p>
-                    {!msg.is_read ? <Badge variant="sky">Yeni</Badge> : null}
+                <div className="min-w-0 space-y-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {!msg.is_read ? (
+                      <span className="h-2 w-2 rounded-full bg-[#0284C7] shrink-0" />
+                    ) : null}
+                    <p className="text-sm font-bold text-[#05192D] group-hover:text-[#0284C7] transition-colors">
+                      {msg.full_name}
+                    </p>
+                    <span className="inline-flex items-center gap-1 rounded-md border border-[#0284C7]/20 bg-sky-50 px-2 py-0.5 text-[11px] font-semibold text-[#0369A1]">
+                      <Tag className="h-2.5 w-2.5" />
+                      {msg.service_interest}
+                    </span>
                   </div>
-                  <p className="text-xs text-neutral-500">
-                    {msg.email} • {msg.service_interest}
+                  <p className="truncate text-xs text-neutral-500">
+                    {msg.message}
                   </p>
                 </div>
-                <span className="text-xs text-neutral-400">{formatDate(msg.created_at)}</span>
-              </div>
+
+                <div className="flex items-center gap-3 shrink-0 text-xs text-neutral-500">
+                  {msg.phone ? (
+                    <span className="inline-flex items-center gap-1 font-mono font-medium text-[#05192D]">
+                      <Phone className="h-3 w-3 text-[#0284C7]" />
+                      {msg.phone}
+                    </span>
+                  ) : null}
+                  <span>{formatDate(msg.created_at)}</span>
+                </div>
+              </Link>
             ))}
           </div>
         )}

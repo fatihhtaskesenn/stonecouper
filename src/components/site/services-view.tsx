@@ -5,6 +5,7 @@ import { SectorPackages } from "@/components/site/sector-packages";
 
 const CUSTOM_SOLUTIONS = [
   {
+    briefType: "mobil" as const,
     eyebrow: "iOS & Android",
     title: "Bireysel Mobil Uygulama Çözümleri",
     description:
@@ -18,6 +19,7 @@ const CUSTOM_SOLUTIONS = [
     visual: "phone" as const,
   },
   {
+    briefType: "web" as const,
     eyebrow: "Web & Otomasyon",
     title: "Özel Web Sitesi & İş Yazılımı Çözümleri",
     description:
@@ -31,6 +33,7 @@ const CUSTOM_SOLUTIONS = [
     visual: "monitor" as const,
   },
   {
+    briefType: "masaustu" as const,
     eyebrow: "Windows & macOS",
     title: "Masaüstü Yazılım Çözümleri",
     description:
@@ -197,10 +200,10 @@ export function ServicesView({
 
                 <div>
                   <Link
-                    href={`/contact?service=${encodeURIComponent(item.title)}`}
+                    href={`/proje-baslat/${item.briefType}`}
                     className="btn-sc-primary group inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2.5 px-6 text-sm"
                   >
-                    Teklif Al / Mesaj Bırak
+                    Projeni Anlat / Teklif Al
                     <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </Link>
                 </div>

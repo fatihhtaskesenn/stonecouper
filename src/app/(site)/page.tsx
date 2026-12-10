@@ -27,7 +27,7 @@ const HOME_SOLUTIONS = [
     description:
       "Bilgisayarlarda doğrudan çalışan, yüksek hızlı, çevrimdışı destekli ve donanımla entegre kurumsal masaüstü yönetim yazılımları.",
     scope: ["Çevrimdışı Çalışma", "Barkod & POS", "Stok & Muhasebe"],
-    href: "/services",
+    href: "/proje-baslat/masaustu",
   },
   {
     id: "mobile" as const,
@@ -36,7 +36,7 @@ const HOME_SOLUTIONS = [
     description:
       "İhtiyacınıza özel tasarlanan hızlı, modern ve güvenilir mobil uygulamalar; işletme yönetim paneliyle tam senkronize.",
     scope: ["Native Deneyim", "Anlık Bildirim", "Panel Entegrasyonu"],
-    href: "/services",
+    href: "/proje-baslat/mobil",
   },
   {
     id: "web" as const,
@@ -45,7 +45,7 @@ const HOME_SOLUTIONS = [
     description:
       "Markanıza özel, hızlı açılan, mobil uyumlu ve kişiye özel yönetim panelli modern web siteleri ve web uygulamaları.",
     scope: ["Özel Arayüz", "Yönetim Paneli", "SEO & Performans"],
-    href: "/services",
+    href: "/proje-baslat/web",
   },
 ];
 
@@ -233,12 +233,9 @@ export default async function HomePage() {
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <Reveal>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-2xl space-y-2.5">
-              <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#0284C7]">
-                Yaptığımız Projeler
-              </span>
-              <h2 className="text-3xl font-bold tracking-tight text-[#05192D] sm:text-4xl">
-                Projeler
+            <div className="max-w-2xl">
+              <h2 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[#05192D] sm:text-4xl">
+                Yaptığımız İşler
               </h2>
             </div>
             <Link

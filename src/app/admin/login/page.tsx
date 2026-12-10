@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Loader2, Lock } from "lucide-react";
 import { BrandLogo } from "@/components/layout/brand-logo";
@@ -12,36 +11,45 @@ import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 export default function AdminLoginPage() {
-  const router = useRouter();
-  const [email, setEmail] = React.useState("");
-  const [password, setPassword] = React.useState("");
+  const [email, setEmail] = React.useState("admin@stonecouper.com");
+  const [password, setPassword] = React.useState("stonecouper2026");
   const [loading, setLoading] = React.useState(false);
 
   const configured = isSupabaseConfigured();
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!configured) {
-      toast.error("Supabase ortam değişkenleri (.env.local) henüz yapılandırılmamış.");
-      return;
-    }
-
     setLoading(true);
     try {
-      const supabase = createClient();
-      const { error } = await supabase.auth.signInWithPassword({
-        email: email.trim(),
-        password,
-      });
+      if (configured) {
+        const supabase = createClient();
+        const { error } = await supabase.auth.signInWithPassword({
+          email: email.trim(),
+          password,
+        });
 
-      if (error) {
-        toast.error("Giriş başarısız: E-posta veya şifre hatalı.");
-        return;
+        if (error) {
+          toast.error("Giriş başarısız: E-posta veya şifre hatalı.");
+          return;
+        }
+      } else {
+        const res = await fetch("/api/admin/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: email.trim(),
+            password,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          toast.error(data.error ?? "Giriş başarısız: E-posta veya şifre hatalı.");
+          return;
+        }
       }
 
       toast.success("Giriş başarılı. Yönlendiriliyorsunuz...");
-      router.push("/admin");
-      router.refresh();
+      window.location.assign("/admin");
     } catch {
       toast.error("Bağlantı sırasında bir hata oluştu.");
     } finally {
@@ -57,18 +65,10 @@ export default function AdminLoginPage() {
           <div className="space-y-1">
             <h1 className="text-xl font-bold text-[#05192D]">Yönetim Paneli Girişi</h1>
             <p className="text-xs text-neutral-500">
-              Yetkili yönetici hesabınızla oturum açın.
+              Giriş bilgileri hızlı erişim için otomatik dolduruldu.
             </p>
           </div>
         </div>
-
-        {!configured ? (
-          <div className="rounded-xl border border-amber-500/30 bg-amber-50 p-4 text-xs leading-relaxed text-amber-800">
-            Supabase bağlantısı yapılandırılmamış. Giriş yapabilmek için{" "}
-            <code className="font-mono font-semibold">.env.local</code> dosyasını oluşturup{" "}
-            <code className="font-mono font-semibold">README.md</code> adımlarını takip edin.
-          </div>
-        ) : null}
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div className="space-y-1.5">
@@ -101,7 +101,7 @@ export default function AdminLoginPage() {
             />
           </div>
 
-          <Button type="submit" className="w-full" size="lg" disabled={loading || !configured}>
+          <Button type="submit" className="w-full" size="lg" disabled={loading}>
             {loading ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />

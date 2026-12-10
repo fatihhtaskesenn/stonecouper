@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandLogo } from "./brand-logo";
+import { CookieSettingsButton } from "@/components/site/cookie-settings-button";
 import type { SiteSettings } from "@/types/database";
 
 export function SiteFooter({ settings }: { settings: SiteSettings }) {
@@ -93,13 +94,20 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
 
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-neutral-950/10 pt-6 text-xs text-neutral-500 sm:flex-row sm:items-center">
           <p>© {year} STONE COUPER. Tüm hakları saklıdır.</p>
-          <div className="flex items-center gap-6">
-            <Link href="/privacy" className="hover:text-[#05192D]">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link href="/kvkk" className="hover:text-[#05192D] transition-colors">
+              KVKK Aydınlatma Metni
+            </Link>
+            <Link href="/cerez-politikasi" className="hover:text-[#05192D] transition-colors">
+              Çerez Politikası
+            </Link>
+            <Link href="/privacy" className="hover:text-[#05192D] transition-colors">
               Gizlilik Politikası
             </Link>
-            <Link href="/terms" className="hover:text-[#05192D]">
+            <Link href="/terms" className="hover:text-[#05192D] transition-colors">
               Kullanım Koşulları
             </Link>
+            <CookieSettingsButton className="font-medium text-[#0284C7] hover:text-[#05192D] transition-colors cursor-pointer" />
           </div>
         </div>
       </div>

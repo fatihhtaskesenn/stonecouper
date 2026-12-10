@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
@@ -305,7 +306,13 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
       .filter((g) => g.items.length > 0);
   }, [pickerQuery, initialTag]);
 
+  const [kvkkAccepted, setKvkkAccepted] = React.useState(false);
+
   const onSubmit = async (values: ContactFormValues) => {
+    if (!kvkkAccepted) {
+      toast.error("Devam etmek için KVKK Aydınlatma Metni onay kutusunu işaretlemelisiniz.");
+      return;
+    }
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -617,6 +624,26 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
           <p className="text-xs font-medium text-red-600">{errors.message.message}</p>
         ) : null}
       </div>
+
+      <label className="flex items-start gap-2.5 cursor-pointer select-none">
+        <input
+          type="checkbox"
+          checked={kvkkAccepted}
+          onChange={(e) => setKvkkAccepted(e.target.checked)}
+          className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#05192D]/30 text-[#0284C7] focus:ring-[#0284C7] cursor-pointer accent-[#05192D]"
+        />
+        <span className="text-xs leading-relaxed text-neutral-600">
+          <Link
+            href="/kvkk"
+            target="_blank"
+            className="font-semibold text-[#0284C7] underline underline-offset-2 hover:text-[#05192D]"
+          >
+            KVKK Aydınlatma Metni
+          </Link>
+          &apos;ni okudum; paylaştığım iletişim ve talep bilgilerimin tarafıma dönüş yapılması amacıyla işlenmesini onaylıyorum.{" "}
+          <span className="text-[#0284C7]">*</span>
+        </span>
+      </label>
 
       <div className="pt-1">
         <Button type="submit" size="lg" disabled={isSubmitting} className="w-full sm:w-auto">

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { toast } from "sonner";
-import { Loader2, Pencil, Plus, Trash2 } from "lucide-react";
+import { ExternalLink, Loader2, Pencil, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -247,58 +247,108 @@ export default function AdminProjectsPage() {
       ) : null}
 
       {loading ? (
-        <div className="py-12 text-center text-sm text-neutral-600">Yükleniyor...</div>
+        <div className="rounded-2xl border border-[#05192D]/8 bg-white py-14 text-center text-sm text-neutral-500">
+          Projeler yükleniyor...
+        </div>
       ) : items.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-neutral-950/10 p-10 text-center text-sm text-neutral-600">
+        <div className="rounded-2xl border border-dashed border-[#05192D]/15 bg-white/70 p-12 text-center text-sm text-neutral-500">
           Henüz proje eklenmemiş.
         </div>
       ) : (
-        <div className="divide-y divide-neutral-950/8 rounded-2xl border border-neutral-950/10 bg-white">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {items.map((item) => (
             <div
               key={item.id}
-              className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"
+              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#05192D]/10 bg-white p-5 sm:p-6 shadow-[0_10px_28px_-18px_rgba(5,25,45,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0284C7]/40 hover:shadow-[0_18px_36px_-18px_rgba(5,25,45,0.24)]"
             >
-              <div>
-                <div className="flex items-center gap-2">
-                  <p className="font-medium text-[#05192D]">{item.title}</p>
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#05192D] via-[#0284C7] to-[#DEC17A]"
+              />
+
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center rounded-md border border-[#05192D]/10 bg-[#F6F5F1] px-2.5 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#05192D]/70">
+                    {item.category}
+                  </span>
                   <Badge variant={item.status === "published" ? "emerald" : "slate"}>
                     {item.status === "published" ? "Yayında" : "Taslak"}
                   </Badge>
                 </div>
-                <p className="text-xs text-neutral-600">
-                  /{item.slug} • {item.category}
-                </p>
+
+                <div className="space-y-1.5">
+                  <h2 className="font-[family-name:var(--font-display)] text-lg font-bold tracking-tight text-[#05192D] group-hover:text-[#0284C7] transition-colors">
+                    {item.title}
+                  </h2>
+                  <p className="line-clamp-3 text-[13.5px] leading-relaxed text-neutral-600">
+                    {item.short_description}
+                  </p>
+                </div>
+
+                {item.technologies && item.technologies.length > 0 ? (
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {item.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-md bg-[#F4F3EF] px-2 py-0.5 text-[11px] font-medium text-[#05192D]/80"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
               </div>
-              <div className="flex items-center gap-2">
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => {
-                    setForm({
-                      id: item.id,
-                      title: item.title,
-                      slug: item.slug,
-                      short_description: item.short_description,
-                      content: item.content,
-                      category: item.category,
-                      image_url: item.image_url || "",
-                      technologiesText: item.technologies.join(", "),
-                      project_url: item.project_url || "",
-                      seo_title: item.seo_title || "",
-                      seo_description: item.seo_description || "",
-                      status: item.status,
-                      featured: item.featured,
-                    });
-                    setEditingOpen(true);
-                  }}
-                >
-                  <Pencil className="h-3.5 w-3.5" />
-                  Düzenle
-                </Button>
-                <Button size="sm" variant="destructive" onClick={() => handleDelete(item.id)}>
-                  <Trash2 className="h-3.5 w-3.5" />
-                </Button>
+
+              <div className="mt-5 flex items-center justify-between gap-2 border-t border-neutral-950/8 pt-4">
+                {item.project_url ? (
+                  <a
+                    href={item.project_url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#0284C7] hover:text-[#05192D] transition-colors truncate"
+                  >
+                    <span>{item.project_url.replace(/^https?:\/\//, "")}</span>
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                  </a>
+                ) : (
+                  <span className="font-mono text-xs text-neutral-400">/{item.slug}</span>
+                )}
+
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setForm({
+                        id: item.id,
+                        title: item.title,
+                        slug: item.slug,
+                        short_description: item.short_description,
+                        content: item.content,
+                        category: item.category,
+                        image_url: item.image_url || "",
+                        technologiesText: item.technologies.join(", "),
+                        project_url: item.project_url || "",
+                        seo_title: item.seo_title || "",
+                        seo_description: item.seo_description || "",
+                        status: item.status,
+                        featured: item.featured,
+                      });
+                      setEditingOpen(true);
+                    }}
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#05192D]/12 bg-[#F8F7F4] px-3 text-xs font-semibold text-[#05192D] hover:border-[#0284C7]/40 hover:bg-sky-50 hover:text-[#0284C7] transition-colors cursor-pointer"
+                  >
+                    <Pencil className="h-3.5 w-3.5" />
+                    Düzenle
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(item.id)}
+                    aria-label="Projeyi sil"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-red-200 bg-red-50/70 text-red-600 hover:bg-red-100 transition-colors cursor-pointer"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
               </div>
             </div>
           ))}

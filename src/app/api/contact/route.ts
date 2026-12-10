@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { contactFormSchema } from "@/lib/validations/schemas";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { localInsert } from "@/lib/admin/local-store";
 
 export async function POST(request: Request) {
   try {
@@ -24,12 +25,21 @@ export async function POST(request: Request) {
     }
 
     if (!isSupabaseConfigured()) {
+      localInsert("contact_messages", {
+        full_name: parsed.data.full_name,
+        email: parsed.data.email || "-",
+        phone: parsed.data.phone || null,
+        company: parsed.data.company || null,
+        service_interest: parsed.data.service_interest,
+        budget: parsed.data.budget || null,
+        message: parsed.data.message,
+      });
       return NextResponse.json(
         {
-          error:
-            "Veritabanı bağlantısı henüz yapılandırılmadığı için talep kaydedilemedi. Lütfen doğrudan e-posta üzerinden iletişime geçin.",
+          ok: true,
+          message: "Talebiniz sisteme başarıyla kaydedildi.",
         },
-        { status: 503 }
+        { status: 201 }
       );
     }
 

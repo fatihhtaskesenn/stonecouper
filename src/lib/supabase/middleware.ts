@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getSupabaseEnv, isSupabaseConfigured } from "./config";
+import { LOCAL_ADMIN_COOKIE, LOCAL_ADMIN_TOKEN } from "@/lib/admin/local-auth";
 
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
@@ -9,11 +10,21 @@ export async function updateSession(request: NextRequest) {
   const isLoginRoute = request.nextUrl.pathname === "/admin/login";
 
   if (!isSupabaseConfigured()) {
-    if (isAdminRoute && !isLoginRoute) {
+    const hasLocalSession =
+      request.cookies.get(LOCAL_ADMIN_COOKIE)?.value === LOCAL_ADMIN_TOKEN;
+
+    if (isAdminRoute && !isLoginRoute && !hasLocalSession) {
       const url = request.nextUrl.clone();
       url.pathname = "/admin/login";
       return NextResponse.redirect(url);
     }
+
+    if (isLoginRoute && hasLocalSession) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/admin";
+      return NextResponse.redirect(url);
+    }
+
     return supabaseResponse;
   }
 

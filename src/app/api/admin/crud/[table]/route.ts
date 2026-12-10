@@ -1,6 +1,12 @@
 import { NextResponse } from "next/server";
 import { createClient, getAdminUser } from "@/lib/supabase/server";
 import {
+  localDelete,
+  localInsert,
+  localList,
+  localUpdate,
+} from "@/lib/admin/local-store";
+import {
   blogPostSchema,
   productSchema,
   projectSchema,
@@ -51,7 +57,7 @@ export async function GET(
 
   const supabase = await createClient();
   if (!supabase) {
-    return NextResponse.json({ error: "Veritabanı yapılandırılmamış." }, { status: 503 });
+    return NextResponse.json({ data: localList(table) });
   }
 
   const orderCol = table === "services" ? "sort_order" : "created_at";
@@ -84,9 +90,6 @@ export async function POST(
   }
 
   const supabase = await createClient();
-  if (!supabase) {
-    return NextResponse.json({ error: "Veritabanı yapılandırılmamış." }, { status: 503 });
-  }
 
   const body = await req.json();
   const parsed = validatePayload(table, body);
@@ -100,6 +103,11 @@ export async function POST(
   const payload = { ...(parsed.data as Record<string, unknown>) };
   if (payload.status === "published" && !payload.published_at) {
     payload.published_at = new Date().toISOString();
+  }
+
+  if (!supabase) {
+    const data = localInsert(table, payload);
+    return NextResponse.json({ data }, { status: 201 });
   }
 
   const { data, error } = await supabase.from(table).insert(payload).select().single();
@@ -125,9 +133,6 @@ export async function PATCH(
   }
 
   const supabase = await createClient();
-  if (!supabase) {
-    return NextResponse.json({ error: "Veritabanı yapılandırılmamış." }, { status: 503 });
-  }
 
   const body = (await req.json()) as Record<string, unknown>;
   const id = body.id as string | undefined;
@@ -153,6 +158,14 @@ export async function PATCH(
   const updateData = { ...rest };
   if (updateData.status === "published" && !updateData.published_at) {
     updateData.published_at = new Date().toISOString();
+  }
+
+  if (!supabase) {
+    const data = localUpdate(table, id, updateData);
+    if (!data) {
+      return NextResponse.json({ error: "Kayıt bulunamadı." }, { status: 404 });
+    }
+    return NextResponse.json({ data });
   }
 
   const { data, error } = await supabase
@@ -184,14 +197,16 @@ export async function DELETE(
   }
 
   const supabase = await createClient();
-  if (!supabase) {
-    return NextResponse.json({ error: "Veritabanı yapılandırılmamış." }, { status: 503 });
-  }
 
   const { searchParams } = new URL(req.url);
   const id = searchParams.get("id");
   if (!id) {
     return NextResponse.json({ error: "Kayıt ID gereklidir." }, { status: 400 });
+  }
+
+  if (!supabase) {
+    localDelete(table, id);
+    return NextResponse.json({ ok: true });
   }
 
   const { error } = await supabase.from(table).delete().eq("id", id);

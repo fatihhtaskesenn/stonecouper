@@ -135,6 +135,7 @@ interface SectorPackage {
   sector: string;
   tagline: string;
   summary: string;
+  vitrinLabel: string;
   vitrin: string;
   operasyon: string;
   muhasebe: string;
@@ -148,6 +149,7 @@ const SECTOR_PACKAGES: SectorPackage[] = [
   {
     id: "giyim",
     sector: "Giyim Mağazaları",
+    vitrinLabel: "Vitrin & E-Ticaret",
     tagline: "E-Ticaret + Pazaryeri + Stok & Ciro",
     icon: Shirt,
     emblemStyle: "from-sky-50 to-indigo-100 text-indigo-700 border-indigo-200/80",
@@ -169,6 +171,7 @@ const SECTOR_PACKAGES: SectorPackage[] = [
   {
     id: "abiyeci-gelinlik",
     sector: "Abiyeciler & Gelinlikçiler",
+    vitrinLabel: "Vitrin & Prova Randevusu",
     tagline: "Koleksiyon + Prova Randevu + Kapora & Ciro",
     icon: ShoppingBag,
     emblemStyle: "from-amber-50 to-rose-100 text-rose-700 border-rose-200/80",
@@ -190,6 +193,7 @@ const SECTOR_PACKAGES: SectorPackage[] = [
   {
     id: "kuaforler",
     sector: "Kuaförler",
+    vitrinLabel: "Vitrin & Randevu",
     tagline: "Vitrin + Randevu + Kasa & Prim",
     icon: Scissors,
     emblemStyle: "from-slate-50 to-slate-200 text-slate-800 border-slate-300/80",
@@ -211,6 +215,7 @@ const SECTOR_PACKAGES: SectorPackage[] = [
   {
     id: "dis-hekimi",
     sector: "Diş Hekimleri & Klinikler",
+    vitrinLabel: "Vitrin & Randevu",
     tagline: "Klinik Vitrini + Hasta Takibi + Cari & Ciro",
     icon: ToothIcon,
     emblemStyle: "from-cyan-50 to-sky-100 text-sky-700 border-sky-200/80",
@@ -232,6 +237,7 @@ const SECTOR_PACKAGES: SectorPackage[] = [
   {
     id: "guzellik-salonlari",
     sector: "Güzellik Salonları",
+    vitrinLabel: "Vitrin & Randevu",
     tagline: "Seans & Paket Takibi + E-Ticaret + Ciro",
     icon: Sparkles,
     emblemStyle: "from-fuchsia-50 to-pink-100 text-pink-700 border-pink-200/80",
@@ -253,6 +259,7 @@ const SECTOR_PACKAGES: SectorPackage[] = [
   {
     id: "psikologlar",
     sector: "Psikologlar & Danışmanlık",
+    vitrinLabel: "Vitrin & Seans Randevusu",
     tagline: "Kurumsal Profil + Seans Takvimi + Gelir Takibi",
     icon: HeartHandshake,
     emblemStyle: "from-emerald-50 to-teal-100 text-teal-700 border-teal-200/80",
@@ -274,6 +281,7 @@ const SECTOR_PACKAGES: SectorPackage[] = [
   {
     id: "cicekciler",
     sector: "Çiçekçiler",
+    vitrinLabel: "Vitrin & Online Sipariş",
     tagline: "Hızlı Sipariş + Pazaryeri + Kurye & Ciro",
     icon: Flower2,
     emblemStyle: "from-rose-50 to-pink-100 text-rose-600 border-rose-200/80",
@@ -295,6 +303,7 @@ const SECTOR_PACKAGES: SectorPackage[] = [
   {
     id: "kafeler",
     sector: "Kafeler",
+    vitrinLabel: "Vitrin & QR Menü",
     tagline: "QR Menü + Adisyon + Reçete Stok & Kasa",
     icon: Coffee,
     emblemStyle: "from-amber-50 to-orange-100 text-amber-800 border-amber-200/80",
@@ -316,6 +325,7 @@ const SECTOR_PACKAGES: SectorPackage[] = [
   {
     id: "yemekciler",
     sector: "Restoranlar & Yemekçiler",
+    vitrinLabel: "Vitrin & Online Sipariş",
     tagline: "Komisyonsuz Sipariş + Yemek Platformları + Ciro",
     icon: Utensils,
     emblemStyle: "from-orange-50 to-red-100 text-red-700 border-red-200/80",
@@ -337,6 +347,7 @@ const SECTOR_PACKAGES: SectorPackage[] = [
   {
     id: "kitapcilar",
     sector: "Kitapçılar & Kırtasiyeler",
+    vitrinLabel: "Vitrin & E-Ticaret",
     tagline: "ISBN Stok + E-Ticaret + Pazaryeri & Fatura",
     icon: BookOpen,
     emblemStyle: "from-yellow-50 to-amber-100 text-amber-700 border-amber-200/80",
@@ -358,6 +369,7 @@ const SECTOR_PACKAGES: SectorPackage[] = [
   {
     id: "emlakcilar",
     sector: "Emlakçılar & Gayrimenkul",
+    vitrinLabel: "Vitrin & Portföy",
     tagline: "İlan Vitrini + Talep CRM + Komisyon & Ciro",
     icon: Building2,
     emblemStyle: "from-blue-50 to-slate-200 text-blue-800 border-blue-200/80",
@@ -379,6 +391,7 @@ const SECTOR_PACKAGES: SectorPackage[] = [
   {
     id: "dershaneler",
     sector: "Dershaneler & Eğitim Kurumları",
+    vitrinLabel: "Vitrin & Ön Kayıt",
     tagline: "Kurumsal Site + Öğrenci Portalı + Taksit & Ciro",
     icon: GraduationCap,
     emblemStyle: "from-violet-50 to-indigo-100 text-violet-700 border-violet-200/80",
@@ -401,6 +414,7 @@ const SECTOR_PACKAGES: SectorPackage[] = [
   {
     id: "oto-galeri",
     sector: "Oto Galeriler & Rent a Car",
+    vitrinLabel: "Vitrin & Rezervasyon",
     tagline: "Araç Vitrini + Kiralama Takvimi + Kâr-Zarar",
     icon: Car,
     emblemStyle: "from-slate-100 to-zinc-200 text-zinc-800 border-zinc-300/80",
@@ -422,6 +436,7 @@ const SECTOR_PACKAGES: SectorPackage[] = [
   {
     id: "veteriner",
     sector: "Veteriner Klinikleri",
+    vitrinLabel: "Vitrin & Randevu",
     tagline: "Aşı Takibi + Petshop E-Ticaret + Klinik Ciro",
     icon: PawPrint,
     emblemStyle: "from-lime-50 to-emerald-100 text-emerald-700 border-emerald-200/80",
@@ -443,6 +458,7 @@ const SECTOR_PACKAGES: SectorPackage[] = [
   {
     id: "spor-salonlari",
     sector: "Spor & Pilates Stüdyoları",
+    vitrinLabel: "Vitrin & Ders Randevusu",
     tagline: "Ders Rezervasyon + Üyelik + Abonelik Ciro",
     icon: Dumbbell,
     emblemStyle: "from-sky-50 to-cyan-100 text-cyan-800 border-cyan-200/80",
@@ -464,6 +480,7 @@ const SECTOR_PACKAGES: SectorPackage[] = [
   {
     id: "teknisyenler",
     sector: "Teknisyenler & Teknik Servisler",
+    vitrinLabel: "Vitrin & Servis Randevusu",
     tagline: "Arıza Kaydı + Yedek Parça Stoğu + Servis Cirosu",
     icon: Wrench,
     emblemStyle: "from-slate-100 to-blue-100 text-slate-800 border-slate-300/80",
@@ -485,6 +502,7 @@ const SECTOR_PACKAGES: SectorPackage[] = [
   {
     id: "beyaz-esya",
     sector: "Beyaz Eşya Satıcıları",
+    vitrinLabel: "Vitrin & E-Ticaret",
     tagline: "E-Ticaret + Seri No & Garanti + Taksit & Ciro",
     icon: Refrigerator,
     emblemStyle: "from-sky-50 to-indigo-100 text-sky-800 border-sky-200/80",
@@ -506,6 +524,7 @@ const SECTOR_PACKAGES: SectorPackage[] = [
   {
     id: "mobilyacilar",
     sector: "Mobilyacılar & Mobilya Mağazaları",
+    vitrinLabel: "Vitrin & Showroom",
     tagline: "Showroom & E-Ticaret + Üretim/Teslimat + Taksit",
     icon: Armchair,
     emblemStyle: "from-amber-50 to-stone-200 text-amber-900 border-amber-200/80",
@@ -527,6 +546,7 @@ const SECTOR_PACKAGES: SectorPackage[] = [
   {
     id: "avukatlar",
     sector: "Avukatlar & Hukuk Büroları",
+    vitrinLabel: "Vitrin & Danışma Randevusu",
     tagline: "Kurumsal Vitrin + Dava & Müvekkil Takibi + Cari",
     icon: Scale,
     emblemStyle: "from-stone-100 to-amber-100 text-stone-800 border-stone-300/80",
@@ -1779,7 +1799,7 @@ export function SectorPackages({
                     )}
                     <span className="font-[family-name:var(--font-display)] text-[13px] font-bold tracking-[-0.01em] text-[#1D1507]">
                       {mobilePillar === "vitrin"
-                        ? "Vitrin & E-Ticaret"
+                        ? activePkg.vitrinLabel
                         : mobilePillar === "operasyon"
                           ? "Operasyon & Stok"
                           : "Ciro & Muhasebe"}
@@ -1798,12 +1818,12 @@ export function SectorPackages({
             </div>
           </div>
 
-          {/* 3-Layer System Breakdown — Desktop/Tablet Horizontal Brushed-Gold Plaques */}
+          {/* 3-Layer System Breakdown — Desktop/Tablet Horizontal Deep Forest-Green Plaques */}
           <div className="hidden sm:flex flex-col gap-2.5">
             {[
               {
                 icon: Globe,
-                label: "Vitrin & E-Ticaret",
+                label: activePkg.vitrinLabel,
                 text: activePkg.vitrin,
               },
               {
@@ -1821,25 +1841,25 @@ export function SectorPackages({
               return (
                 <div
                   key={row.label}
-                  className="group relative overflow-hidden rounded-xl border border-[#C7A14A]/55 bg-[linear-gradient(135deg,#FCF7EA_0%,#F3E4BE_45%,#E9D29B_82%,#F5E9CB_100%)] px-4 py-3.5 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.88),inset_0_-2px_0_rgba(138,98,24,0.24),0_10px_20px_-14px_rgba(112,78,18,0.32),0_2px_6px_-2px_rgba(112,78,18,0.14)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B89034]/75 hover:shadow-[inset_0_1.5px_0_rgba(255,255,255,0.95),inset_0_-2px_0_rgba(138,98,24,0.3),0_14px_26px_-14px_rgba(112,78,18,0.38),0_4px_10px_-2px_rgba(112,78,18,0.16)]"
+                  className="group relative overflow-hidden rounded-xl border border-[#2B5B47]/70 bg-[linear-gradient(135deg,#143528_0%,#0F2A1F_48%,#0B2018_85%,#133226_100%)] px-4 py-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),inset_0_-2px_0_rgba(0,0,0,0.42),0_12px_24px_-12px_rgba(8,28,20,0.48),0_3px_8px_-2px_rgba(8,28,20,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#3D7A60]/80 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.2),inset_0_-2px_0_rgba(0,0,0,0.48),0_16px_30px_-12px_rgba(8,28,20,0.58),0_4px_10px_-2px_rgba(8,28,20,0.26)]"
                 >
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.56)_0%,rgba(255,255,255,0.05)_40%,rgba(255,255,255,0)_60%,rgba(255,250,235,0.3)_100%)]"
+                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.09)_0%,rgba(255,255,255,0.02)_38%,rgba(255,255,255,0)_60%,rgba(222,193,122,0.06)_100%)]"
                   />
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-[3px] rounded-[9px] border border-[#9E7524]/16"
+                    className="pointer-events-none absolute inset-[3px] rounded-[9px] border border-[#DEC17A]/18"
                   />
 
                   <div className="relative grid grid-cols-12 items-start gap-4">
                     <div className="col-span-4 flex items-center gap-2 pt-0.5">
-                      <RowIcon className="h-4 w-4 shrink-0 text-[#865F14] drop-shadow-[0_1px_0_rgba(255,255,255,0.65)]" />
-                      <span className="font-[family-name:var(--font-display)] text-[13.5px] font-bold tracking-[-0.01em] text-[#1D1507] [text-shadow:0_1px_0_rgba(255,255,255,0.55)]">
+                      <RowIcon className="h-4 w-4 shrink-0 text-[#DEC17A]" />
+                      <span className="font-[family-name:var(--font-display)] text-[13.5px] font-semibold tracking-[-0.005em] text-[#F7F4EC]">
                         {row.label}
                       </span>
                     </div>
-                    <p className="col-span-8 border-l border-[#9A7120]/25 pl-4 text-[13.5px] text-[#3A2C12] leading-[1.6] [text-shadow:0_1px_0_rgba(255,255,255,0.38)]">
+                    <p className="col-span-8 border-l border-[#DEC17A]/22 pl-4 text-[13.5px] text-[#D9E6E0] leading-[1.6]">
                       {row.text}
                     </p>
                   </div>
