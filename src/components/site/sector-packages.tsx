@@ -912,13 +912,21 @@ export function SectorPackages({
 
     let lastTime = performance.now();
     let rafId = 0;
+    let isVisible = true;
+    const mq = window.matchMedia("(min-width: 1024px)");
+    let isDesktopWidth = mq.matches;
     const SPEED_PX_PER_SEC = 28;
 
     const tick = (now: number) => {
+      if (!isVisible || !isDesktopWidth || document.hidden) {
+        rafId = 0;
+        return;
+      }
+
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      if (!isPausedRef.current && isInfiniteModeRef.current && halfHeight > 0 && window.innerWidth >= 1024) {
+      if (!isPausedRef.current && isInfiniteModeRef.current && halfHeight > 0) {
         scrollFloatRef.current += SPEED_PX_PER_SEC * dt;
         if (scrollFloatRef.current >= halfHeight) {
           scrollFloatRef.current -= halfHeight;
@@ -929,10 +937,49 @@ export function SectorPackages({
       rafId = requestAnimationFrame(tick);
     };
 
-    rafId = requestAnimationFrame(tick);
+    const startLoop = () => {
+      if (rafId || !isVisible || !isDesktopWidth || document.hidden) return;
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const stopLoop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const onMqChange = () => {
+      isDesktopWidth = mq.matches;
+      if (isDesktopWidth) startLoop();
+      else stopLoop();
+    };
+    mq.addEventListener("change", onMqChange);
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = Boolean(entry?.isIntersecting);
+        if (isVisible) startLoop();
+        else stopLoop();
+      },
+      { threshold: 0.01 }
+    );
+    io.observe(viewportEl);
+
+    const onVisibility = () => {
+      if (document.hidden) stopLoop();
+      else startLoop();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    startLoop();
     return () => {
-      cancelAnimationFrame(rafId);
+      stopLoop();
+      io.disconnect();
       ro.disconnect();
+      mq.removeEventListener("change", onMqChange);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [shouldReduceMotion]);
 
@@ -963,46 +1010,91 @@ export function SectorPackages({
 
     let lastTime = performance.now();
     let rafId = 0;
+    let isVisible = true;
+    const mq = window.matchMedia("(max-width: 1023px)");
+    let isMobileWidth = mq.matches;
     const SPEED_PX_PER_SEC = 34;
 
     const tick = (now: number) => {
+      if (!isVisible || !isMobileWidth || document.hidden) {
+        rafId = 0;
+        return;
+      }
+
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      if (window.innerWidth < 1024) {
-        if (
-          mobileRow1InfiniteRef.current &&
-          !mobileRow1InteractingRef.current &&
-          halfWidth1 > 0
-        ) {
-          mobileScrollFloatRef.current += SPEED_PX_PER_SEC * dt;
-          if (mobileScrollFloatRef.current >= halfWidth1) {
-            mobileScrollFloatRef.current -= halfWidth1;
-          }
-          mobileEl.scrollLeft = mobileScrollFloatRef.current;
+      if (
+        mobileRow1InfiniteRef.current &&
+        !mobileRow1InteractingRef.current &&
+        halfWidth1 > 0
+      ) {
+        mobileScrollFloatRef.current += SPEED_PX_PER_SEC * dt;
+        if (mobileScrollFloatRef.current >= halfWidth1) {
+          mobileScrollFloatRef.current -= halfWidth1;
         }
+        mobileEl.scrollLeft = mobileScrollFloatRef.current;
+      }
 
-        if (
-          mobileEl2 &&
-          mobileRow2InfiniteRef.current &&
-          !mobileRow2InteractingRef.current &&
-          halfWidth2 > 0
-        ) {
-          mobileScrollFloatRef2.current -= SPEED_PX_PER_SEC * dt;
-          if (mobileScrollFloatRef2.current <= 0) {
-            mobileScrollFloatRef2.current += halfWidth2;
-          }
-          mobileEl2.scrollLeft = mobileScrollFloatRef2.current;
+      if (
+        mobileEl2 &&
+        mobileRow2InfiniteRef.current &&
+        !mobileRow2InteractingRef.current &&
+        halfWidth2 > 0
+      ) {
+        mobileScrollFloatRef2.current -= SPEED_PX_PER_SEC * dt;
+        if (mobileScrollFloatRef2.current <= 0) {
+          mobileScrollFloatRef2.current += halfWidth2;
         }
+        mobileEl2.scrollLeft = mobileScrollFloatRef2.current;
       }
 
       rafId = requestAnimationFrame(tick);
     };
 
-    rafId = requestAnimationFrame(tick);
+    const startLoop = () => {
+      if (rafId || !isVisible || !isMobileWidth || document.hidden) return;
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const stopLoop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const onMqChange = () => {
+      isMobileWidth = mq.matches;
+      if (isMobileWidth) startLoop();
+      else stopLoop();
+    };
+    mq.addEventListener("change", onMqChange);
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = Boolean(entry?.isIntersecting);
+        if (isVisible) startLoop();
+        else stopLoop();
+      },
+      { threshold: 0.01 }
+    );
+    io.observe(mobileEl);
+
+    const onVisibility = () => {
+      if (document.hidden) stopLoop();
+      else startLoop();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    startLoop();
     return () => {
-      cancelAnimationFrame(rafId);
+      stopLoop();
+      io.disconnect();
       ro.disconnect();
+      mq.removeEventListener("change", onMqChange);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [shouldReduceMotion]);
 
@@ -1443,18 +1535,10 @@ export function SectorPackages({
           {!activePkg ? (
             <motion.div
               key="overview"
-              initial={
-                shouldReduceMotion
-                  ? false
-                  : { opacity: 0, y: 14, filter: "blur(4px)" }
-              }
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={
-                shouldReduceMotion
-                  ? undefined
-                  : { opacity: 0, y: -10, filter: "blur(4px)" }
-              }
-              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               className="py-2 sm:py-4 lg:pl-10 space-y-6 sm:space-y-9"
             >
               <motion.div
@@ -1632,18 +1716,10 @@ export function SectorPackages({
           ) : (
             <motion.div
               key={activePkg.id}
-              initial={
-                shouldReduceMotion
-                  ? false
-                  : { opacity: 0, y: 12, filter: "blur(4px)" }
-              }
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={
-                shouldReduceMotion
-                  ? undefined
-                  : { opacity: 0, y: -10, filter: "blur(4px)" }
-              }
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               className="py-2 lg:pl-10 space-y-5"
             >
             {/* Mobile Back + Share Header */}

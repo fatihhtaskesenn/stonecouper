@@ -40,8 +40,8 @@ export function ProductsFilter({ products }: { products: Product[] }) {
         <div className="grid grid-cols-1 items-center gap-7 sm:gap-10 rounded-2xl sm:rounded-3xl border border-neutral-950/10 bg-white/90 p-5 sm:p-10 lg:p-12 lg:grid-cols-12 shadow-[0_12px_40px_rgba(5,25,45,0.04)]">
           <div className="lg:col-span-7">
             <DeviceShowcase
-              imageUrl="/images/showcase/aspc.png"
-              phoneImageUrl="/images/showcase/astel.png"
+              imageUrl="/images/showcase/aspc.webp"
+              phoneImageUrl="/images/showcase/astel.webp"
               title="Arda Ressmi Erkek Kuaförü"
               subtitle="www.ardaressmi.com"
             />
@@ -94,8 +94,8 @@ export function ProductsFilter({ products }: { products: Product[] }) {
         <div className="grid grid-cols-1 items-center gap-7 sm:gap-10 rounded-2xl sm:rounded-3xl border border-neutral-950/10 bg-white/90 p-5 sm:p-10 lg:p-12 lg:grid-cols-12 shadow-[0_12px_40px_rgba(5,25,45,0.04)]">
           <div className="lg:col-span-7">
             <DeviceShowcase
-              imageUrl="/images/showcase/mkpc.png"
-              phoneImageUrl="/images/showcase/mktel.png"
+              imageUrl="/images/showcase/mkpc.webp"
+              phoneImageUrl="/images/showcase/mktel.webp"
               title="Mustafa Kemal Hair Studio"
               subtitle="www.mustafakemalhairstudio.com"
             />

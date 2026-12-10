@@ -131,7 +131,7 @@ export function CookieConsent() {
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="fixed bottom-[82px] inset-x-3 z-[80] mx-auto max-w-4xl lg:bottom-5 lg:inset-x-6"
           >
-            <div className="rounded-2xl border border-[#05192D]/15 bg-white/95 p-4 sm:p-5 shadow-[0_20px_50px_-16px_rgba(5,25,45,0.28)] backdrop-blur-xl">
+            <div className="rounded-2xl border border-[#05192D]/15 bg-white/96 p-4 sm:p-5 shadow-[0_20px_50px_-16px_rgba(5,25,45,0.28)] backdrop-blur-md">
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
                 <div className="flex items-start gap-3">
                   <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#05192D]/10 bg-[#F4F3EF] text-[#05192D]">

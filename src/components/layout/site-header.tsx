@@ -39,7 +39,7 @@ export function SiteHeader({ settings: _settings }: { settings: SiteSettings }) 
         className={cn(
           "hidden lg:block fixed top-0 inset-x-0 z-50 transition-all duration-300",
           scrolled
-            ? "bg-[#F4F3EF]/90 backdrop-blur-xl py-4 border-b border-neutral-950/8"
+            ? "bg-[#F4F3EF]/92 backdrop-blur-md py-4 border-b border-neutral-950/8"
             : "bg-transparent py-5"
         )}
       >
@@ -84,7 +84,7 @@ export function SiteHeader({ settings: _settings }: { settings: SiteSettings }) 
         aria-label="Mobil Alt Menü"
         className="fixed bottom-3 inset-x-3 z-50 lg:hidden"
       >
-        <div className="mx-auto grid max-w-md grid-cols-4 gap-1 rounded-2xl border border-[#05192D]/12 bg-white/88 p-1.5 shadow-[0_14px_38px_-10px_rgba(5,25,45,0.24),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-xl">
+        <div className="mx-auto grid max-w-md grid-cols-4 gap-1 rounded-2xl border border-[#05192D]/12 bg-white/92 p-1.5 shadow-[0_14px_38px_-10px_rgba(5,25,45,0.24),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md">
           {NAV_ITEMS.map((item) => {
             const active =
               item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);

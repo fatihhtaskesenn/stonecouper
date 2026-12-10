@@ -92,10 +92,7 @@ export default function RootLayout({
     >
       <body className="relative min-h-full flex flex-col bg-[#F4F3EF] text-[#05192D] selection:bg-sky-500/20 selection:text-[#05192D]">
         <div aria-hidden="true" className="ambient-stage">
-          <div className="ambient-tone-warm" />
-          <div className="ambient-tone-cool" />
           <div className="ambient-wave" />
-          <div className="ambient-grain" />
         </div>
         {children}
         <Toaster

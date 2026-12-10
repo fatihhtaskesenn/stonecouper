@@ -3,8 +3,8 @@
 import * as React from "react";
 import { cn } from "@/lib/utils/cn";
 
-const DEFAULT_PC_IMAGE = "/images/showcase/aspc.png";
-const DEFAULT_PHONE_IMAGE = "/images/showcase/astel.png";
+const DEFAULT_PC_IMAGE = "/images/showcase/aspc.webp";
+const DEFAULT_PHONE_IMAGE = "/images/showcase/astel.webp";
 
 function usePingPongScroll() {
   const screenRef = React.useRef<HTMLDivElement>(null);
@@ -39,8 +39,14 @@ function usePingPongScroll() {
     ro.observe(imgEl);
 
     let rafId = 0;
+    let isVisible = false;
 
     const tick = (now: number) => {
+      if (!isVisible || document.hidden) {
+        rafId = 0;
+        return;
+      }
+
       const cyclePos = (now / 1000) % TOTAL_CYCLE_SEC;
 
       let ratio = 0;
@@ -64,10 +70,40 @@ function usePingPongScroll() {
       rafId = requestAnimationFrame(tick);
     };
 
-    rafId = requestAnimationFrame(tick);
+    const startLoop = () => {
+      if (rafId || !isVisible || document.hidden) return;
+      updateBounds();
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const stopLoop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = Boolean(entry?.isIntersecting);
+        if (isVisible) startLoop();
+        else stopLoop();
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(screenEl);
+
+    const onVisibility = () => {
+      if (document.hidden) stopLoop();
+      else startLoop();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
     return () => {
-      cancelAnimationFrame(rafId);
+      stopLoop();
+      io.disconnect();
       ro.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
 
@@ -128,6 +164,8 @@ export function ComputerScreen({
               ref={imgRef}
               src={src}
               alt={`${title} masaüstü görünümü (${subtitle})`}
+              loading="lazy"
+              decoding="async"
               onLoad={() => {
                 if (imgRef.current) {
                   imgRef.current.style.transform = "translate3d(0, 0, 0)";
@@ -215,6 +253,8 @@ export function PhoneScreen({
               ref={imgRef}
               src={src}
               alt={`${title} mobil görünümü`}
+              loading="lazy"
+              decoding="async"
               onLoad={() => {
                 if (imgRef.current) {
                   imgRef.current.style.transform = "translate3d(0, 0, 0)";
