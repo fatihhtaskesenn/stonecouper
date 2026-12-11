@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
 import {
@@ -14,7 +15,7 @@ import { localList } from "@/lib/admin/local-store";
 import { formatDate } from "@/lib/utils/cn";
 import type { ContactMessage } from "@/types/database";
 
-export default async function AdminDashboardPage() {
+async function AdminDashboardContent() {
   await connection();
   const supabase = await getAdminDbClient();
 
@@ -242,5 +243,25 @@ export default async function AdminDashboardPage() {
         )}
       </div>
     </div>
+  );
+}
+
+export default function AdminDashboardPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="space-y-6">
+          <div className="h-36 rounded-2xl bg-[#0E281E]/10 animate-pulse" />
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <div className="h-28 rounded-2xl bg-white border border-[#05192D]/8 animate-pulse" />
+            <div className="h-28 rounded-2xl bg-white border border-[#05192D]/8 animate-pulse" />
+            <div className="h-28 rounded-2xl bg-white border border-[#05192D]/8 animate-pulse" />
+            <div className="h-28 rounded-2xl bg-white border border-[#05192D]/8 animate-pulse" />
+          </div>
+        </div>
+      }
+    >
+      <AdminDashboardContent />
+    </Suspense>
   );
 }
