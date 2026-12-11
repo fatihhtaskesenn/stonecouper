@@ -10,6 +10,7 @@ import {
   hashManagerPassword,
   verifyManagerPassword,
 } from "@/lib/admin/subadmin-auth";
+import { recordAdminActivity } from "@/lib/admin/activity-log";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { getAdminDbClient, getAdminUser } from "@/lib/supabase/server";
 
@@ -129,6 +130,14 @@ export async function POST(req: Request) {
       last_login_at: null,
     }) as unknown as RawManagerRow;
 
+    await recordAdminActivity({
+      actorName: "Ana Yönetici",
+      actorRole: "owner",
+      actionType: "manager",
+      summary: "Yeni yönetici hesabı oluşturdu",
+      targetLabel: full_name,
+    });
+
     return NextResponse.json(
       { data: sanitizeManager(created) },
       { status: 201, headers: NO_STORE_HEADERS }
@@ -175,6 +184,14 @@ export async function POST(req: Request) {
       { status: 500, headers: NO_STORE_HEADERS }
     );
   }
+
+  await recordAdminActivity({
+    actorName: "Ana Yönetici",
+    actorRole: "owner",
+    actionType: "manager",
+    summary: "Yeni yönetici hesabı oluşturdu",
+    targetLabel: full_name,
+  });
 
   return NextResponse.json(
     { data },
@@ -261,6 +278,22 @@ export async function PATCH(req: Request) {
     );
   }
 
+  const patchSummary = password
+    ? "Yönetici şifresini değiştirdi"
+    : is_active === false
+      ? "Yönetici erişimini durdurdu"
+      : is_active === true
+        ? "Yönetici erişimini aktif etti"
+        : "Yönetici bilgilerini güncelledi";
+
+  await recordAdminActivity({
+    actorName: "Ana Yönetici",
+    actorRole: "owner",
+    actionType: "manager",
+    summary: patchSummary,
+    targetLabel: (data as { full_name?: string })?.full_name || "Yönetici",
+  });
+
   return NextResponse.json({ data }, { headers: NO_STORE_HEADERS });
 }
 
@@ -290,13 +323,26 @@ export async function DELETE(req: Request) {
     );
   }
 
-  const { error } = await db.from("admin_access_keys").delete().eq("id", id);
+  const { data: deleted, error } = await db
+    .from("admin_access_keys")
+    .delete()
+    .eq("id", id)
+    .select("full_name")
+    .maybeSingle();
   if (error) {
     return NextResponse.json(
       { error: error.message },
       { status: 500, headers: NO_STORE_HEADERS }
     );
   }
+
+  await recordAdminActivity({
+    actorName: "Ana Yönetici",
+    actorRole: "owner",
+    actionType: "manager",
+    summary: "Yönetici hesabını sildi",
+    targetLabel: (deleted as { full_name?: string } | null)?.full_name || "Yönetici",
+  });
 
   return NextResponse.json({ ok: true }, { headers: NO_STORE_HEADERS });
 }

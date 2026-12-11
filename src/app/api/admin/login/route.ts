@@ -11,6 +11,7 @@ import {
   SUBADMIN_COOKIE,
   verifyManagerPassword,
 } from "@/lib/admin/subadmin-auth";
+import { recordAdminActivity } from "@/lib/admin/activity-log";
 import {
   checkRateLimit,
   getClientIp,
@@ -86,6 +87,12 @@ export async function POST(request: Request) {
 
         if (!error) {
           resetRateLimit(rateKey);
+          await recordAdminActivity({
+            actorName: "Ana Yönetici",
+            actorRole: "owner",
+            actionType: "login",
+            summary: "Yönetim paneline giriş yaptı",
+          });
           const res = NextResponse.json(
             { ok: true, role: "owner" },
             { headers: { "Cache-Control": "no-store" } }
@@ -122,6 +129,12 @@ export async function POST(request: Request) {
             .eq("id", matched.id);
 
           resetRateLimit(rateKey);
+          await recordAdminActivity({
+            actorName: matched.full_name,
+            actorRole: "manager",
+            actionType: "login",
+            summary: "Yönetim paneline giriş yaptı",
+          });
           const token = signSubAdminToken(matched.id, matched.full_name);
           const res = NextResponse.json(
             { ok: true, role: "manager", name: matched.full_name },
@@ -148,6 +161,12 @@ export async function POST(request: Request) {
     const creds = getLocalAdminCredentials();
     if (safeCompare(inputPassword, creds.password)) {
       resetRateLimit(rateKey);
+      await recordAdminActivity({
+        actorName: "Ana Yönetici",
+        actorRole: "owner",
+        actionType: "login",
+        summary: "Yönetim paneline giriş yaptı",
+      });
       const res = NextResponse.json(
         { ok: true, role: "owner" },
         { headers: { "Cache-Control": "no-store" } }
@@ -181,6 +200,12 @@ export async function POST(request: Request) {
         last_login_at: new Date().toISOString(),
       });
       resetRateLimit(rateKey);
+      await recordAdminActivity({
+        actorName: matchedLocal.full_name,
+        actorRole: "manager",
+        actionType: "login",
+        summary: "Yönetim paneline giriş yaptı",
+      });
       const token = signSubAdminToken(matchedLocal.id, matchedLocal.full_name);
       const res = NextResponse.json(
         { ok: true, role: "manager", name: matchedLocal.full_name },

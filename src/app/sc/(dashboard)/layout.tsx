@@ -36,9 +36,14 @@ async function AdminGuard({ children }: { children: React.ReactNode }) {
     );
   }
 
+  const actorName = isOwner
+    ? "Ana Yönetici"
+    : profile?.full_name || user.email || "Yönetici";
+
   return (
     <AdminShell
       userEmail={profile?.email || user.email || "Admin"}
+      actorName={actorName}
       isOwner={isOwner}
     >
       {children}

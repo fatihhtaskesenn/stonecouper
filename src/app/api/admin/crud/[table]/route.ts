@@ -2,6 +2,10 @@ import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { getAdminDbClient, getAdminUser } from "@/lib/supabase/server";
 import {
+  recordAdminActivity,
+  type ActivityActionType,
+} from "@/lib/admin/activity-log";
+import {
   localDelete,
   localInsert,
   localList,
@@ -38,6 +42,83 @@ function validatePayload(table: string, body: unknown, isPatch = false) {
     default:
       return { success: false as const, error: { flatten: () => ({ formErrors: ["Geçersiz tablo."] }) } };
   }
+}
+
+function getActorMeta(auth: Awaited<ReturnType<typeof getAdminUser>>) {
+  const actorRole: "owner" | "manager" = auth.isOwner ? "owner" : "manager";
+  const actorName = auth.isOwner
+    ? "Ana Yönetici"
+    : auth.profile?.full_name || auth.user?.email || "Yönetici";
+  return { actorName, actorRole };
+}
+
+function describeCrudEvent(
+  table: string,
+  method: "POST" | "PATCH" | "DELETE",
+  record?: Record<string, unknown> | null
+): { actionType: ActivityActionType; summary: string; targetLabel: string | null } {
+  const str = (key: string) =>
+    typeof record?.[key] === "string" ? (record[key] as string).trim() : "";
+
+  if (table === "products") {
+    const name = str("name") || str("slug") || "Meslek Grubu";
+    const ext = str("external_url");
+    const hasDemo = ext.startsWith("http://") || ext.startsWith("https://");
+    return {
+      actionType: "demo",
+      summary:
+        method === "PATCH"
+          ? hasDemo
+            ? `Demo linki ekledi / güncelledi (${ext})`
+            : "Demo linkini kaldırdı"
+          : method === "POST"
+            ? "Yeni ürün ekledi"
+            : "Ürün kaydını sildi",
+      targetLabel: name,
+    };
+  }
+
+  if (table === "projects") {
+    const title = str("title") || "Proje";
+    return {
+      actionType: "project",
+      summary:
+        method === "POST"
+          ? "Yeni referans proje yayınladı"
+          : method === "PATCH"
+            ? "Referans projeyi güncelledi"
+            : "Referans projeyi sildi",
+      targetLabel: title,
+    };
+  }
+
+  if (table === "system_credentials") {
+    const client = str("client_name");
+    const svc = str("service_name");
+    const label = [client, svc].filter(Boolean).join(" · ") || "Şifre Kaydı";
+    return {
+      actionType: "vault",
+      summary:
+        method === "POST"
+          ? "Şifre kasasına yeni hesap ekledi"
+          : method === "PATCH"
+            ? "Şifre kasasındaki hesabı güncelledi"
+            : "Şifre kasasından kayıt sildi",
+      targetLabel: label,
+    };
+  }
+
+  // contact_messages
+  const name = str("full_name") || "Müşteri Talebi";
+  let summary = "Gelen talebi güncelledi";
+  if (method === "DELETE") summary = "Gelen talebi sildi";
+  else if (record?.is_replied === true) summary = "Gelen talebi yanıtlandı olarak işaretledi";
+  else if (record?.is_read === true) summary = "Gelen talebi okundu olarak işaretledi";
+  return {
+    actionType: "message",
+    summary,
+    targetLabel: name,
+  };
 }
 
 function revalidatePublicCatalog(table: string) {
@@ -103,8 +184,8 @@ export async function POST(
     );
   }
 
-  const { isAuthorized } = await getAdminUser();
-  if (!isAuthorized) {
+  const auth = await getAdminUser();
+  if (!auth.isAuthorized) {
     return NextResponse.json(
       { error: "Yetkisiz erişim." },
       { status: 401, headers: NO_STORE_HEADERS }
@@ -127,9 +208,15 @@ export async function POST(
     payload.published_at = new Date().toISOString();
   }
 
+  const actor = getActorMeta(auth);
+
   if (!supabase) {
     const data = localInsert(table, payload);
     revalidatePublicCatalog(table);
+    await recordAdminActivity({
+      ...actor,
+      ...describeCrudEvent(table, "POST", data),
+    });
     return NextResponse.json(
       { data },
       { status: 201, headers: NO_STORE_HEADERS }
@@ -149,6 +236,10 @@ export async function POST(
   }
 
   revalidatePublicCatalog(table);
+  await recordAdminActivity({
+    ...actor,
+    ...describeCrudEvent(table, "POST", data as Record<string, unknown>),
+  });
   return NextResponse.json(
     { data },
     { status: 201, headers: NO_STORE_HEADERS }
@@ -167,8 +258,8 @@ export async function PATCH(
     );
   }
 
-  const { isAuthorized } = await getAdminUser();
-  if (!isAuthorized) {
+  const auth = await getAdminUser();
+  if (!auth.isAuthorized) {
     return NextResponse.json(
       { error: "Yetkisiz erişim." },
       { status: 401, headers: NO_STORE_HEADERS }
@@ -204,6 +295,8 @@ export async function PATCH(
     updateData.published_at = new Date().toISOString();
   }
 
+  const actor = getActorMeta(auth);
+
   if (!supabase) {
     const data = localUpdate(table, id, updateData);
     if (!data) {
@@ -213,6 +306,10 @@ export async function PATCH(
       );
     }
     revalidatePublicCatalog(table);
+    await recordAdminActivity({
+      ...actor,
+      ...describeCrudEvent(table, "PATCH", data),
+    });
     return NextResponse.json({ data }, { headers: NO_STORE_HEADERS });
   }
 
@@ -231,6 +328,10 @@ export async function PATCH(
   }
 
   revalidatePublicCatalog(table);
+  await recordAdminActivity({
+    ...actor,
+    ...describeCrudEvent(table, "PATCH", data as Record<string, unknown>),
+  });
   return NextResponse.json({ data }, { headers: NO_STORE_HEADERS });
 }
 
@@ -246,8 +347,8 @@ export async function DELETE(
     );
   }
 
-  const { isAuthorized } = await getAdminUser();
-  if (!isAuthorized) {
+  const auth = await getAdminUser();
+  if (!auth.isAuthorized) {
     return NextResponse.json(
       { error: "Yetkisiz erişim." },
       { status: 401, headers: NO_STORE_HEADERS }
@@ -265,13 +366,25 @@ export async function DELETE(
     );
   }
 
+  const actor = getActorMeta(auth);
+
   if (!supabase) {
+    const existing = localList(table).find((r) => r.id === id) ?? null;
     localDelete(table, id);
     revalidatePublicCatalog(table);
+    await recordAdminActivity({
+      ...actor,
+      ...describeCrudEvent(table, "DELETE", existing),
+    });
     return NextResponse.json({ ok: true }, { headers: NO_STORE_HEADERS });
   }
 
-  const { error } = await supabase.from(table).delete().eq("id", id);
+  const { data: deleted, error } = await supabase
+    .from(table)
+    .delete()
+    .eq("id", id)
+    .select()
+    .maybeSingle();
   if (error) {
     return NextResponse.json(
       { error: error.message },
@@ -280,5 +393,9 @@ export async function DELETE(
   }
 
   revalidatePublicCatalog(table);
+  await recordAdminActivity({
+    ...actor,
+    ...describeCrudEvent(table, "DELETE", deleted as Record<string, unknown> | null),
+  });
   return NextResponse.json({ ok: true }, { headers: NO_STORE_HEADERS });
 }

@@ -7,10 +7,13 @@ import {
   Box,
   ExternalLink,
   FolderKanban,
+  History,
   KeyRound,
   LayoutDashboard,
   LogOut,
   Mail,
+  ShieldCheck,
+  User,
   UserCog,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -25,6 +28,7 @@ const BASE_ADMIN_NAV = [
   { href: "/sc/products", label: "Ürünler", mobileLabel: "Ürünler", icon: Box },
   { href: "/sc/projects", label: "Projeler", mobileLabel: "Projeler", icon: FolderKanban },
   { href: "/sc/vault", label: "Sistem Şifreleri", mobileLabel: "Şifreler", icon: KeyRound },
+  { href: "/sc/history", label: "Geçmiş", mobileLabel: "Geçmiş", icon: History },
 ];
 
 const OWNER_ONLY_NAV = {
@@ -35,10 +39,12 @@ const OWNER_ONLY_NAV = {
 };
 
 export function AdminShell({
+  actorName = "Ana Yönetici",
   isOwner = false,
   children,
 }: {
   userEmail?: string;
+  actorName?: string;
   isOwner?: boolean;
   children: React.ReactNode;
 }) {
@@ -204,9 +210,23 @@ export function AdminShell({
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="hidden sm:inline-flex items-center gap-2 rounded-full border border-emerald-600/20 bg-emerald-50/80 px-3 py-1 text-[11px] font-semibold text-emerald-800">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              Sistem Aktif
+            {/* Active Logged-In Admin Name Badge */}
+            <span
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11.5px] font-bold shadow-2xs",
+                isOwner
+                  ? "border-[#143528]/25 bg-[#143528] text-[#DEC17A]"
+                  : "border-[#05192D]/15 bg-[#05192D] text-white"
+              )}
+            >
+              {isOwner ? (
+                <ShieldCheck className="h-3.5 w-3.5 text-[#DEC17A]" />
+              ) : (
+                <User className="h-3.5 w-3.5 text-[#38BDF8]" />
+              )}
+              <span className="max-w-[120px] sm:max-w-[180px] truncate">
+                {actorName}
+              </span>
             </span>
             <Link
               href="/"
@@ -241,8 +261,8 @@ export function AdminShell({
       >
         <div
           className={cn(
-            "mx-auto grid max-w-md px-1 py-1.5",
-            navItems.length === 6 ? "grid-cols-6" : "grid-cols-5"
+            "mx-auto grid max-w-lg px-1 py-1.5",
+            navItems.length === 7 ? "grid-cols-7" : "grid-cols-6"
           )}
         >
           {navItems.map((item) => {

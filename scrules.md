@@ -636,7 +636,7 @@ Yatay taşma veya kırılmış layout bırakma.
 7. Premium Header ve Footer
 8. Hero tasarımı
 9. Ana sayfa sectionları
-10. Hizmetler sayfası
+10. Hizmetler  kodla
 11. Ürünler sayfası
 12. Projeler sayfası
 13. Hakkımızda
