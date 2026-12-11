@@ -154,12 +154,38 @@ export function AdminShell({
         </div>
       </div>
 
-      {/* Clean Bottom Actions (No Email Card) */}
-      <div className="relative pt-4">
+      {/* Active User Strip + Clean Bottom Actions (No Email) */}
+      <div className="relative space-y-3 pt-4">
         <span
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-2 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"
         />
+        <div className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.045] px-3 py-2.5">
+          <span
+            className={cn(
+              "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold",
+              isOwner
+                ? "bg-[#DEC17A]/20 text-[#DEC17A] border border-[#DEC17A]/30"
+                : "bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/25"
+            )}
+          >
+            {isOwner ? (
+              <ShieldCheck className="h-4 w-4" />
+            ) : (
+              <User className="h-4 w-4" />
+            )}
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-xs font-bold text-white leading-tight">
+              {actorName}
+            </p>
+            <p className="mt-0.5 flex items-center gap-1.5 text-[10px] font-medium text-white/50">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              {isOwner ? "Ana Yönetici" : "Aktif Yönetici"}
+            </p>
+          </div>
+        </div>
+
         <div className="grid grid-cols-2 gap-2">
           <Link
             href="/"

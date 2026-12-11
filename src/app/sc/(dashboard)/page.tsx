@@ -10,14 +10,19 @@ import {
   Phone,
   Tag,
 } from "lucide-react";
-import { getAdminDbClient } from "@/lib/supabase/server";
+import { getAdminDbClient, getAdminUser } from "@/lib/supabase/server";
 import { localList } from "@/lib/admin/local-store";
 import { formatDate } from "@/lib/utils/cn";
 import type { ContactMessage } from "@/types/database";
 
 async function AdminDashboardContent() {
   await connection();
-  const supabase = await getAdminDbClient();
+  const [auth, supabase] = await Promise.all([
+    getAdminUser(),
+    getAdminDbClient(),
+  ]);
+  const welcomeName =
+    !auth.isOwner && auth.profile?.full_name ? auth.profile.full_name : null;
 
   let totalProducts = 0;
   let totalProjects = 0;
@@ -52,7 +57,7 @@ async function AdminDashboardContent() {
         .eq("is_read", false),
       supabase
         .from("contact_messages")
-        .select("*")
+        .select("id, full_name, phone, service_interest, message, is_read, created_at")
         .order("created_at", { ascending: false })
         .limit(6)
         .returns<ContactMessage[]>(),
@@ -114,7 +119,7 @@ async function AdminDashboardContent() {
               STONE COUPER · Kontrol Merkezi
             </span>
             <h1 className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl font-bold tracking-tight text-[#F7F4EC]">
-              Hoş geldiniz
+              {welcomeName ? `Hoş geldin, ${welcomeName}` : "Hoş geldiniz"}
             </h1>
             <p className="text-sm text-[#CBE0D6]">
               {unreadMessages > 0

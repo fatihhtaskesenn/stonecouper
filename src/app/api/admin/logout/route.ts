@@ -2,7 +2,11 @@ import { NextResponse } from "next/server";
 import { LOCAL_ADMIN_COOKIE } from "@/lib/admin/local-auth";
 import { SUBADMIN_COOKIE } from "@/lib/admin/subadmin-auth";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
-import { createClient } from "@/lib/supabase/server";
+import {
+  createClient,
+  invalidateManagerAuthCache,
+  invalidateOwnerAuthCache,
+} from "@/lib/supabase/server";
 
 export async function POST() {
   if (isSupabaseConfigured()) {
@@ -11,6 +15,8 @@ export async function POST() {
       await supabase.auth.signOut();
     }
   }
+  invalidateOwnerAuthCache();
+  invalidateManagerAuthCache();
 
   const res = NextResponse.json(
     { ok: true },

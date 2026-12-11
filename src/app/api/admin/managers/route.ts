@@ -12,7 +12,11 @@ import {
 } from "@/lib/admin/subadmin-auth";
 import { recordAdminActivity } from "@/lib/admin/activity-log";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
-import { getAdminDbClient, getAdminUser } from "@/lib/supabase/server";
+import {
+  getAdminDbClient,
+  getAdminUser,
+  invalidateManagerAuthCache,
+} from "@/lib/supabase/server";
 
 const NO_STORE_HEADERS = { "Cache-Control": "no-store, max-age=0" };
 
@@ -278,6 +282,8 @@ export async function PATCH(req: Request) {
     );
   }
 
+  invalidateManagerAuthCache(id);
+
   const patchSummary = password
     ? "Yönetici şifresini değiştirdi"
     : is_active === false
@@ -335,6 +341,8 @@ export async function DELETE(req: Request) {
       { status: 500, headers: NO_STORE_HEADERS }
     );
   }
+
+  invalidateManagerAuthCache(id);
 
   await recordAdminActivity({
     actorName: "Ana Yönetici",

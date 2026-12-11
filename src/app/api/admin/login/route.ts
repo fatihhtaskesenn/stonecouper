@@ -18,7 +18,11 @@ import {
   resetRateLimit,
 } from "@/lib/security/rate-limit";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
-import { createClient } from "@/lib/supabase/server";
+import {
+  createClient,
+  invalidateManagerAuthCache,
+  invalidateOwnerAuthCache,
+} from "@/lib/supabase/server";
 import { createServiceClient } from "@/lib/supabase/service";
 
 const LOGIN_MAX_ATTEMPTS = 6;
@@ -87,6 +91,7 @@ export async function POST(request: Request) {
 
         if (!error) {
           resetRateLimit(rateKey);
+          invalidateOwnerAuthCache();
           await recordAdminActivity({
             actorName: "Ana Yönetici",
             actorRole: "owner",
@@ -123,6 +128,13 @@ export async function POST(request: Request) {
         );
 
         if (matched) {
+          // Clear any existing Owner Supabase session so manager identity (e.g. Burak) takes effect cleanly
+          if (supabase) {
+            await supabase.auth.signOut();
+          }
+          invalidateOwnerAuthCache();
+          invalidateManagerAuthCache(matched.id);
+
           await service
             .from("admin_access_keys")
             .update({ last_login_at: new Date().toISOString() })
@@ -146,6 +158,13 @@ export async function POST(request: Request) {
             secure: process.env.NODE_ENV === "production",
             path: "/",
             maxAge: 60 * 60 * 24 * 7,
+          });
+          res.cookies.set(LOCAL_ADMIN_COOKIE, "", {
+            httpOnly: true,
+            sameSite: "lax",
+            secure: process.env.NODE_ENV === "production",
+            path: "/",
+            maxAge: 0,
           });
           return res;
         }
@@ -217,6 +236,13 @@ export async function POST(request: Request) {
         secure: process.env.NODE_ENV === "production",
         path: "/",
         maxAge: 60 * 60 * 24 * 7,
+      });
+      res.cookies.set(LOCAL_ADMIN_COOKIE, "", {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        path: "/",
+        maxAge: 0,
       });
       return res;
     }

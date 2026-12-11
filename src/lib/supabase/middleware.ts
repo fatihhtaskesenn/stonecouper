@@ -1,6 +1,5 @@
-import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { getSupabaseEnv, isSupabaseConfigured } from "./config";
+import { isSupabaseConfigured } from "./config";
 import { LOCAL_ADMIN_COOKIE, LOCAL_ADMIN_TOKEN } from "@/lib/admin/local-auth";
 
 const SUBADMIN_COOKIE = "sc_manager_session";
@@ -10,18 +9,31 @@ function hasSubAdminCookieShape(request: NextRequest): boolean {
   return Boolean(token && token.includes(".") && token.length > 20);
 }
 
-export async function updateSession(request: NextRequest) {
-  let supabaseResponse = NextResponse.next({ request });
+function hasSupabaseAuthCookie(request: NextRequest): boolean {
+  return request.cookies
+    .getAll()
+    .some(
+      (c) =>
+        c.name.startsWith("sb-") &&
+        c.name.includes("auth-token") &&
+        c.value.length > 10
+    );
+}
 
-  const isAdminRoute =
-    request.nextUrl.pathname === "/sc" ||
-    request.nextUrl.pathname.startsWith("/sc/");
-  const isLoginRoute = request.nextUrl.pathname === "/sc/login";
+/**
+ * Fast, zero-network Edge gatekeeper for /sc routes.
+ * Full cryptographic & database role verification happens in `getAdminUser()`
+ * inside Server Components and API Route Handlers.
+ */
+export async function updateSession(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+  const isAdminRoute = pathname === "/sc" || pathname.startsWith("/sc/");
 
   if (!isAdminRoute) {
-    return supabaseResponse;
+    return NextResponse.next({ request });
   }
 
+  const isLoginRoute = pathname === "/sc/login";
   const hasManagerCookie = hasSubAdminCookieShape(request);
 
   if (!isSupabaseConfigured()) {
@@ -40,48 +52,17 @@ export async function updateSession(request: NextRequest) {
       return NextResponse.redirect(url);
     }
 
-    return supabaseResponse;
+    return NextResponse.next({ request });
   }
 
-  const { url, anonKey } = getSupabaseEnv();
-  const supabase = createServerClient(url, anonKey, {
-    cookies: {
-      getAll() {
-        return request.cookies.getAll();
-      },
-      setAll(cookiesToSet) {
-        cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
-        supabaseResponse = NextResponse.next({ request });
-        cookiesToSet.forEach(({ name, value, options }) =>
-          supabaseResponse.cookies.set(name, value, options)
-        );
-      },
-    },
-  });
+  const hasSbCookie = hasSupabaseAuthCookie(request);
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!isLoginRoute && !user && !hasManagerCookie) {
+  // Instant 0ms redirect when no auth cookie is present at all
+  if (!isLoginRoute && !hasSbCookie && !hasManagerCookie) {
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = "/sc/login";
     return NextResponse.redirect(redirectUrl);
   }
 
-  if (isLoginRoute && user) {
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("role")
-      .eq("id", user.id)
-      .single();
-
-    if (profile && (profile.role === "admin" || profile.role === "editor")) {
-      const redirectUrl = request.nextUrl.clone();
-      redirectUrl.pathname = "/sc";
-      return NextResponse.redirect(redirectUrl);
-    }
-  }
-
-  return supabaseResponse;
+  return NextResponse.next({ request });
 }
