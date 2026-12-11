@@ -329,53 +329,75 @@ body {
   color: #64748b;
 }
 
-/* Soften light pastel badges inside dark mode so they never glare */
-.admin-root[data-admin-theme="dark"] main .bg-sky-50,
-.admin-root[data-admin-theme="dark"] main .bg-blue-50\/70,
-.admin-root[data-admin-theme="dark"] main .bg-blue-50\/80 {
-  background-color: rgba(2, 132, 199, 0.16);
-  border-color: rgba(56, 189, 248, 0.28);
+/* Soften ALL light pastel cards & badges (including /50, /70, /80 opacity variants) */
+.admin-root[data-admin-theme="dark"] main [class*="bg-sky-50"],
+.admin-root[data-admin-theme="dark"] main [class*="bg-blue-50"] {
+  background-color: rgba(2, 132, 199, 0.14) !important;
+  border-color: rgba(56, 189, 248, 0.28) !important;
   color: #7dd3fc;
 }
 
-.admin-root[data-admin-theme="dark"] main .bg-emerald-50,
-.admin-root[data-admin-theme="dark"] main .bg-emerald-50\/70 {
-  background-color: rgba(16, 185, 129, 0.15);
-  border-color: rgba(52, 211, 153, 0.28);
+.admin-root[data-admin-theme="dark"] main [class*="bg-emerald-50"] {
+  background-color: rgba(16, 185, 129, 0.13) !important;
+  border-color: rgba(52, 211, 153, 0.28) !important;
   color: #6ee7b7;
 }
 
-.admin-root[data-admin-theme="dark"] main .bg-amber-50,
-.admin-root[data-admin-theme="dark"] main .bg-amber-50\/70 {
-  background-color: rgba(245, 158, 11, 0.15);
-  border-color: rgba(251, 191, 36, 0.28);
+.admin-root[data-admin-theme="dark"] main [class*="bg-amber-50"] {
+  background-color: rgba(245, 158, 11, 0.13) !important;
+  border-color: rgba(251, 191, 36, 0.28) !important;
   color: #fcd34d;
 }
 
-.admin-root[data-admin-theme="dark"] main .bg-red-50\/70,
-.admin-root[data-admin-theme="dark"] main .bg-red-50 {
-  background-color: rgba(239, 68, 68, 0.14);
-  border-color: rgba(248, 113, 113, 0.28);
+.admin-root[data-admin-theme="dark"] main [class*="bg-red-50"] {
+  background-color: rgba(239, 68, 68, 0.14) !important;
+  border-color: rgba(248, 113, 113, 0.28) !important;
   color: #fca5a5;
 }
 
-.admin-root[data-admin-theme="dark"] main .bg-indigo-50 {
-  background-color: rgba(99, 102, 241, 0.16);
-  border-color: rgba(129, 140, 248, 0.28);
+.admin-root[data-admin-theme="dark"] main [class*="bg-indigo-50"] {
+  background-color: rgba(99, 102, 241, 0.15) !important;
+  border-color: rgba(129, 140, 248, 0.28) !important;
   color: #a5b4fc;
 }
 
-.admin-root[data-admin-theme="dark"] main .bg-slate-100,
-.admin-root[data-admin-theme="dark"] main .bg-neutral-100 {
-  background-color: rgba(148, 163, 184, 0.14);
-  border-color: rgba(148, 163, 184, 0.24);
+.admin-root[data-admin-theme="dark"] main [class*="bg-purple-50"] {
+  background-color: rgba(168, 85, 247, 0.15) !important;
+  border-color: rgba(192, 132, 252, 0.28) !important;
+  color: #d8b4fe;
+}
+
+.admin-root[data-admin-theme="dark"] main [class*="bg-slate-100"],
+.admin-root[data-admin-theme="dark"] main [class*="bg-neutral-100"],
+.admin-root[data-admin-theme="dark"] main [class*="bg-neutral-50"] {
+  background-color: rgba(148, 163, 184, 0.13) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
   color: #cbd5e1;
 }
 
-.admin-root[data-admin-theme="dark"] main .bg-pink-50 {
-  background-color: rgba(236, 72, 153, 0.15);
-  border-color: rgba(244, 114, 182, 0.28);
+.admin-root[data-admin-theme="dark"] main [class*="bg-pink-50"] {
+  background-color: rgba(236, 72, 153, 0.14) !important;
+  border-color: rgba(244, 114, 182, 0.28) !important;
   color: #f9a8d4;
+}
+
+/* Ensure dark-colored accent texts inside pastel cards stay bright and readable */
+.admin-root[data-admin-theme="dark"] main .text-\[\#8A6218\],
+.admin-root[data-admin-theme="dark"] main .text-amber-800,
+.admin-root[data-admin-theme="dark"] main .text-amber-900 {
+  color: #fcd34d;
+}
+
+.admin-root[data-admin-theme="dark"] main .text-emerald-700,
+.admin-root[data-admin-theme="dark"] main .text-emerald-800,
+.admin-root[data-admin-theme="dark"] main .text-emerald-900,
+.admin-root[data-admin-theme="dark"] main .text-\[\#143528\] {
+  color: #6ee7b7;
+}
+
+.admin-root[data-admin-theme="dark"] main .text-\[\#0369A1\],
+.admin-root[data-admin-theme="dark"] main .text-sky-800 {
+  color: #7dd3fc;
 }
 
 /* Primary action buttons stay crisp in dark mode */
