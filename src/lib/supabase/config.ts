@@ -11,8 +11,10 @@ export function isSupabaseConfigured(): boolean {
 }
 
 export function getSupabaseEnv() {
+  const rawUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").trim();
+  const url = rawUrl.replace(/\/rest\/v1\/?$/, "").replace(/\/$/, "");
   return {
-    url: process.env.NEXT_PUBLIC_SUPABASE_URL ?? "",
-    anonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "",
+    url,
+    anonKey: (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "").trim(),
   };
 }

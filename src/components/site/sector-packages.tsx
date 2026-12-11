@@ -5,23 +5,36 @@ import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { toast } from "sonner";
 import {
+  Apple,
   Armchair,
   ArrowRight,
   ArrowUpRight,
   BarChart3,
+  BedDouble,
   BookOpen,
+  Briefcase,
   Building2,
+  CakeSlice,
+  Camera,
   Car,
   Check,
   Coffee,
+  Compass,
+  Droplets,
   Dumbbell,
   Flower2,
+  Frame,
+  Gem,
+  Glasses,
   Globe,
   GraduationCap,
+  Grid2x2,
   HeartHandshake,
   Layers,
   Link2,
+  PartyPopper,
   PawPrint,
+  Pill,
   Play,
   Refrigerator,
   Scale,
@@ -31,6 +44,8 @@ import {
   Shirt,
   ShoppingBag,
   Sparkles,
+  Stethoscope,
+  Truck,
   Utensils,
   Wrench,
   X,
@@ -565,6 +580,358 @@ const SECTOR_PACKAGES: SectorPackage[] = [
       "Vekalet Ücreti, Masraf & Büro Cari",
     ],
   },
+  {
+    id: "halicilar",
+    sector: "Halıcılar & Halı Yıkama",
+    vitrinLabel: "Vitrin & Sipariş / Alım Talebi",
+    tagline: "Halı Vitrini + Metrekare Hesap + Servis & Ciro",
+    icon: Grid2x2,
+    emblemStyle: "from-amber-50 to-rose-100 text-rose-800 border-rose-200/80",
+    summary:
+      "Halı mağazaları ve halı yıkama fabrikaları için desen/ebat filtreli e-ticaret vitrini veya tek tıkla adresten halı alım talebi oluşturun. Barkodlu halı etiketi, metrekare fiyat hesaplama, servis aracı rota takibi ve günlük kasa muhasebesi tek panelde birleşir.",
+    vitrin:
+      "Ebat, dokuma ve oda bazlı filtreli halı mağazası vitrini ya da halı yıkama için metrekare fiyat hesaplamalı online alım randevusu.",
+    operasyon:
+      "Barkodlu halı etiketleme, yıkama/kurutma aşama takibi, servis aracı dağıtım rotası, SMS ile teslimat bildirimi ve depo stok kontrolü.",
+    muhasebe:
+      "Metrekare bazlı otomatik fiyatlandırma, kapıda nakit/POS tahsilatları, şoför/servis kasa mutabakatı ve aylık net ciro muhasebesi.",
+    modules: [
+      "Ebat/Desen Vitrini & Online Alım Talebi",
+      "Barkodlu Halı & Aşama Takip Sistemi",
+      "Servis Aracı Rota & SMS Bildirimi",
+      "Metrekare Fiyat & Günlük Kasa Cirosu",
+    ],
+  },
+  {
+    id: "pastaneler",
+    sector: "Pastaneler & Fırınlar",
+    vitrinLabel: "Vitrin & Özel Pasta Siparişi",
+    tagline: "Özel Sipariş + İmalat Reçete Stoğu + Kasa Ciro",
+    icon: CakeSlice,
+    emblemStyle: "from-rose-50 to-amber-100 text-rose-700 border-rose-200/80",
+    summary:
+      "Doğum günü ve özel tasarım pastalarınız, günlük taze ürünleriniz ve kafe bölümünüz için komisyonsuz online sipariş vitrini kurun. İmalathane üretim listesi, un/krema/çikolata reçete stoğu ve şube kasaları anlık takip edilir.",
+    vitrin:
+      "Kişi sayısı, içerik, yazı notu ve teslim saati seçmeli özel pasta sipariş ekranı, dijital vitrin ve QR menü.",
+    operasyon:
+      "İmalathane günlük üretim ekranı, teslimat saati alarmı, reçete bazlı hammadde stok düşümü ve şubeler arası sevkiyat takibi.",
+    muhasebe:
+      "Tezgah, online sipariş ve kapora tahsilatlarının birleşik kasa raporu, ürün bazlı imalat maliyeti ve net şube cirosu.",
+    modules: [
+      "Kişiselleştirilebilir Özel Pasta Siparişi",
+      "İmalathane Üretim & Teslim Saati Ekranı",
+      "Reçete Bazlı Hammadde Stok Takibi",
+      "Şube Kasa, Kapora & Net Kâr Muhasebesi",
+    ],
+  },
+  {
+    id: "kuyumcular",
+    sector: "Kuyumcular & Mücevherat",
+    vitrinLabel: "Vitrin & Koleksiyon",
+    tagline: "Mücevher Vitrini + Gram/Ayar Stoğu + Kur Bazlı Ciro",
+    icon: Gem,
+    emblemStyle: "from-amber-50 to-yellow-100 text-amber-800 border-amber-300/80",
+    summary:
+      "Altın, pırlanta ve özel tasarım mücevherlerinizi prestijli bir dijital vitrinde sergileyin. Barkod/RFID ürün kartları, gram ve ayar bazlı vitrin-kasa envanteri ve canlı kur entegreli kâr-zarar muhasebesi tek sistemde yönetilir.",
+    vitrin:
+      "Yüksek çözünürlüklü koleksiyon vitrini, ayar/karat/ağırlık filtreleri, canlı kur destekli fiyatlandırma ve VIP mağaza randevusu.",
+    operasyon:
+      "Barkodlu ürün etiketi, gram/ayar bazlı vitrin ve kasa sayımı, atölye tamir/özel tasarım sipariş takibi ve emanet/sipariş fişleri.",
+    muhasebe:
+      "Has altın ve TL/döviz bazlı kasa takibi, toptancı/atölye cari hesapları, işçilik maliyetleri ve anlık kur bazlı net ciro.",
+    modules: [
+      "Prestijli Mücevher & Koleksiyon Vitrini",
+      "Gram, Ayar & Barkodlu Vitrin Sayımı",
+      "Atölye Tamir & Özel Sipariş Takibi",
+      "Has Altın / Döviz Cari & Kasa Muhasebesi",
+    ],
+  },
+  {
+    id: "optikciler",
+    sector: "Optikçiler & Gözlük Mağazaları",
+    vitrinLabel: "Vitrin & E-Ticaret",
+    tagline: "Gözlük Vitrini + Reçete Arşivi + Cam Atölye & Ciro",
+    icon: Glasses,
+    emblemStyle: "from-sky-50 to-blue-100 text-blue-700 border-blue-200/80",
+    summary:
+      "Güneş gözlüğü ve optik çerçeve koleksiyonunuzu kendi sitenizde ve pazaryerlerinde satarken müşteri reçetelerini, cam siparişlerini ve atölye montaj süreçlerini tek panelden yönetin.",
+    vitrin:
+      "Marka, yüz tipi ve ekartman filtreli güneş/optik gözlük vitrini, komisyonsuz e-ticaret ve kontakt lens yenileme siparişi.",
+    operasyon:
+      "Müşteri göz numarası ve reçete arşivi, cam tedarik ve atölye montaj durumu, hazır olduğunda otomatik SMS bildirimi ve stok kontrolü.",
+    muhasebe:
+      "SGK reçete katkısı, nakit/POS/taksit tahsilatları, marka bazlı satış performansı ve mağaza günlük kasa-ciro muhasebesi.",
+    modules: [
+      "Marka & Ekartman Filtreli Gözlük Vitrini",
+      "Müşteri Reçete & Lens Yenileme Arşivi",
+      "Cam Tedarik, Montaj & SMS Takibi",
+      "SGK Katkısı, Cari & Mağaza Cirosu",
+    ],
+  },
+  {
+    id: "eczaneler",
+    sector: "Eczaneler & Dermokozmetik",
+    vitrinLabel: "Vitrin & Danışmanlık",
+    tagline: "Dermokozmetik Vitrini + SKT Stoğu + Kasa Ciro",
+    icon: Pill,
+    emblemStyle: "from-emerald-50 to-teal-100 text-emerald-700 border-emerald-200/80",
+    summary:
+      "Dermokozmetik, anne-bebek ve vitamin-takviye ürünlerinizi modern bir kurumsal vitrinde sunun. Miad/SKT uyarıları, kritik stok takibi, cilt analizi danışmanlık randevuları ve günlük eczane cirosu tek panelde toplanır.",
+    vitrin:
+      "Dermokozmetik ve takviye ürün kataloğu, nöbet/iletişim bilgileri, cilt analizi veya eczacı danışmanlık randevu ekranı.",
+    operasyon:
+      "SKT (son kullanma tarihi) yaklaşan ürün uyarıları, kritik stok listesi, depo tedarik siparişleri ve sadakat/müşteri kartı takibi.",
+    muhasebe:
+      "Reçeteli ve reçetesiz (OTC/dermokozmetik) satış ayrışımlı günlük kasa, depo cari hesapları ve aylık net kâr muhasebesi.",
+    modules: [
+      "Dermokozmetik & Takviye Ürün Vitrini",
+      "Otomatik SKT & Kritik Stok Uyarıları",
+      "Cilt Analizi & Danışmanlık Randevusu",
+      "Depo Cari & Günlük Eczane Kasa Cirosu",
+    ],
+  },
+  {
+    id: "diyetisyenler",
+    sector: "Diyetisyenler & Beslenme Klinikleri",
+    vitrinLabel: "Vitrin & Seans Randevusu",
+    tagline: "Online Diyet + Danışan Ölçüm Takibi + Klinik Ciro",
+    icon: Apple,
+    emblemStyle: "from-lime-50 to-green-100 text-green-700 border-green-200/80",
+    summary:
+      "Yüz yüze ve online diyet danışanlarınız için tek panelde çalışan modern klinik sistemi. Danışanlar randevu alır, haftalık kilo/yağ ölçüm grafiklerini ve güncel diyet listelerini telefonundan takip eder.",
+    vitrin:
+      "Uzmanlık alanları, başarı hikayeleri, online/yüz yüze görüşme paketleri ve 7/24 seans randevusu oluşturan modern klinik sitesi.",
+    operasyon:
+      "Danışan kilo-yağ-kas ölçüm grafikleri, kişiye özel haftalık beslenme listesi paylaşımı, kontrol günü SMS hatırlatması ve paket takibi.",
+    muhasebe:
+      "Aylık/paket seans ödemeleri, online görüşme tahsilatları, ofis giderleri ve aylık net klinik ciro muhasebesi.",
+    modules: [
+      "Online & Yüz Yüze Randevu Sistemi",
+      "Danışan Ölçüm Grafiği & Diyet Portalı",
+      "Kontrol Günü SMS Hatırlatma",
+      "Paket Ödeme & Klinik Ciro Muhasebesi",
+    ],
+  },
+  {
+    id: "fizyoterapistler",
+    sector: "Fizyoterapistler & Rehabilitasyon",
+    vitrinLabel: "Vitrin & Seans Randevusu",
+    tagline: "Klinik Randevu + Seans/Egzersiz Takibi + Ciro",
+    icon: Stethoscope,
+    emblemStyle: "from-teal-50 to-cyan-100 text-cyan-800 border-cyan-200/80",
+    summary:
+      "Manuel terapi, ortopedik rehabilitasyon ve klinik pilates merkezleri için uzman/oda çakışmasız randevu sistemi. Danışan tedavi geçmişi, kalan seans hakları ve ev egzersiz programları tek panelden yönetilir.",
+    vitrin:
+      "Tedavi alanları, fizyoterapist kadrosu, danışan bilgilendirme rehberi ve uzman/saat seçmeli online randevu ekranı.",
+    operasyon:
+      "Oda ve fizyoterapist bazlı randevu takvimi, 10'lu/20'li seans paket düşümü, değerlendirme notları ve ev egzersiz programı paylaşımı.",
+    muhasebe:
+      "Paket ve tek seans tahsilatları, fizyoterapist prim/hakediş hesabı, cihaz bakım giderleri ve net klinik ciro raporu.",
+    modules: [
+      "Uzman & Oda Bazlı Randevu Takvimi",
+      "Seans Paketi & Tedavi Geçmişi Takibi",
+      "Danışan Ev Egzersizi Paylaşımı",
+      "Prim, Kasa & Klinik Ciro Muhasebesi",
+    ],
+  },
+  {
+    id: "fotografcilar",
+    sector: "Fotoğrafçılar & Prodüksiyon",
+    vitrinLabel: "Vitrin & Çekim Rezervasyonu",
+    tagline: "Portfolyo + Şifreli Galeri Teslimi + Kapora Ciro",
+    icon: Camera,
+    emblemStyle: "from-slate-100 to-purple-100 text-slate-800 border-purple-200/80",
+    summary:
+      "Düğün, ürün, moda ve stüdyo çekimleriniz için göz alıcı portfolyo vitrini kurun. Müşteriler çekim tarihini rezerve eder, albüm fotoğraflarını şifreli galeriden seçer; kapora ve kalan bakiye takibi otomatik işler.",
+    vitrin:
+      "Yüksek çözünürlüklü kategori bazlı portfolyo galerisi, çekim paketleri ve müsait gün seçmeli online rezervasyon ekranı.",
+    operasyon:
+      "Çekim takvimi (çift rezervasyon engelli), şifreli müşteri fotoğraf seçim galerisi, albüm baskı ve teslimat aşama takibi.",
+    muhasebe:
+      "Sözleşme bazlı kapora ve kalan ödeme takibi, ekip/asistan/baskı maliyetleri ve çekim bazlı net stüdyo cirosu.",
+    modules: [
+      "Yüksek Çözünürlüklü Portfolyo Vitrini",
+      "Şifreli Müşteri Fotoğraf Seçim Galerisi",
+      "Çekim Takvimi & Albüm Aşama Takibi",
+      "Kapora, Baskı Maliyeti & Stüdyo Cirosu",
+    ],
+  },
+  {
+    id: "oteller",
+    sector: "Oteller, Pansiyonlar & Butik Konaklama",
+    vitrinLabel: "Vitrin & Direkt Rezervasyon",
+    tagline: "Komisyonsuz Rezervasyon + Oda Takvimi + Ciro",
+    icon: BedDouble,
+    emblemStyle: "from-indigo-50 to-sky-100 text-indigo-800 border-indigo-200/80",
+    summary:
+      "Bungalov, butik otel ve pansiyonlar için yüksek komisyonlu portallara bağımlılığı azaltan direkt rezervasyon sistemi. Oda müsaitlik takvimi, sezonluk fiyatlandırma, giriş-çıkış ve konaklama muhasebesi tek ekranda.",
+    vitrin:
+      "Oda/bungalov fotoğrafları, tarih-kişi seçmeli anlık fiyat hesabı ve kredi kartı/havale ile komisyonsuz direkt rezervasyon sitesi.",
+    operasyon:
+      "Oda bazlı doluluk takvimi, sezon/hafta sonu fiyat kuralları, check-in/check-out ve kat temizlik (housekeeping) durum ekranı.",
+    muhasebe:
+      "Oda, ekstra restoran/minibar harcamaları, kapora ve bakiye tahsilatları, doluluk oranı ve aylık net tesis cirosu.",
+    modules: [
+      "Komisyonsuz Direkt Oda Rezervasyonu",
+      "Sezonluk Fiyat & Doluluk Takvimi",
+      "Check-in / Check-out & Temizlik Takibi",
+      "Oda/Ekstra Gelir & Tesis Ciro Muhasebesi",
+    ],
+  },
+  {
+    id: "mimarlik-insaat",
+    sector: "İnşaat, Mimarlık & İç Mimarlık",
+    vitrinLabel: "Vitrin & Proje Portfolyosu",
+    tagline: "Proje Vitrini + Şantiye & Hakediş + Proje Cari",
+    icon: Compass,
+    emblemStyle: "from-stone-100 to-amber-100 text-stone-800 border-stone-300/80",
+    summary:
+      "Tamamlanan ve devam eden projelerinizi prestijli bir portfolyoda sunun. Arka planda şantiye aşamaları, taşeron hakedişleri, malzeme giderleri ve işveren tahsilatları proje bazlı kârlılıkla takip edilir.",
+    vitrin:
+      "Öncesi/sonrası ve 3D görselli proje portfolyosu, hizmet kapsamı ve online keşif/proje teklif formu.",
+    operasyon:
+      "Proje/şantiye bazlı iş programı, taşeron ve ekip görev takibi, müşteri onay görselleri ve şantiye günlük rapor arşivi.",
+    muhasebe:
+      "Proje bazlı malzeme, işçilik ve taşeron hakediş giderleri, işveren ara ödemeleri ve net proje kârlılık muhasebesi.",
+    modules: [
+      "Prestijli Proje & 3D Portfolyo Vitrini",
+      "Şantiye Aşama & Müşteri Onay Paneli",
+      "Taşeron Hakediş & Malzeme Gider Takibi",
+      "Proje Bazlı Maliyet & Ciro Muhasebesi",
+    ],
+  },
+  {
+    id: "kuru-temizleme",
+    sector: "Kuru Temizleme & Terziler",
+    vitrinLabel: "Vitrin & Adresten Alım",
+    tagline: "Online Alım Talebi + Askı/Barkod Takibi + Kasa",
+    icon: Shirt,
+    emblemStyle: "from-cyan-50 to-indigo-100 text-cyan-800 border-cyan-200/80",
+    summary:
+      "Kuru temizleme ve terzi işletmeleri için kapıdan alım-teslimat sipariş sistemi. Her parça barkodlu fiş ve askı numarasıyla takip edilir; işlem tamamlandığında müşteriye otomatik SMS gider.",
+    vitrin:
+      "Parça bazlı şeffaf fiyat listesi ve müşterilerin adresten alım/teslimat saati seçebildiği hızlı sipariş ekranı.",
+    operasyon:
+      "Barkodlu fiş ve askı numarası eşleştirme, yıkama/ütü/tadilat aşama ekranı, hazır olduğunda otomatik SMS bildirimi.",
+    muhasebe:
+      "Parça ve müşteri bazlı kasa tahsilatı, kurumsal otel/firma cari hesapları, kurye dağıtım mutabakatı ve günlük net ciro.",
+    modules: [
+      "Fiyat Listeli Online Alım/Teslim Talebi",
+      "Barkodlu Fiş & Askı Numarası Takibi",
+      "Hazır Ürün Otomatik SMS Bildirimi",
+      "Kurumsal Cari & Günlük Kasa Cirosu",
+    ],
+  },
+  {
+    id: "oto-yikama",
+    sector: "Oto Yıkama, Detailing & Lastikçiler",
+    vitrinLabel: "Vitrin & Araç Randevusu",
+    tagline: "Paket Randevu + Plaka Geçmişi & Lastik Oteli + Ciro",
+    icon: Droplets,
+    emblemStyle: "from-sky-50 to-blue-100 text-sky-800 border-sky-200/80",
+    summary:
+      "Oto yıkama, seramik kaplama, PPF detailing ve lastik oteli işletmeleri için plaka bazlı tam takip sistemi. Müşteriler sıra beklemeden randevu alır, aracı hazır olduğunda bildirim alır.",
+    vitrin:
+      "İç-dış yıkama, pasta-cila, seramik kaplama ve lastik değişim paketleriyle saat seçmeli online araç randevu ekranı.",
+    operasyon:
+      "Plaka bazlı araç işlem geçmişi, lastik oteli raf/barkod kaydı, istasyon yoğunluk takibi ve araç hazır SMS bildirimi.",
+    muhasebe:
+      "Paket/hizmet bazlı günlük kasa, kurumsal filo cari hesapları, personel primleri, kimyasal malzeme stoğu ve net ciro.",
+    modules: [
+      "Paket & Saat Seçmeli Online Randevu",
+      "Plaka Bazlı İşlem & Lastik Oteli Kaydı",
+      "Araç Hazır Otomatik SMS Bildirimi",
+      "Filo Cari, Prim & Günlük Kasa Cirosu",
+    ],
+  },
+  {
+    id: "perdeciler",
+    sector: "Perdeciler & Ev Tekstili",
+    vitrinLabel: "Vitrin & Keşif Randevusu",
+    tagline: "Kumaş Showroom + Ölçü/Dikim Atölyesi + Ciro",
+    icon: Frame,
+    emblemStyle: "from-amber-50 to-orange-100 text-amber-900 border-amber-200/80",
+    summary:
+      "Tül, fon, stor ve zebra perde mağazaları için kumaş koleksiyon vitrini ve online ölçü/keşif randevusu. Oda bazlı ölçü fişleri, dikim atölyesi süreci, montaj takvimi ve kapora takibi tek panelde.",
+    vitrin:
+      "Kumaş doku ve model filtreli perde showroomu, metrekare/en-boy tahmini hesap ve ücretsiz keşif/ölçü randevu formu.",
+    operasyon:
+      "Oda bazlı pencere ölçü fişleri, kumaş top/metre stoğu, dikim atölyesi aşama takibi ve montaj ekibi takvimi.",
+    muhasebe:
+      "Sipariş bazlı kapora ve montaj sonrası kalan bakiye takibi, kumaş/dikim maliyeti ve mağaza aylık net ciro muhasebesi.",
+    modules: [
+      "Kumaş & Model Filtreli Perde Showroomu",
+      "Oda Bazlı Ölçü Fişi & Kumaş Top Stoğu",
+      "Dikim Atölyesi & Montaj Ekibi Takvimi",
+      "Kapora, Bakiye & Mağaza Ciro Muhasebesi",
+    ],
+  },
+  {
+    id: "surucu-kres",
+    sector: "Sürücü Kursları & Özel Kreşler",
+    vitrinLabel: "Vitrin & Ön Kayıt",
+    tagline: "Online Ön Kayıt + Ders/Veli Takibi + Taksit Ciro",
+    icon: GraduationCap,
+    emblemStyle: "from-indigo-50 to-violet-100 text-indigo-700 border-indigo-200/80",
+    summary:
+      "Sürücü kursları, özel kreşler ve anaokulları için dijital kayıt ve takip portalı. Direksiyon ders planlaması veya kreş günlük gelişim/yoklama bildirimi, veli iletişimi ve taksitli ödeme takibi tek çatı altında.",
+    vitrin:
+      "Ehliyet sınıfları veya kreş eğitim programı tanıtımı, kurum galerisi ve online ön kayıt/bilgi alma formu.",
+    operasyon:
+      "Aday evrak ve direksiyon ders takvimi veya kreş günlük yemek/uyku/etkinlik veli bilgilendirme ve yoklama sistemi.",
+    muhasebe:
+      "Kayıt ücreti, aylık aidat ve taksit planı takibi, geciken ödeme SMS hatırlatması, personel maaşları ve kurum cirosu.",
+    modules: [
+      "Kurumsal Vitrin & Online Ön Kayıt",
+      "Ders / Direksiyon veya Veli Takip Portalı",
+      "Evrak, Yoklama & Otomatik Bildirimler",
+      "Taksit, Aidat & Kurum Ciro Muhasebesi",
+    ],
+  },
+  {
+    id: "organizasyon",
+    sector: "Organizasyon & Düğün Salonları",
+    vitrinLabel: "Vitrin & Tarih Müsaitliği",
+    tagline: "Salon Vitrini + Tarih Takvimi + Kapora & Taksit",
+    icon: PartyPopper,
+    emblemStyle: "from-pink-50 to-amber-100 text-rose-700 border-pink-200/80",
+    summary:
+      "Düğün, nişan, kına salonları ve organizasyon firmaları için tarih müsaitlik ve paket vitrini. Çift rezervasyonu önleyen salon takvimi, ekipman/ikram planlaması ve sözleşme-kapora muhasebesi tek ekranda.",
+    vitrin:
+      "Salon galerisi, kapasite ve paket seçenekleri, canlı tarih müsaitlik sorgulama ve online teklif/görüşme randevusu.",
+    operasyon:
+      "Salon/tarih bazlı etkinlik takvimi, fotoğraf-müzik-ikram tedarikçi planlaması, masa düzeni ve etkinlik kontrol listeleri.",
+    muhasebe:
+      "Sözleşme bazlı kapora, ara ödeme ve düğün öncesi kalan bakiye takibi; tedarikçi maliyetleri ve etkinlik bazlı net kâr.",
+    modules: [
+      "Salon Vitrini & Tarih Müsaitlik Sorgulama",
+      "Çakışmasız Etkinlik & Ekipman Takvimi",
+      "Sözleşme, Kapora & Taksit Planı",
+      "Etkinlik Maliyet & Net Ciro Muhasebesi",
+    ],
+  },
+  {
+    id: "nakliye",
+    sector: "Nakliye & Evden Eve Taşımacılık",
+    vitrinLabel: "Vitrin & Fiyat Teklifi",
+    tagline: "Online Ekspertiz + Sefer & Araç Takibi + Ciro",
+    icon: Truck,
+    emblemStyle: "from-slate-100 to-sky-100 text-slate-800 border-sky-200/80",
+    summary:
+      "Evden eve nakliyat, şehirler arası taşımacılık ve lojistik firmaları için hızlı online fiyat teklifi ve sefer yönetim sistemi. Araç/ekip planlaması, yakıt-otoyol giderleri ve sefer bazlı net kârlılık anlık hesaplanır.",
+    vitrin:
+      "Oda sayısı, kat/asansör ve mesafe bilgisiyle anında ön fiyat/ekspertiz talebi toplayan güven veren kurumsal nakliye sitesi.",
+    operasyon:
+      "Araç, şoför ve taşıma ekibi sefer takvimi, asansörlü araç planlaması, sigorta/sözleşme belgeleri ve müşteri teslimat onayı.",
+    muhasebe:
+      "Sefer bazlı tahsilat, yakıt-otoyol-yevmiye giderleri, araç bakım maliyetleri, kurumsal firma carileri ve aylık net ciro.",
+    modules: [
+      "Online Oda/Mesafe Fiyat & Ekspertiz Formu",
+      "Araç, Şoför & Ekip Sefer Takvimi",
+      "Yakıt, Otoyol & Ekip Masraf Takibi",
+      "Sefer Bazlı Kârlılık & Nakliye Cirosu",
+    ],
+  },
 ];
 
 interface GroundBreakWord {
@@ -634,6 +1001,22 @@ const SECTOR_KEYWORDS: Record<string, string[]> = {
   "beyaz-esya": ["beyaz", "esya", "buzdolabi", "camasir", "bulasik", "firin", "televizyon", "tv", "ankastre", "bayi", "spot", "elektronik", "ev aletleri"],
   mobilyacilar: ["mobilya", "mobilyaci", "koltuk", "kanepe", "yatak", "dolap", "masa", "sandalye", "showroom", "dekorasyon", "marangoz", "doseme"],
   avukatlar: ["avukat", "hukuk", "buro", "dava", "icra", "muvekkil", "durusma", "arabulucu", "danismanlik", "mahkeme", "noter"],
+  halicilar: ["hali", "halici", "yikama", "kilim", "koltuk yikama", "metrekare", "servis"],
+  pastaneler: ["pastane", "firin", "pasta", "tatli", "baklava", "borek", "ekmek", "cikolata", "unlu"],
+  kuyumcular: ["kuyumcu", "altin", "mucevher", "pirlanta", "taki", "saat", "bilezik", "yuzuk", "gram"],
+  optikciler: ["optik", "optikci", "gozluk", "gozlukcu", "lens", "cerceve", "cam", "recete"],
+  eczaneler: ["eczane", "eczaci", "ilac", "dermokozmetik", "vitamin", "takviye", "medikal"],
+  diyetisyenler: ["diyet", "diyetisyen", "beslenme", "zayiflama", "kilo", "klinik", "saglikli"],
+  fizyoterapistler: ["fizyo", "fizyoterapist", "fizik tedavi", "rehabilitasyon", "manuel terapi", "ortopedi"],
+  fotografcilar: ["fotograf", "fotografci", "studyo", "video", "kamera", "cekim", "dugun", "produksiyon", "album"],
+  oteller: ["otel", "pansiyon", "bungalov", "villa", "butik otel", "konaklama", "turizm", "rezervasyon", "tatil"],
+  "mimarlik-insaat": ["mimar", "mimarlik", "ic mimar", "insaat", "muteahhit", "tadilat", "santiye", "dekorasyon", "muhendis"],
+  "kuru-temizleme": ["kuru temizleme", "temizleme", "utu", "terzi", "tadilat", "camasirhane", "aski"],
+  "oto-yikama": ["oto yikama", "yikama", "detailing", "seramik", "ppf", "pasta cila", "lastik", "lastikci", "kuaför"],
+  perdeciler: ["perde", "perdeci", "tul", "fon", "stor", "zebra", "ev tekstili", "mefrusat", "kumas"],
+  "surucu-kres": ["surucu", "ehliyet", "kres", "anaokulu", "gunduz bakimevi", "kurs", "direksiyon"],
+  organizasyon: ["organizasyon", "dugun", "salon", "nisan", "kina", "davet", "etkinlik", "balosu"],
+  nakliye: ["nakliye", "nakliyat", "tasima", "evden eve", "lojistik", "kamyon", "asansorlu", "kargo"],
 };
 
 function normalizeTr(text: string): string {
@@ -832,13 +1215,111 @@ export function SectorPackages({
   const isInfiniteMode = !shouldReduceMotion && !isSearching && selectedId === null;
   const isInfiniteModeRef = React.useRef(isInfiniteMode);
 
+  const [customProducts, setCustomProducts] = React.useState<
+    Array<{
+      id: string;
+      slug: string;
+      name: string;
+      short_description: string;
+      content?: string;
+      features?: string[];
+      tech_stack?: string[];
+      external_url?: string | null;
+    }>
+  >([]);
+
+  React.useEffect(() => {
+    let active = true;
+    fetch("/api/public/products")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (active && json?.data && Array.isArray(json.data)) {
+          setCustomProducts(json.data);
+        }
+      })
+      .catch(() => {
+        // Ignore network errors, keep built-in sector packages
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const allPackages = React.useMemo<SectorPackage[]>(() => {
+    if (customProducts.length === 0) return SECTOR_PACKAGES;
+
+    const bySlug = new Map(customProducts.map((p) => [p.slug, p]));
+    const updatedBuiltIns = SECTOR_PACKAGES.map((pkg) => {
+      const override = bySlug.get(pkg.id);
+      if (
+        override?.external_url &&
+        override.external_url.startsWith("http")
+      ) {
+        return { ...pkg, demoUrl: override.external_url };
+      }
+      return pkg;
+    });
+
+    const builtInIds = new Set(SECTOR_PACKAGES.map((p) => p.id));
+    const extras: SectorPackage[] = customProducts
+      .filter((p) => !builtInIds.has(p.slug))
+      .map((p) => {
+        const content = p.content || "";
+        const vMatch = content.match(/^Vitrin[^:]*:\s*(.+)$/m);
+        const oMatch = content.match(/^Operasyon[^:]*:\s*(.+)$/m);
+        const mMatch = content.match(/^Ciro[^:]*:\s*(.+)$/m);
+        const vlabelTag = (p.tech_stack || []).find((t) =>
+          t.startsWith("vlabel:")
+        );
+        const iconTag = (p.tech_stack || []).find((t) => t.startsWith("icon:"));
+        const iconKey = iconTag ? iconTag.slice(5) : "";
+        const matchedBuiltIn = SECTOR_PACKAGES.find((b) => b.id === iconKey);
+
+        return {
+          id: p.slug,
+          sector: p.name.replace(/\s+Sistemi$/i, ""),
+          tagline: "Özel Sektör Yönetim Sistemi",
+          summary: p.short_description,
+          vitrinLabel: vlabelTag ? vlabelTag.slice(7) : "Vitrin & E-Ticaret",
+          vitrin:
+            vMatch?.[1]?.trim() ||
+            `${p.name} için size özel alan adıyla hızlı ve modern dijital vitrin.`,
+          operasyon:
+            oMatch?.[1]?.trim() ||
+            "Sipariş, müşteri, randevu ve stok süreçlerinin tek panelden yönetimi.",
+          muhasebe:
+            mMatch?.[1]?.trim() ||
+            "Günlük kasa, gelir-gider, cari hesap ve net kârlılık raporları.",
+          modules:
+            p.features && p.features.length > 0
+              ? p.features
+              : [
+                  "Size Özel Alan Adı",
+                  "Operasyon & Stok Yönetimi",
+                  "Günlük Kasa & Ciro Takibi",
+                  "Tek Seferlik Anahtar Teslim",
+                ],
+          icon: matchedBuiltIn?.icon ?? Briefcase,
+          emblemStyle:
+            matchedBuiltIn?.emblemStyle ??
+            "from-sky-50 to-indigo-100 text-[#05192D] border-sky-200/80",
+          demoUrl:
+            p.external_url && p.external_url.startsWith("http")
+              ? p.external_url
+              : undefined,
+        };
+      });
+
+    return [...extras, ...updatedBuiltIns];
+  }, [customProducts]);
+
   const searchResult = React.useMemo(() => {
     const q = searchQuery.trim();
     if (!q) {
-      return { items: SECTOR_PACKAGES, mode: "all" as const };
+      return { items: allPackages, mode: "all" as const };
     }
 
-    const scored = SECTOR_PACKAGES.map((pkg) => ({
+    const scored = allPackages.map((pkg) => ({
       pkg,
       ...scoreSectorMatch(pkg, q),
     }))
@@ -854,7 +1335,7 @@ export function SectorPackages({
       items: scored.slice(0, hasExact ? scored.length : 3).map((s) => s.pkg),
       mode: hasExact ? ("exact" as const) : ("fuzzy" as const),
     };
-  }, [searchQuery]);
+  }, [allPackages, searchQuery]);
 
   const filteredPackages = searchResult.items;
 
@@ -1250,7 +1731,7 @@ export function SectorPackages({
   };
 
   const activePkg = selectedId
-    ? SECTOR_PACKAGES.find((item) => item.id === selectedId) ?? null
+    ? allPackages.find((item) => item.id === selectedId) ?? null
     : null;
   const ActiveIcon = activePkg?.icon;
 
@@ -1547,9 +2028,9 @@ export function SectorPackages({
                 transition={{ duration: 0.4, delay: 0.05 }}
                 className="flex items-center gap-3"
               >
-                <span className="h-[1px] w-8 bg-[#0284C7]" />
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-neutral-600">
-                  Ürünler
+                <span className="h-[1.5px] w-7 rounded-full bg-[#0284C7]/75" />
+                <span className="text-[13px] sm:text-sm font-medium tracking-tight text-[#0369A1]">
+                  Sektörünüzü seçin, işletmenize özel sistemi keşfedin
                 </span>
               </motion.div>
 

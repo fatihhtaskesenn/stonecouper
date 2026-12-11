@@ -4,33 +4,62 @@ import {
   LOCAL_ADMIN_COOKIE,
   LOCAL_ADMIN_TOKEN,
 } from "@/lib/admin/local-auth";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { createClient } from "@/lib/supabase/server";
 
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as {
-      email?: string;
       password?: string;
     };
 
-    const creds = getLocalAdminCredentials();
-    const inputEmail = (body.email ?? "").trim().toLowerCase();
-    const inputPassword = body.password ?? "";
-
-    if (
-      inputEmail !== creds.email.toLowerCase() ||
-      inputPassword !== creds.password
-    ) {
+    const inputPassword = (body.password ?? "").trim();
+    if (!inputPassword) {
       return NextResponse.json(
-        { error: "Giriş başarısız: E-posta veya şifre hatalı." },
+        { error: "Lütfen şifre girin." },
+        { status: 400 }
+      );
+    }
+
+    // Supabase Auth mode: sign in behind the scenes with the configured admin email
+    if (isSupabaseConfigured()) {
+      const supabase = await createClient();
+      if (!supabase) {
+        return NextResponse.json(
+          { error: "Veritabanı bağlantısı başlatılamadı." },
+          { status: 503 }
+        );
+      }
+
+      const adminEmail = (
+        process.env.ADMIN_EMAIL || "stonecouper0@gmail.com"
+      ).trim();
+
+      const { error } = await supabase.auth.signInWithPassword({
+        email: adminEmail,
+        password: inputPassword,
+      });
+
+      if (error) {
+        return NextResponse.json(
+          { error: "Şifre hatalı." },
+          { status: 401 }
+        );
+      }
+
+      return NextResponse.json({ ok: true });
+    }
+
+    // Local fallback mode (before Supabase env vars are configured)
+    const creds = getLocalAdminCredentials();
+    if (inputPassword !== creds.password) {
+      return NextResponse.json(
+        { error: "Şifre hatalı." },
         { status: 401 }
       );
     }
 
-    const res = NextResponse.json({
-      ok: true,
-      email: creds.email,
-    });
-
+    const res = NextResponse.json({ ok: true });
     res.cookies.set(LOCAL_ADMIN_COOKIE, LOCAL_ADMIN_TOKEN, {
       httpOnly: true,
       sameSite: "lax",

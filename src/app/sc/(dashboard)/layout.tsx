@@ -8,7 +8,7 @@ async function AdminGuard({ children }: { children: React.ReactNode }) {
   const { user, profile, isAuthorized } = await getAdminUser();
 
   if (!user) {
-    redirect("/admin/login");
+    redirect("/sc/login");
   }
 
   if (!isAuthorized) {

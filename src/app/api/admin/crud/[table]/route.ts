@@ -22,6 +22,7 @@ const ALLOWED_TABLES = new Set([
   "pages",
   "contact_messages",
   "site_settings",
+  "system_credentials",
 ]);
 
 function validatePayload(table: string, body: unknown) {
@@ -145,7 +146,11 @@ export async function PATCH(
   delete rest.created_at;
   delete rest.updated_at;
 
-  if (table !== "contact_messages" && table !== "pages") {
+  if (
+    table !== "contact_messages" &&
+    table !== "pages" &&
+    table !== "system_credentials"
+  ) {
     const parsed = validatePayload(table, rest);
     if (!parsed.success) {
       return NextResponse.json(

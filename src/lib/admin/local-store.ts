@@ -10,7 +10,8 @@ type StoreTable =
   | "blog_posts"
   | "pages"
   | "contact_messages"
-  | "site_settings";
+  | "site_settings"
+  | "system_credentials";
 
 type StoreRow = Record<string, unknown> & {
   id: string;
@@ -63,9 +64,9 @@ function createSeededProjects(timestamp: string): StoreRow[] {
       slug: "arda-ressmi-erkek-kuaforu",
       short_description:
         "Markaya özel kurumsal vitrin tasarımı, online randevu sistemi, günlük/aylık ciro takibi ve kişiye özel yönetim paneliyle uçtan uca geliştirilen web ve mobil uyumlu dijital platform.",
-      content: "",
-      category: "Kuaför Ürünü",
-      image_url: null,
+      content: "PHONE_IMAGE: /images/showcase/astel.webp",
+      category: "Kuaförler",
+      image_url: "/images/showcase/aspc.webp",
       technologies: ["Kurumsal Vitrin", "Randevu Sistemi", "Ciro Takibi", "Özel Yönetim Paneli"],
       project_url: "https://www.ardaressmi.com",
       seo_title: "Arda Ressmi Erkek Kuaförü",
@@ -81,9 +82,9 @@ function createSeededProjects(timestamp: string): StoreRow[] {
       slug: "mustafa-kemal-hair-studio",
       short_description:
         "Salon deneyimini dijitale taşıyan modern vitrin, personel seçmeli online randevu takvimi, hizmet kataloğu ve anlık kasa/ciro yönetim altyapısı.",
-      content: "",
-      category: "Kuaför Ürünü",
-      image_url: null,
+      content: "PHONE_IMAGE: /images/showcase/mktel.webp",
+      category: "Kuaförler",
+      image_url: "/images/showcase/mkpc.webp",
       technologies: ["Kurumsal Vitrin", "Online Randevu", "Personel Takvimi", "Ciro Yönetimi"],
       project_url: "https://www.mustafakemalhairstudio.com",
       seo_title: "Mustafa Kemal Hair Studio",
@@ -105,6 +106,7 @@ function createInitialStore(): StoreData {
     blog_posts: [],
     pages: [],
     contact_messages: [],
+    system_credentials: [],
     site_settings: [
       {
         id: "default-settings",
@@ -134,11 +136,15 @@ function readStore(): StoreData {
       const raw = fs.readFileSync(STORE_PATH, "utf8");
       const parsed = JSON.parse(raw) as Partial<StoreData>;
       const base = createInitialStore();
+      const existingProducts = parsed.products ?? [];
+      const existingProductIds = new Set(existingProducts.map((p) => p.slug));
+      const mergedProducts = [
+        ...existingProducts,
+        ...base.products.filter((p) => !existingProductIds.has(p.slug)),
+      ];
+
       memoryStore = {
-        products:
-          parsed.products && parsed.products.length > 0
-            ? parsed.products
-            : base.products,
+        products: mergedProducts.length > 0 ? mergedProducts : base.products,
         projects:
           parsed.projects && parsed.projects.length > 0
             ? parsed.projects
@@ -147,6 +153,8 @@ function readStore(): StoreData {
         blog_posts: parsed.blog_posts ?? base.blog_posts,
         pages: parsed.pages ?? base.pages,
         contact_messages: parsed.contact_messages ?? base.contact_messages,
+        system_credentials:
+          parsed.system_credentials ?? base.system_credentials,
         site_settings:
           parsed.site_settings && parsed.site_settings.length > 0
             ? parsed.site_settings

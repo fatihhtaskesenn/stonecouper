@@ -645,7 +645,7 @@ Yatay taşma veya kırılmış layout bırakma.
 16. Admin dashboard
 17. Admin yönetim ekranları
 18. Supabase bağlantısı
-19. Database schema ve RLS
+19. Database schema ve RLS6656<6,<6>>
 20. Responsive düzenlemeler
 21. Animasyonlar
 22. SEO

@@ -5,17 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Box,
-  Briefcase,
   ExternalLink,
-  FileText,
   FolderKanban,
+  KeyRound,
   LayoutDashboard,
   LogOut,
   Mail,
-  Menu,
-  Newspaper,
-  Settings,
-  X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { BrandLogo } from "@/components/layout/brand-logo";
@@ -24,30 +19,25 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { cn } from "@/lib/utils/cn";
 
 const ADMIN_NAV = [
-  { href: "/admin", label: "Genel Bakış", icon: LayoutDashboard },
-  { href: "/admin/messages", label: "Gelen Talepler", icon: Mail },
-  { href: "/admin/products", label: "Ürünler", icon: Box },
-  { href: "/admin/projects", label: "Projeler", icon: FolderKanban },
-  { href: "/admin/services", label: "Hizmetler", icon: Briefcase },
-  { href: "/admin/pages", label: "Sayfalar", icon: FileText },
-  { href: "/admin/blog", label: "Blog", icon: Newspaper },
-  { href: "/admin/settings", label: "Ayarlar", icon: Settings },
+  { href: "/sc", label: "Genel Bakış", mobileLabel: "Özet", icon: LayoutDashboard },
+  { href: "/sc/messages", label: "Gelen Talepler", mobileLabel: "Talepler", icon: Mail },
+  { href: "/sc/products", label: "Ürünler", mobileLabel: "Ürünler", icon: Box },
+  { href: "/sc/projects", label: "Projeler", mobileLabel: "Projeler", icon: FolderKanban },
+  { href: "/sc/vault", label: "Sistem Şifreleri", mobileLabel: "Şifreler", icon: KeyRound },
 ];
 
 export function AdminShell({
-  userEmail,
   children,
 }: {
-  userEmail: string;
+  userEmail?: string;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const [sidebarOpen, setSidebarOpen] = React.useState(false);
 
   const activeNav =
     ADMIN_NAV.find((item) =>
-      item.href === "/admin"
-        ? pathname === "/admin"
+      item.href === "/sc"
+        ? pathname === "/sc"
         : pathname.startsWith(item.href)
     ) ?? ADMIN_NAV[0];
 
@@ -59,70 +49,84 @@ export function AdminShell({
         await supabase.auth.signOut();
       }
       toast.success("Oturum kapatıldı.");
-      window.location.assign("/admin/login");
+      window.location.assign("/sc/login");
     } catch {
       toast.error("Çıkış yapılırken hata oluştu.");
     }
   };
 
   const navContent = (
-    <div className="flex h-full flex-col justify-between p-4">
-      <div className="space-y-7">
-        {/* Brand Header */}
-        <div className="flex items-center justify-between px-2 pt-2">
-          <Link href="/admin" aria-label="STONE COUPER Admin" className="block">
-            <BrandLogo variant="dark-bg" size="sm" />
-          </Link>
-          <button
-            type="button"
-            onClick={() => setSidebarOpen(false)}
-            className="lg:hidden rounded-lg p-1.5 text-white/60 hover:bg-white/10 hover:text-white cursor-pointer"
-            aria-label="Menüyü Kapat"
+    <div className="relative flex h-full flex-col justify-between overflow-hidden px-4 py-5">
+      {/* Subtle luxury top radial ambient sheen */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-[#DEC17A]/[0.08] blur-3xl"
+      />
+
+      <div className="relative space-y-6">
+        {/* Prominent Brand Header */}
+        <div className="relative flex items-center justify-center px-1 pb-3">
+          <Link
+            href="/sc"
+            aria-label="STONE COUPER Admin"
+            className="block -my-4 transition-transform duration-200 hover:scale-[1.02]"
           >
-            <X className="h-5 w-5" />
-          </button>
+            <BrandLogo
+              variant="dark-bg"
+              size="lg"
+              priority
+              className="[&_img]:!h-28 sm:[&_img]:!h-32 [&_img]:max-w-[232px]"
+            />
+          </Link>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-2 bottom-0 h-px bg-gradient-to-r from-transparent via-[#DEC17A]/30 to-transparent"
+          />
         </div>
 
         {/* Navigation */}
-        <div className="space-y-1.5">
-          <p className="px-3 pb-1 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-white/35">
+        <div className="space-y-2">
+          <p className="px-3 pb-1 font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-[#DEC17A]/55">
             Yönetim
           </p>
-          <nav className="space-y-1">
+          <nav className="space-y-1.5">
             {ADMIN_NAV.map((item) => {
               const Icon = item.icon;
               const active =
-                item.href === "/admin"
-                  ? pathname === "/admin"
+                item.href === "/sc"
+                  ? pathname === "/sc"
                   : pathname.startsWith(item.href);
 
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  onClick={() => setSidebarOpen(false)}
                   className={cn(
-                    "group relative flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13.5px] transition-all duration-200",
+                    "group relative flex items-center gap-3 rounded-xl px-2.5 py-2 text-[13.5px] transition-all duration-200",
                     active
-                      ? "bg-white/[0.11] text-white font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
-                      : "text-white/65 hover:bg-white/[0.06] hover:text-white font-medium"
+                      ? "border border-[#DEC17A]/25 bg-gradient-to-r from-[#DEC17A]/[0.16] via-[#DEC17A]/[0.07] to-transparent text-white font-semibold shadow-[0_8px_24px_-12px_rgba(0,0,0,0.55)]"
+                      : "border border-transparent text-white/65 hover:border-white/[0.07] hover:bg-white/[0.045] hover:text-white font-medium"
                   )}
                 >
+                  <span
+                    className={cn(
+                      "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-all duration-200",
+                      active
+                        ? "bg-gradient-to-br from-[#E7CE8E] to-[#C8A456] text-[#05192D] shadow-[0_4px_14px_-2px_rgba(222,193,122,0.45)]"
+                        : "bg-white/[0.05] text-white/55 group-hover:bg-white/[0.1] group-hover:text-white"
+                    )}
+                  >
+                    <Icon className="h-4 w-4" />
+                  </span>
+                  <span className="flex-1 truncate tracking-tight">
+                    {item.label}
+                  </span>
                   {active ? (
                     <span
                       aria-hidden="true"
-                      className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-[#DEC17A]"
+                      className="h-1.5 w-1.5 rounded-full bg-[#DEC17A] shadow-[0_0_8px_rgba(222,193,122,0.9)]"
                     />
                   ) : null}
-                  <Icon
-                    className={cn(
-                      "h-4 w-4 shrink-0 transition-colors",
-                      active
-                        ? "text-[#DEC17A]"
-                        : "text-white/45 group-hover:text-white/80"
-                    )}
-                  />
-                  <span>{item.label}</span>
                 </Link>
               );
             })}
@@ -130,25 +134,17 @@ export function AdminShell({
         </div>
       </div>
 
-      {/* Bottom Account & Actions */}
-      <div className="space-y-2 border-t border-white/10 pt-4">
-        <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5">
-          <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)]" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/50">
-              Yönetici
-            </span>
-          </div>
-          <p className="mt-1 truncate text-xs font-semibold text-white/90">
-            {userEmail}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-2 gap-1.5 pt-1">
+      {/* Clean Bottom Actions (No Email Card) */}
+      <div className="relative pt-4">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-2 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"
+        />
+        <div className="grid grid-cols-2 gap-2">
           <Link
             href="/"
             target="_blank"
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-2 text-xs font-medium text-white/80 hover:bg-white/[0.1] hover:text-white transition-colors"
+            className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.05] px-3 text-xs font-semibold text-white/80 hover:border-white/20 hover:bg-white/[0.1] hover:text-white transition-all"
           >
             <ExternalLink className="h-3.5 w-3.5 text-[#38BDF8]" />
             Site
@@ -156,7 +152,7 @@ export function AdminShell({
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-red-400/20 bg-red-500/10 px-2.5 py-2 text-xs font-medium text-red-200 hover:bg-red-500/20 hover:text-white transition-colors cursor-pointer"
+            className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-red-400/20 bg-red-500/10 px-3 text-xs font-semibold text-red-200 hover:border-red-400/35 hover:bg-red-500/20 hover:text-white transition-all cursor-pointer"
           >
             <LogOut className="h-3.5 w-3.5" />
             Çıkış
@@ -169,43 +165,31 @@ export function AdminShell({
   return (
     <div className="flex min-h-screen bg-[#F6F5F1] text-[#05192D]">
       {/* Desktop Executive Sidebar */}
-      <aside className="hidden lg:block w-[260px] shrink-0 bg-gradient-to-b from-[#071C31] via-[#05192D] to-[#041221] shadow-[8px_0_32px_-12px_rgba(5,25,45,0.35)]">
+      <aside className="hidden lg:block w-[272px] shrink-0 border-r border-[#DEC17A]/12 bg-gradient-to-b from-[#081F36] via-[#05192D] to-[#03101E] shadow-[10px_0_36px_-14px_rgba(5,25,45,0.42)]">
         <div className="sticky top-0 h-screen">{navContent}</div>
       </aside>
-
-      {/* Mobile Drawer */}
-      {sidebarOpen ? (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <div
-            className="fixed inset-0 bg-[#05192D]/50 backdrop-blur-sm"
-            onClick={() => setSidebarOpen(false)}
-          />
-          <aside className="relative z-10 h-full w-[268px] bg-gradient-to-b from-[#071C31] via-[#05192D] to-[#041221] shadow-2xl">
-            {navContent}
-          </aside>
-        </div>
-      ) : null}
 
       <div className="flex flex-1 flex-col min-w-0">
         {/* Clean Minimal Top Bar */}
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#05192D]/8 bg-[#F6F5F1]/85 px-4 sm:px-6 lg:px-10 backdrop-blur-xl">
           <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setSidebarOpen(true)}
-              className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#05192D]/12 bg-white text-[#05192D] shadow-xs cursor-pointer"
-              aria-label="Menüyü Aç"
+            <Link
+              href="/sc"
+              aria-label="STONE COUPER"
+              className="lg:hidden shrink-0"
             >
-              <Menu className="h-4.5 w-4.5" />
-            </button>
-            <div>
-              <p className="font-[family-name:var(--font-display)] text-base sm:text-lg font-bold tracking-tight text-[#05192D]">
-                {activeNav.label}
-              </p>
-            </div>
+              <BrandLogo variant="light-bg" size="sm" priority />
+            </Link>
+            <span
+              aria-hidden="true"
+              className="lg:hidden h-4 w-px bg-[#05192D]/15"
+            />
+            <p className="font-[family-name:var(--font-display)] text-base sm:text-lg font-bold tracking-tight text-[#05192D]">
+              {activeNav.label}
+            </p>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <span className="hidden sm:inline-flex items-center gap-2 rounded-full border border-emerald-600/20 bg-emerald-50/80 px-3 py-1 text-[11px] font-semibold text-emerald-800">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
               Sistem Aktif
@@ -213,18 +197,74 @@ export function AdminShell({
             <Link
               href="/"
               target="_blank"
-              className="inline-flex h-9 items-center gap-1.5 rounded-[10px] border border-[#05192D]/12 bg-white px-3.5 text-xs font-semibold text-[#05192D] hover:border-[#0284C7]/45 hover:text-[#0284C7] transition-colors shadow-xs"
+              className="inline-flex h-9 items-center gap-1.5 rounded-[10px] border border-[#05192D]/12 bg-white px-3 sm:px-3.5 text-xs font-semibold text-[#05192D] hover:border-[#0284C7]/45 hover:text-[#0284C7] transition-colors shadow-xs"
             >
-              Siteyi Görüntüle
+              <span className="hidden sm:inline">Siteyi Görüntüle</span>
+              <span className="sm:hidden">Site</span>
               <ExternalLink className="h-3.5 w-3.5" />
             </Link>
+            <button
+              type="button"
+              onClick={handleLogout}
+              aria-label="Çıkış Yap"
+              title="Çıkış Yap"
+              className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-red-200 bg-red-50/80 text-red-600 hover:bg-red-100 transition-colors cursor-pointer"
+            >
+              <LogOut className="h-4 w-4" />
+            </button>
           </div>
         </header>
 
-        <main className="flex-1 mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-9">
+        <main className="flex-1 mx-auto w-full max-w-6xl px-4 pt-6 pb-24 sm:px-6 sm:pt-8 lg:px-10 lg:py-9">
           {children}
         </main>
       </div>
+
+      {/* Mobile App-Style Bottom Navigation Bar */}
+      <nav
+        aria-label="Yönetim Menüsü"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[#DEC17A]/18 bg-[#05192D]/95 backdrop-blur-md shadow-[0_-10px_30px_-10px_rgba(5,25,45,0.45)] pb-[env(safe-area-inset-bottom)]"
+      >
+        <div className="mx-auto grid max-w-md grid-cols-5 px-1.5 py-1.5">
+          {ADMIN_NAV.map((item) => {
+            const Icon = item.icon;
+            const active =
+              item.href === "/sc"
+                ? pathname === "/sc"
+                : pathname.startsWith(item.href);
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "relative flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 transition-all",
+                  active ? "text-[#DEC17A]" : "text-white/55 hover:text-white/85"
+                )}
+              >
+                <span
+                  className={cn(
+                    "inline-flex h-8 w-8 items-center justify-center rounded-xl transition-all",
+                    active
+                      ? "bg-gradient-to-br from-[#E7CE8E] to-[#C8A456] text-[#05192D] shadow-[0_4px_14px_-2px_rgba(222,193,122,0.5)]"
+                      : "bg-transparent"
+                  )}
+                >
+                  <Icon className="h-4 w-4" />
+                </span>
+                <span
+                  className={cn(
+                    "text-[10px] leading-none tracking-tight",
+                    active ? "font-bold text-white" : "font-medium"
+                  )}
+                >
+                  {item.mobileLabel}
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
     </div>
   );
 }

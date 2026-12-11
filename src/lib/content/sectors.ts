@@ -119,6 +119,102 @@ export const SECTOR_META_LIST: SectorMeta[] = [
     description:
       "Hukuk büroları için kurumsal vitrin, dava/icra dosya arşivi, duruşma takvimi, vekalet ücreti ve büro cari yönetim sistemi.",
   },
+  {
+    id: "halicilar",
+    sector: "Halıcılar & Halı Yıkama",
+    description:
+      "Halı mağazaları ve halı yıkama tesisleri için metrekare/desen vitrini, adresten alım-teslimat rota takibi ve kasa-ciro muhasebesi.",
+  },
+  {
+    id: "pastaneler",
+    sector: "Pastaneler & Fırınlar",
+    description:
+      "Pastane ve fırınlar için özel tasarım pasta siparişi, vitrin/QR menü, günlük imalat reçete stoğu ve kasa-ciro yönetim sistemi.",
+  },
+  {
+    id: "kuyumcular",
+    sector: "Kuyumcular & Mücevherat",
+    description:
+      "Kuyumcu ve mücevher mağazaları için yüksek çözünürlüklü koleksiyon vitrini, gram/ayar barkod stoğu ve anlık kur bazlı ciro muhasebesi.",
+  },
+  {
+    id: "optikciler",
+    sector: "Optikçiler & Gözlük Mağazaları",
+    description:
+      "Optik mağazaları için çerçeve/lens vitrini, müşteri reçete arşivi, atölye cam montaj takibi ve SGK/cari ciro yönetim sistemi.",
+  },
+  {
+    id: "eczaneler",
+    sector: "Eczaneler & Dermokozmetik",
+    description:
+      "Eczaneler için dermokozmetik/takviye ürün vitrini, SKT ve kritik stok uyarıları, danışmanlık randevusu ve günlük kasa-ciro sistemi.",
+  },
+  {
+    id: "diyetisyenler",
+    sector: "Diyetisyenler & Beslenme Klinikleri",
+    description:
+      "Diyetisyenler için online seans randevusu, danışan ölçüm/diyet listesi portalı, paket takibi ve klinik ciro muhasebesi.",
+  },
+  {
+    id: "fizyoterapistler",
+    sector: "Fizyoterapistler & Rehabilitasyon",
+    description:
+      "Fizyoterapi merkezleri için uzman/oda randevu takvimi, seans paket takibi, egzersiz programı ve klinik ciro yönetim sistemi.",
+  },
+  {
+    id: "fotografcilar",
+    sector: "Fotoğrafçılar & Prodüksiyon",
+    description:
+      "Fotoğraf ve video stüdyoları için portfolyo vitrini, çekim tarih rezervasyonu, şifreli müşteri galeri teslimi ve kapora-ciro takibi.",
+  },
+  {
+    id: "oteller",
+    sector: "Oteller, Pansiyonlar & Butik Konaklama",
+    description:
+      "Otel ve butik konaklama tesisleri için komisyonsuz direkt oda rezervasyonu, doluluk/housekeeping takvimi ve konaklama ciro muhasebesi.",
+  },
+  {
+    id: "mimarlik-insaat",
+    sector: "İnşaat, Mimarlık & İç Mimarlık",
+    description:
+      "Mimarlık ve inşaat firmaları için proje portfolyo vitrini, şantiye/hakediş takibi, taşeron cari hesapları ve proje kârlılık muhasebesi.",
+  },
+  {
+    id: "kuru-temizleme",
+    sector: "Kuru Temizleme & Terziler",
+    description:
+      "Kuru temizleme ve terzi atölyeleri için adresten alım-teslimat siparişi, askı/fiş barkod takibi, SMS bildirim ve günlük kasa cirosu.",
+  },
+  {
+    id: "oto-yikama",
+    sector: "Oto Yıkama, Detailing & Lastikçiler",
+    description:
+      "Oto yıkama ve detailing merkezleri için online paket/saat randevusu, plaka bazlı işlem geçmişi, lastik oteli ve kasa-ciro sistemi.",
+  },
+  {
+    id: "perdeciler",
+    sector: "Perdeciler & Ev Tekstili",
+    description:
+      "Perde ve ev tekstili mağazaları için kumaş/model showroomu, ölçü-keşif randevusu, dikim atölyesi/montaj takibi ve kapora muhasebesi.",
+  },
+  {
+    id: "surucu-kres",
+    sector: "Sürücü Kursları & Özel Kreşler",
+    description:
+      "Sürücü kursları ve özel kreşler için online ön kayıt, ders/direksiyon veya günlük gelişim takibi, veli bilgilendirme ve taksit muhasebesi.",
+  },
+  {
+    id: "organizasyon",
+    sector: "Organizasyon & Düğün Salonları",
+    description:
+      "Düğün salonları ve organizasyon firmaları için tarih müsaitlik takvimi, paket/salon vitrini, ekipman planlama ve kapora-taksit cirosu.",
+  },
+  {
+    id: "nakliye",
+    sector: "Nakliye & Evden Eve Taşımacılık",
+    description:
+      "Nakliye firmaları için online fiyat/ekspertiz talebi, araç ve ekip sefer takvimi, yakıt/masraf giderleri ve sefer bazlı ciro muhasebesi.",
+  },
 ];
 
 export function getSectorMetaById(id: string): SectorMeta | undefined {

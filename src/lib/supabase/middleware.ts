@@ -6,8 +6,10 @@ import { LOCAL_ADMIN_COOKIE, LOCAL_ADMIN_TOKEN } from "@/lib/admin/local-auth";
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
 
-  const isAdminRoute = request.nextUrl.pathname.startsWith("/admin");
-  const isLoginRoute = request.nextUrl.pathname === "/admin/login";
+  const isAdminRoute =
+    request.nextUrl.pathname === "/sc" ||
+    request.nextUrl.pathname.startsWith("/sc/");
+  const isLoginRoute = request.nextUrl.pathname === "/sc/login";
 
   if (!isSupabaseConfigured()) {
     const hasLocalSession =
@@ -15,13 +17,13 @@ export async function updateSession(request: NextRequest) {
 
     if (isAdminRoute && !isLoginRoute && !hasLocalSession) {
       const url = request.nextUrl.clone();
-      url.pathname = "/admin/login";
+      url.pathname = "/sc/login";
       return NextResponse.redirect(url);
     }
 
     if (isLoginRoute && hasLocalSession) {
       const url = request.nextUrl.clone();
-      url.pathname = "/admin";
+      url.pathname = "/sc";
       return NextResponse.redirect(url);
     }
 
@@ -50,7 +52,7 @@ export async function updateSession(request: NextRequest) {
 
   if (isAdminRoute && !isLoginRoute && !user) {
     const redirectUrl = request.nextUrl.clone();
-    redirectUrl.pathname = "/admin/login";
+    redirectUrl.pathname = "/sc/login";
     return NextResponse.redirect(redirectUrl);
   }
 
@@ -63,7 +65,7 @@ export async function updateSession(request: NextRequest) {
 
     if (profile && (profile.role === "admin" || profile.role === "editor")) {
       const redirectUrl = request.nextUrl.clone();
-      redirectUrl.pathname = "/admin";
+      redirectUrl.pathname = "/sc";
       return NextResponse.redirect(redirectUrl);
     }
   }

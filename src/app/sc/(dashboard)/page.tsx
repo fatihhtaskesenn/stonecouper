@@ -67,7 +67,7 @@ export default async function AdminDashboardPage() {
       label: "Okunmamış Talep",
       value: unreadMessages,
       icon: MailOpen,
-      href: "/admin/messages",
+      href: "/sc/messages",
       accent: "from-[#0284C7] to-[#38BDF8]",
       iconClass: "bg-sky-50 text-[#0284C7] border-sky-200/80",
     },
@@ -75,7 +75,7 @@ export default async function AdminDashboardPage() {
       label: "Toplam Mesaj",
       value: totalMessages,
       icon: Mail,
-      href: "/admin/messages",
+      href: "/sc/messages",
       accent: "from-[#143528] to-[#2B6E52]",
       iconClass: "bg-emerald-50 text-emerald-700 border-emerald-200/80",
     },
@@ -83,7 +83,7 @@ export default async function AdminDashboardPage() {
       label: "Ürünler",
       value: totalProducts,
       icon: Box,
-      href: "/admin/products",
+      href: "/sc/products",
       accent: "from-[#05192D] to-[#1D3B58]",
       iconClass: "bg-slate-100 text-[#05192D] border-slate-200",
     },
@@ -91,7 +91,7 @@ export default async function AdminDashboardPage() {
       label: "Projeler",
       value: totalProjects,
       icon: FolderKanban,
-      href: "/admin/projects",
+      href: "/sc/projects",
       accent: "from-[#B48222] to-[#DEC17A]",
       iconClass: "bg-amber-50 text-[#8A6218] border-amber-200/80",
     },
@@ -122,17 +122,17 @@ export default async function AdminDashboardPage() {
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <Link
-              href="/admin/messages"
+              href="/sc/messages"
               className="inline-flex h-10 items-center gap-2 rounded-[10px] border border-[#DEC17A]/45 bg-[#DEC17A] px-4 text-xs font-bold text-[#0E281E] shadow-sm hover:bg-[#ebd394] transition-colors"
             >
               Talepleri İncele
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
             <Link
-              href="/admin/settings"
+              href="/sc/vault"
               className="inline-flex h-10 items-center gap-2 rounded-[10px] border border-white/15 bg-white/8 px-4 text-xs font-semibold text-white hover:bg-white/15 transition-colors"
             >
-              Genel Ayarlar
+              Sistem Şifreleri
             </Link>
           </div>
         </div>
@@ -182,7 +182,7 @@ export default async function AdminDashboardPage() {
             </p>
           </div>
           <Link
-            href="/admin/messages"
+            href="/sc/messages"
             className="inline-flex items-center gap-1 rounded-lg border border-[#05192D]/10 px-3 py-1.5 text-xs font-semibold text-[#05192D] hover:border-[#0284C7]/40 hover:text-[#0284C7] transition-colors"
           >
             Tümünü Gör
@@ -204,7 +204,7 @@ export default async function AdminDashboardPage() {
             {recentMessages.map((msg) => (
               <Link
                 key={msg.id}
-                href="/admin/messages"
+                href="/sc/messages"
                 className="group flex flex-col gap-2.5 py-4 sm:flex-row sm:items-center sm:justify-between hover:bg-[#F8F7F3] -mx-3 px-3 rounded-xl transition-colors"
               >
                 <div className="min-w-0 space-y-1">
