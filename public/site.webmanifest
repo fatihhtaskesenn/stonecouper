@@ -1,0 +1,21 @@
+{
+  "name": "Stone Couper",
+  "short_name": "Stone Couper",
+  "description": "İşletmelere özel dijital vitrin, satış, ciro takibi ve yönetim sistemleri.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F3EF",
+  "theme_color": "#05192D",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

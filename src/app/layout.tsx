@@ -74,9 +74,18 @@ export const metadata: Metadata = {
       "İşletmelere özel dijital vitrin, e-ticaret, ciro takibi, ön muhasebe ve yönetim sistemleri.",
     images: ["/logo/stone-couper-logo.png"],
   },
+  manifest: "/site.webmanifest",
   icons: {
-    icon: "/logo/stone-couper-logo.png",
-    apple: "/logo/stone-couper-logo.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
 };
 
