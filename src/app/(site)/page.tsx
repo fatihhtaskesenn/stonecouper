@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import {
   getPageBySlug,
-  getPublishedProducts,
+  getPublishedProjects,
   getSiteSettings,
 } from "@/lib/content/queries";
 import { Reveal } from "@/components/motion/reveal";
 import { PendulumHero } from "@/components/site/pendulum-hero";
-import { ComputerScreen, DeviceShowcase } from "@/components/site/computer-screen";
-import { Badge } from "@/components/ui/badge";
+import { DeviceShowcase } from "@/components/site/computer-screen";
 
 export const metadata: Metadata = {
   title: {
@@ -20,15 +19,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-};
-
-const PRODUCT_STATUS_LABELS: Record<
-  string,
-  { label: string; variant: "emerald" | "sky" | "amber" }
-> = {
-  live: { label: "Yayında", variant: "emerald" },
-  developing: { label: "Geliştirme Aşamasında", variant: "sky" },
-  coming_soon: { label: "Yakında", variant: "amber" },
 };
 
 const HOME_SOLUTIONS = [
@@ -215,10 +205,16 @@ function SolutionEmblem({ type }: { type: "packages" | "mobile" | "web" }) {
   );
 }
 
+function extractPhoneImg(content?: string | null): string | undefined {
+  if (!content) return undefined;
+  const match = content.match(/^PHONE_IMAGE:\s*(.+)$/m);
+  return match?.[1]?.trim() || undefined;
+}
+
 export default async function HomePage() {
-  const [homePage, products, settings] = await Promise.all([
+  const [homePage, projects, settings] = await Promise.all([
     getPageBySlug("home"),
-    getPublishedProducts(),
+    getPublishedProjects(),
     getSiteSettings(),
   ]);
 
@@ -229,7 +225,7 @@ export default async function HomePage() {
   const heroPrimaryCta = content.heroPrimaryCta || "Mesaj Bırakın";
   const heroSecondaryCta = content.heroSecondaryCta || "Ürünleri İncele";
 
-  const featuredProducts = products.slice(0, 3);
+  const showcaseProjects = projects.slice(0, 4);
 
   return (
     <div className="relative -mt-[60px] lg:-mt-20">
@@ -260,58 +256,79 @@ export default async function HomePage() {
           </div>
         </Reveal>
 
-        {featuredProducts.length > 0 ? (
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
-            {featuredProducts.map((product, idx) => {
-              const statusMeta =
-                PRODUCT_STATUS_LABELS[product.product_status] ??
-                PRODUCT_STATUS_LABELS.developing;
-              return (
-                <Reveal key={product.id} delay={idx * 0.05}>
-                  <Link
-                    href={`/products/${product.slug}`}
-                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-950/10 bg-white transition-all hover:border-[#0284C7]/45 hover:shadow-[0_16px_40px_rgba(5,25,45,0.06)]"
+        {showcaseProjects.length > 0 ? (
+          <Reveal delay={0.08}>
+            <div className="mt-8 sm:mt-10 space-y-6 sm:space-y-8">
+              {showcaseProjects.map((project) => {
+                const cleanHost = (project.project_url || "").replace(
+                  /^https?:\/\//,
+                  ""
+                );
+                const phoneImg =
+                  extractPhoneImg(project.content) ||
+                  "/images/showcase/astel.webp";
+                const tags =
+                  project.technologies && project.technologies.length > 0
+                    ? project.technologies
+                    : ["Kurumsal Vitrin", "Özel Yönetim Paneli"];
+                return (
+                  <div
+                    key={project.id}
+                    className="grid grid-cols-1 items-center gap-7 sm:gap-10 rounded-2xl sm:rounded-3xl border border-neutral-950/10 bg-white/90 p-5 sm:p-10 lg:p-12 lg:grid-cols-12 shadow-[0_12px_40px_rgba(5,25,45,0.04)]"
                   >
-                    <div className="border-b border-neutral-950/8 bg-[#ECEAE4]/60 p-5 pb-4">
-                      <ComputerScreen
-                        imageUrl={product.image_url}
-                        title={product.name}
-                        subtitle={product.category}
+                    <div className="lg:col-span-7">
+                      <DeviceShowcase
+                        imageUrl={project.image_url || "/images/showcase/aspc.webp"}
+                        phoneImageUrl={phoneImg}
+                        title={project.title}
+                        subtitle={cleanHost || project.category}
                       />
                     </div>
-                    <div className="flex flex-1 flex-col justify-between p-6">
-                      <div>
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-medium text-neutral-500">
-                            {product.category}
-                          </span>
-                          <Badge variant={statusMeta.variant}>{statusMeta.label}</Badge>
-                        </div>
-                        <h3 className="mt-3 text-xl font-bold text-[#05192D] group-hover:text-[#0284C7] transition-colors">
-                          {product.name}
+                    <div className="lg:col-span-5 space-y-5">
+                      <div className="flex items-center gap-3">
+                        <span className="h-[1px] w-6 bg-neutral-400" />
+                        <span className="font-mono text-[11px] font-medium uppercase tracking-[0.24em] text-neutral-500">
+                          {project.category}
+                        </span>
+                      </div>
+
+                      <div className="space-y-2">
+                        <h3 className="text-2xl sm:text-[26px] font-bold tracking-tight text-[#05192D] leading-snug">
+                          {project.title}
                         </h3>
-                        <p className="mt-2 text-sm text-neutral-600 line-clamp-2">
-                          {product.short_description}
-                        </p>
-                        {product.used_by && product.used_by.length > 0 ? (
-                          <div className="mt-4 flex flex-wrap gap-1.5">
-                            {product.used_by.slice(0, 3).map((client) => (
-                              <Badge key={client} variant="default">
-                                {client}
-                              </Badge>
-                            ))}
-                          </div>
+                        {project.project_url ? (
+                          <a
+                            href={project.project_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold text-[#0284C7] hover:text-[#05192D] transition-colors border-b border-[#0284C7]/30 hover:border-[#05192D] pb-0.5"
+                          >
+                            {cleanHost}
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </a>
                         ) : null}
                       </div>
-                      <div className="mt-6 flex items-center text-xs font-semibold text-[#0284C7]">
-                        Ürünü İncele <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+
+                      <p className="text-sm leading-relaxed text-neutral-600">
+                        {project.short_description}
+                      </p>
+
+                      <div className="grid grid-cols-2 gap-x-6 gap-y-3 border-t border-neutral-950/10 pt-4">
+                        {tags.slice(0, 6).map((label) => (
+                          <div key={label} className="flex items-center gap-2.5">
+                            <span className="h-1 w-1 rounded-full bg-[#05192D]/40 shrink-0" />
+                            <span className="text-[13px] font-medium text-[#05192D]">
+                              {label}
+                            </span>
+                          </div>
+                        ))}
                       </div>
                     </div>
-                  </Link>
-                </Reveal>
-              );
-            })}
-          </div>
+                  </div>
+                );
+              })}
+            </div>
+          </Reveal>
         ) : (
           <Reveal delay={0.08}>
             <div className="mt-8 sm:mt-10 space-y-6 sm:space-y-8">

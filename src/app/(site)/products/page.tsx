@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getPublishedProducts } from "@/lib/content/queries";
+import { getPublishedProjects } from "@/lib/content/queries";
 import { Reveal } from "@/components/motion/reveal";
 import { ProductsFilter } from "@/components/site/products-filter";
 
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ProductsPage() {
-  const products = await getPublishedProducts();
+  const projects = await getPublishedProjects();
 
   return (
     <div className="mx-auto max-w-7xl px-4 pt-1 pb-16 sm:px-6 lg:px-8 lg:py-24">
@@ -47,7 +47,7 @@ export default async function ProductsPage() {
         </div>
       </Reveal>
 
-      <ProductsFilter products={products} />
+      <ProductsFilter initialProjects={projects} />
     </div>
   );
 }
