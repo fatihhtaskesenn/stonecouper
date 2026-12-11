@@ -3,8 +3,28 @@ import { contactFormSchema } from "@/lib/validations/schemas";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { localInsert } from "@/lib/admin/local-store";
+import { checkRateLimit, getClientIp } from "@/lib/security/rate-limit";
+
+const CONTACT_MAX_SUBMISSIONS = 5;
+const CONTACT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  const rate = checkRateLimit(
+    `contact:${ip}`,
+    CONTACT_MAX_SUBMISSIONS,
+    CONTACT_WINDOW_MS
+  );
+  if (!rate.allowed) {
+    return NextResponse.json(
+      {
+        error:
+          "Kısa sürede çok fazla talep gönderdiniz. Lütfen birkaç dakika sonra tekrar deneyin.",
+      },
+      { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } }
+    );
+  }
+
   try {
     const body = await request.json();
     const parsed = contactFormSchema.safeParse(body);

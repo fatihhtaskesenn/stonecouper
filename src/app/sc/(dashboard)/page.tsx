@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import {
   ArrowUpRight,
   Box,
@@ -14,6 +15,7 @@ import { formatDate } from "@/lib/utils/cn";
 import type { ContactMessage } from "@/types/database";
 
 export default async function AdminDashboardPage() {
+  await connection();
   const supabase = await createClient();
 
   let totalProducts = 0;

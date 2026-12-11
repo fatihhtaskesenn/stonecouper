@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { createClient, getAdminUser } from "@/lib/supabase/server";
 import {
@@ -7,38 +8,43 @@ import {
   localUpdate,
 } from "@/lib/admin/local-store";
 import {
-  blogPostSchema,
+  contactMessagePatchSchema,
   productSchema,
   projectSchema,
-  serviceSchema,
-  siteSettingsSchema,
+  systemCredentialSchema,
 } from "@/lib/validations/schemas";
 
 const ALLOWED_TABLES = new Set([
   "products",
   "projects",
-  "services",
-  "blog_posts",
-  "pages",
   "contact_messages",
-  "site_settings",
   "system_credentials",
 ]);
 
-function validatePayload(table: string, body: unknown) {
+const NO_STORE_HEADERS = { "Cache-Control": "no-store, max-age=0" };
+
+function validatePayload(table: string, body: unknown, isPatch = false) {
   switch (table) {
     case "products":
       return productSchema.safeParse(body);
     case "projects":
       return projectSchema.safeParse(body);
-    case "services":
-      return serviceSchema.safeParse(body);
-    case "blog_posts":
-      return blogPostSchema.safeParse(body);
-    case "site_settings":
-      return siteSettingsSchema.safeParse(body);
+    case "system_credentials":
+      return systemCredentialSchema.safeParse(body);
+    case "contact_messages":
+      return isPatch
+        ? contactMessagePatchSchema.safeParse(body)
+        : { success: false as const, error: { flatten: () => ({ formErrors: ["İletişim talepleri yalnızca formdan eklenebilir."] }) } };
     default:
-      return { success: true as const, data: body };
+      return { success: false as const, error: { flatten: () => ({ formErrors: ["Geçersiz tablo."] }) } };
+  }
+}
+
+function revalidatePublicCatalog(table: string) {
+  if (table === "products" || table === "projects") {
+    revalidatePath("/");
+    revalidatePath("/products");
+    revalidatePath("/services");
   }
 }
 
@@ -48,32 +54,41 @@ export async function GET(
 ) {
   const { table } = await params;
   if (!ALLOWED_TABLES.has(table)) {
-    return NextResponse.json({ error: "Geçersiz tablo." }, { status: 400 });
+    return NextResponse.json(
+      { error: "Geçersiz tablo." },
+      { status: 400, headers: NO_STORE_HEADERS }
+    );
   }
 
   const { isAuthorized } = await getAdminUser();
   if (!isAuthorized) {
-    return NextResponse.json({ error: "Yetkisiz erişim." }, { status: 401 });
+    return NextResponse.json(
+      { error: "Yetkisiz erişim." },
+      { status: 401, headers: NO_STORE_HEADERS }
+    );
   }
 
   const supabase = await createClient();
   if (!supabase) {
-    return NextResponse.json({ data: localList(table) });
+    return NextResponse.json(
+      { data: localList(table) },
+      { headers: NO_STORE_HEADERS }
+    );
   }
-
-  const orderCol = table === "services" ? "sort_order" : "created_at";
-  const ascending = table === "services";
 
   const { data, error } = await supabase
     .from(table)
     .select("*")
-    .order(orderCol, { ascending });
+    .order("created_at", { ascending: false });
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json(
+      { error: error.message },
+      { status: 500, headers: NO_STORE_HEADERS }
+    );
   }
 
-  return NextResponse.json({ data });
+  return NextResponse.json({ data }, { headers: NO_STORE_HEADERS });
 }
 
 export async function POST(
@@ -82,22 +97,28 @@ export async function POST(
 ) {
   const { table } = await params;
   if (!ALLOWED_TABLES.has(table)) {
-    return NextResponse.json({ error: "Geçersiz tablo." }, { status: 400 });
+    return NextResponse.json(
+      { error: "Geçersiz tablo." },
+      { status: 400, headers: NO_STORE_HEADERS }
+    );
   }
 
   const { isAuthorized } = await getAdminUser();
   if (!isAuthorized) {
-    return NextResponse.json({ error: "Yetkisiz erişim." }, { status: 401 });
+    return NextResponse.json(
+      { error: "Yetkisiz erişim." },
+      { status: 401, headers: NO_STORE_HEADERS }
+    );
   }
 
   const supabase = await createClient();
 
   const body = await req.json();
-  const parsed = validatePayload(table, body);
+  const parsed = validatePayload(table, body, false);
   if (!parsed.success) {
     return NextResponse.json(
       { error: "Doğrulama hatası.", details: parsed.error.flatten() },
-      { status: 400 }
+      { status: 400, headers: NO_STORE_HEADERS }
     );
   }
 
@@ -108,15 +129,30 @@ export async function POST(
 
   if (!supabase) {
     const data = localInsert(table, payload);
-    return NextResponse.json({ data }, { status: 201 });
+    revalidatePublicCatalog(table);
+    return NextResponse.json(
+      { data },
+      { status: 201, headers: NO_STORE_HEADERS }
+    );
   }
 
-  const { data, error } = await supabase.from(table).insert(payload).select().single();
+  const { data, error } = await supabase
+    .from(table)
+    .insert(payload)
+    .select()
+    .single();
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json(
+      { error: error.message },
+      { status: 500, headers: NO_STORE_HEADERS }
+    );
   }
 
-  return NextResponse.json({ data }, { status: 201 });
+  revalidatePublicCatalog(table);
+  return NextResponse.json(
+    { data },
+    { status: 201, headers: NO_STORE_HEADERS }
+  );
 }
 
 export async function PATCH(
@@ -125,20 +161,29 @@ export async function PATCH(
 ) {
   const { table } = await params;
   if (!ALLOWED_TABLES.has(table)) {
-    return NextResponse.json({ error: "Geçersiz tablo." }, { status: 400 });
+    return NextResponse.json(
+      { error: "Geçersiz tablo." },
+      { status: 400, headers: NO_STORE_HEADERS }
+    );
   }
 
   const { isAuthorized } = await getAdminUser();
   if (!isAuthorized) {
-    return NextResponse.json({ error: "Yetkisiz erişim." }, { status: 401 });
+    return NextResponse.json(
+      { error: "Yetkisiz erişim." },
+      { status: 401, headers: NO_STORE_HEADERS }
+    );
   }
 
   const supabase = await createClient();
 
   const body = (await req.json()) as Record<string, unknown>;
-  const id = body.id as string | undefined;
+  const id = typeof body.id === "string" ? body.id.trim() : "";
   if (!id) {
-    return NextResponse.json({ error: "Kayıt ID gereklidir." }, { status: 400 });
+    return NextResponse.json(
+      { error: "Kayıt ID gereklidir." },
+      { status: 400, headers: NO_STORE_HEADERS }
+    );
   }
 
   const rest: Record<string, unknown> = { ...body };
@@ -146,21 +191,15 @@ export async function PATCH(
   delete rest.created_at;
   delete rest.updated_at;
 
-  if (
-    table !== "contact_messages" &&
-    table !== "pages" &&
-    table !== "system_credentials"
-  ) {
-    const parsed = validatePayload(table, rest);
-    if (!parsed.success) {
-      return NextResponse.json(
-        { error: "Doğrulama hatası.", details: parsed.error.flatten() },
-        { status: 400 }
-      );
-    }
+  const parsed = validatePayload(table, rest, true);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: "Doğrulama hatası.", details: parsed.error.flatten() },
+      { status: 400, headers: NO_STORE_HEADERS }
+    );
   }
 
-  const updateData = { ...rest };
+  const updateData = { ...(parsed.data as Record<string, unknown>) };
   if (updateData.status === "published" && !updateData.published_at) {
     updateData.published_at = new Date().toISOString();
   }
@@ -168,9 +207,13 @@ export async function PATCH(
   if (!supabase) {
     const data = localUpdate(table, id, updateData);
     if (!data) {
-      return NextResponse.json({ error: "Kayıt bulunamadı." }, { status: 404 });
+      return NextResponse.json(
+        { error: "Kayıt bulunamadı." },
+        { status: 404, headers: NO_STORE_HEADERS }
+      );
     }
-    return NextResponse.json({ data });
+    revalidatePublicCatalog(table);
+    return NextResponse.json({ data }, { headers: NO_STORE_HEADERS });
   }
 
   const { data, error } = await supabase
@@ -181,10 +224,14 @@ export async function PATCH(
     .single();
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json(
+      { error: error.message },
+      { status: 500, headers: NO_STORE_HEADERS }
+    );
   }
 
-  return NextResponse.json({ data });
+  revalidatePublicCatalog(table);
+  return NextResponse.json({ data }, { headers: NO_STORE_HEADERS });
 }
 
 export async function DELETE(
@@ -193,31 +240,45 @@ export async function DELETE(
 ) {
   const { table } = await params;
   if (!ALLOWED_TABLES.has(table)) {
-    return NextResponse.json({ error: "Geçersiz tablo." }, { status: 400 });
+    return NextResponse.json(
+      { error: "Geçersiz tablo." },
+      { status: 400, headers: NO_STORE_HEADERS }
+    );
   }
 
   const { isAuthorized } = await getAdminUser();
   if (!isAuthorized) {
-    return NextResponse.json({ error: "Yetkisiz erişim." }, { status: 401 });
+    return NextResponse.json(
+      { error: "Yetkisiz erişim." },
+      { status: 401, headers: NO_STORE_HEADERS }
+    );
   }
 
   const supabase = await createClient();
 
   const { searchParams } = new URL(req.url);
-  const id = searchParams.get("id");
+  const id = searchParams.get("id")?.trim();
   if (!id) {
-    return NextResponse.json({ error: "Kayıt ID gereklidir." }, { status: 400 });
+    return NextResponse.json(
+      { error: "Kayıt ID gereklidir." },
+      { status: 400, headers: NO_STORE_HEADERS }
+    );
   }
 
   if (!supabase) {
     localDelete(table, id);
-    return NextResponse.json({ ok: true });
+    revalidatePublicCatalog(table);
+    return NextResponse.json({ ok: true }, { headers: NO_STORE_HEADERS });
   }
 
   const { error } = await supabase.from(table).delete().eq("id", id);
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json(
+      { error: error.message },
+      { status: 500, headers: NO_STORE_HEADERS }
+    );
   }
 
-  return NextResponse.json({ ok: true });
+  revalidatePublicCatalog(table);
+  return NextResponse.json({ ok: true }, { headers: NO_STORE_HEADERS });
 }

@@ -94,6 +94,21 @@ export const blogPostSchema = z.object({
   status: z.enum(["draft", "published"]),
 });
 
+export const systemCredentialSchema = z.object({
+  client_name: z.string().trim().min(1, "Müşteri adı gereklidir.").max(160),
+  service_name: z.string().trim().min(1, "Platform adı gereklidir.").max(120),
+  username: z.string().trim().min(1, "Kullanıcı adı / e-posta gereklidir.").max(240),
+  password: z.string().trim().min(1, "Şifre gereklidir.").max(500),
+  login_url: z.string().trim().max(500).optional().nullable(),
+  notes: z.string().trim().max(2000).optional().nullable(),
+});
+
+export const contactMessagePatchSchema = z.object({
+  is_read: z.boolean().optional(),
+  is_replied: z.boolean().optional(),
+  admin_notes: z.string().trim().max(2000).optional().nullable(),
+});
+
 export const siteSettingsSchema = z.object({
   site_title: z.string().trim().min(2).max(120),
   site_description: z.string().trim().min(10).max(400),

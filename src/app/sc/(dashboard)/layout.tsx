@@ -1,10 +1,12 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { getAdminUser } from "@/lib/supabase/server";
 import { AdminShell } from "@/components/admin/admin-shell";
 import Link from "next/link";
 
 async function AdminGuard({ children }: { children: React.ReactNode }) {
+  await connection();
   const { user, profile, isAuthorized } = await getAdminUser();
 
   if (!user) {

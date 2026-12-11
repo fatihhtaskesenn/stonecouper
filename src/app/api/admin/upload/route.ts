@@ -7,8 +7,8 @@ const ALLOWED_TYPES = new Set([
   "image/png",
   "image/jpeg",
   "image/webp",
-  "image/svg+xml",
 ]);
+const ALLOWED_EXTS = new Set(["png", "jpg", "jpeg", "webp"]);
 const MAX_SIZE_BYTES = 10 * 1024 * 1024; // 10MB
 
 export async function POST(req: Request) {
@@ -30,7 +30,7 @@ export async function POST(req: Request) {
 
   if (!ALLOWED_TYPES.has(file.type)) {
     return NextResponse.json(
-      { error: "Yalnızca PNG, JPEG, WEBP ve SVG dosyaları yüklenebilir." },
+      { error: "Yalnızca PNG, JPEG ve WEBP görselleri yüklenebilir." },
       { status: 400 }
     );
   }
@@ -43,7 +43,8 @@ export async function POST(req: Request) {
   }
 
   const supabase = await createClient();
-  const ext = file.name.split(".").pop()?.toLowerCase() || "png";
+  const rawExt = file.name.split(".").pop()?.toLowerCase() || "png";
+  const ext = ALLOWED_EXTS.has(rawExt) ? rawExt : "png";
   const fileBase = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
   if (supabase) {
