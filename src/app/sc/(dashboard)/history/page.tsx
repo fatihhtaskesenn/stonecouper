@@ -68,6 +68,17 @@ const TYPE_META: Record<
   },
 };
 
+const ACTOR_PALETTE = [
+  { pill: "bg-[#05192D] text-white", icon: "text-[#38BDF8]" },
+  { pill: "bg-[#143528] text-[#ECFDF5]", icon: "text-[#6EE7B7]" },
+  { pill: "bg-[#3B1E4A] text-[#FAF5FF]", icon: "text-[#D8B4FE]" },
+  { pill: "bg-[#452710] text-[#FFFBEB]", icon: "text-[#FCD34D]" },
+  { pill: "bg-[#0E3A47] text-[#ECFEFF]", icon: "text-[#67E8F9]" },
+  { pill: "bg-[#4C1829] text-[#FFF1F2]", icon: "text-[#FDA4AF]" },
+  { pill: "bg-[#1E2356] text-[#EEF2FF]", icon: "text-[#A5B4FC]" },
+  { pill: "bg-[#272D38] text-[#F8FAFC]", icon: "text-[#CBD5E1]" },
+];
+
 function formatDateTime(iso: string) {
   try {
     return new Intl.DateTimeFormat("tr-TR", {
@@ -124,6 +135,14 @@ export default function AdminHistoryPage() {
     }
     return Array.from(set).sort((a, b) => a.localeCompare(b, "tr-TR"));
   }, [items]);
+
+  const actorColorMap = React.useMemo(() => {
+    const map = new Map<string, (typeof ACTOR_PALETTE)[number]>();
+    actors.forEach((name, index) => {
+      map.set(name, ACTOR_PALETTE[index % ACTOR_PALETTE.length]);
+    });
+    return map;
+  }, [actors]);
 
   const filtered = React.useMemo(() => {
     const q = searchQuery.trim().toLocaleLowerCase("tr-TR");
@@ -248,6 +267,8 @@ export default function AdminHistoryPage() {
           {filtered.map((item, idx) => {
             const meta = TYPE_META[item.action_type] ?? TYPE_META.login;
             const Icon = meta.icon;
+            const actorStyle =
+              actorColorMap.get(item.actor_name) ?? ACTOR_PALETTE[0];
             return (
               <div
                 key={item.id}
@@ -266,9 +287,14 @@ export default function AdminHistoryPage() {
 
                 <div className="min-w-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    {/* Uniform Actor Tag (same style for all managers) */}
-                    <span className="inline-flex items-center gap-1 rounded-lg bg-[#05192D] px-2 py-0.5 text-[11px] font-bold text-white">
-                      <User className="h-3 w-3 text-[#38BDF8]" />
+                    {/* Distinct color per manager so the list is scannable at a glance */}
+                    <span
+                      className={cn(
+                        "inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[11px] font-bold",
+                        actorStyle.pill
+                      )}
+                    >
+                      <User className={cn("h-3 w-3", actorStyle.icon)} />
                       {item.actor_name}
                     </span>
 
