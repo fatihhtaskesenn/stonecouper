@@ -93,7 +93,7 @@ export async function POST(request: Request) {
           resetRateLimit(rateKey);
           invalidateOwnerAuthCache();
           await recordAdminActivity({
-            actorName: "Ana Yönetici",
+            actorName: "Fatih",
             actorRole: "owner",
             actionType: "login",
             summary: "Yönetim paneline giriş yaptı",
@@ -181,7 +181,7 @@ export async function POST(request: Request) {
     if (safeCompare(inputPassword, creds.password)) {
       resetRateLimit(rateKey);
       await recordAdminActivity({
-        actorName: "Ana Yönetici",
+        actorName: "Fatih",
         actorRole: "owner",
         actionType: "login",
         summary: "Yönetim paneline giriş yaptı",

@@ -4,6 +4,7 @@ import * as React from "react";
 import { toast } from "sonner";
 import {
   Check,
+  Copy,
   Eye,
   EyeOff,
   KeyRound,
@@ -25,6 +26,7 @@ interface ManagerItem {
   full_name: string;
   role_note: string | null;
   is_active: boolean;
+  visible_password: string | null;
   last_login_at: string | null;
   created_at: string;
 }
@@ -42,6 +44,16 @@ export function ManagersStudio() {
 
   const [resetId, setResetId] = React.useState<string | null>(null);
   const [resetPassword, setResetPassword] = React.useState("");
+  const [revealedIds, setRevealedIds] = React.useState<Record<string, boolean>>({});
+
+  const copyPassword = async (pwd: string) => {
+    try {
+      await navigator.clipboard.writeText(pwd);
+      toast.success("Şifre kopyalandı.");
+    } catch {
+      toast.error("Kopyalanamadı.");
+    }
+  };
 
   const loadManagers = React.useCallback(async () => {
     try {
@@ -135,6 +147,7 @@ export function ManagersStudio() {
     toast.success("Yönetici şifresi güncellendi.");
     setResetId(null);
     setResetPassword("");
+    await loadManagers();
   };
 
   const handleDelete = async (item: ManagerItem) => {
@@ -330,6 +343,51 @@ export function ManagersStudio() {
                     ? ` · Son giriş: ${formatDate(item.last_login_at)}`
                     : " · Henüz giriş yapmadı"}
                 </p>
+
+                {/* Owner-only viewable manager password */}
+                <div className="pt-1">
+                  {item.visible_password ? (
+                    <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#05192D]/10 bg-[#FAF9F6] px-2.5 py-1 text-xs">
+                      <span className="text-[10.5px] font-semibold text-neutral-500">
+                        Şifre:
+                      </span>
+                      <span className="font-mono font-semibold text-[#05192D]">
+                        {revealedIds[item.id]
+                          ? item.visible_password
+                          : "••••••••"}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setRevealedIds((prev) => ({
+                            ...prev,
+                            [item.id]: !prev[item.id],
+                          }))
+                        }
+                        title={revealedIds[item.id] ? "Gizle" : "Göster"}
+                        className="ml-0.5 text-neutral-400 hover:text-[#05192D] cursor-pointer"
+                      >
+                        {revealedIds[item.id] ? (
+                          <EyeOff className="h-3.5 w-3.5" />
+                        ) : (
+                          <Eye className="h-3.5 w-3.5" />
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void copyPassword(item.visible_password!)}
+                        title="Şifreyi kopyala"
+                        className="text-neutral-400 hover:text-[#0284C7] cursor-pointer"
+                      >
+                        <Copy className="h-3 w-3" />
+                      </button>
+                    </div>
+                  ) : (
+                    <span className="text-[11px] text-neutral-400">
+                      Şifreyi görmek için bir kez &ldquo;Şifre Değiştir&rdquo; ile yeniden kaydedin.
+                    </span>
+                  )}
+                </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-2 shrink-0">

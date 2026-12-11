@@ -11,13 +11,11 @@ import {
   Mail,
   RefreshCw,
   Search,
-  ShieldCheck,
   User,
-  UserCog,
 } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
 
-type ActionType = "demo" | "project" | "vault" | "message" | "manager" | "login";
+type ActionType = "demo" | "project" | "vault" | "message" | "login";
 
 interface ActivityItem {
   id: string;
@@ -61,12 +59,6 @@ const TYPE_META: Record<
     icon: Mail,
     badgeClass: "border-indigo-200 bg-indigo-50 text-indigo-800",
     stripeClass: "bg-indigo-500",
-  },
-  manager: {
-    label: "Yönetici",
-    icon: UserCog,
-    badgeClass: "border-purple-200 bg-purple-50 text-purple-800",
-    stripeClass: "bg-purple-600",
   },
   login: {
     label: "Giriş",
@@ -274,20 +266,9 @@ export default function AdminHistoryPage() {
 
                 <div className="min-w-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    {/* Actor Tag */}
-                    <span
-                      className={cn(
-                        "inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[11px] font-bold",
-                        item.actor_role === "owner"
-                          ? "bg-[#143528] text-[#DEC17A]"
-                          : "bg-[#05192D] text-white"
-                      )}
-                    >
-                      {item.actor_role === "owner" ? (
-                        <ShieldCheck className="h-3 w-3" />
-                      ) : (
-                        <User className="h-3 w-3 text-[#38BDF8]" />
-                      )}
+                    {/* Uniform Actor Tag (same style for all managers) */}
+                    <span className="inline-flex items-center gap-1 rounded-lg bg-[#05192D] px-2 py-0.5 text-[11px] font-bold text-white">
+                      <User className="h-3 w-3 text-[#38BDF8]" />
                       {item.actor_name}
                     </span>
 

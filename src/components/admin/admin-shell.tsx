@@ -12,7 +12,6 @@ import {
   LayoutDashboard,
   LogOut,
   Mail,
-  ShieldCheck,
   User,
   UserCog,
 } from "lucide-react";
@@ -39,7 +38,7 @@ const OWNER_ONLY_NAV = {
 };
 
 export function AdminShell({
-  actorName = "Ana Yönetici",
+  actorName = "Fatih",
   isOwner = false,
   children,
 }: {
@@ -161,19 +160,8 @@ export function AdminShell({
           className="pointer-events-none absolute inset-x-2 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"
         />
         <div className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.045] px-3 py-2.5">
-          <span
-            className={cn(
-              "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold",
-              isOwner
-                ? "bg-[#DEC17A]/20 text-[#DEC17A] border border-[#DEC17A]/30"
-                : "bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/25"
-            )}
-          >
-            {isOwner ? (
-              <ShieldCheck className="h-4 w-4" />
-            ) : (
-              <User className="h-4 w-4" />
-            )}
+          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#38BDF8]/25 bg-[#38BDF8]/15 text-xs font-bold text-[#38BDF8]">
+            <User className="h-4 w-4" />
           </span>
           <div className="min-w-0 flex-1">
             <p className="truncate text-xs font-bold text-white leading-tight">
@@ -181,7 +169,7 @@ export function AdminShell({
             </p>
             <p className="mt-0.5 flex items-center gap-1.5 text-[10px] font-medium text-white/50">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              {isOwner ? "Ana Yönetici" : "Aktif Yönetici"}
+              Aktif Yönetici
             </p>
           </div>
         </div>
@@ -236,20 +224,9 @@ export function AdminShell({
           </div>
 
           <div className="flex items-center gap-2">
-            {/* Active Logged-In Admin Name Badge */}
-            <span
-              className={cn(
-                "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11.5px] font-bold shadow-2xs",
-                isOwner
-                  ? "border-[#143528]/25 bg-[#143528] text-[#DEC17A]"
-                  : "border-[#05192D]/15 bg-[#05192D] text-white"
-              )}
-            >
-              {isOwner ? (
-                <ShieldCheck className="h-3.5 w-3.5 text-[#DEC17A]" />
-              ) : (
-                <User className="h-3.5 w-3.5 text-[#38BDF8]" />
-              )}
+            {/* Active Logged-In Admin Name Badge (uniform style) */}
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#05192D]/15 bg-[#05192D] px-3 py-1 text-[11.5px] font-bold text-white shadow-2xs">
+              <User className="h-3.5 w-3.5 text-[#38BDF8]" />
               <span className="max-w-[120px] sm:max-w-[180px] truncate">
                 {actorName}
               </span>

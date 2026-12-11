@@ -1,4 +1,7 @@
 import {
+  createCipheriv,
+  createDecipheriv,
+  createHash,
   createHmac,
   randomBytes,
   scryptSync,
@@ -22,17 +25,57 @@ function getSigningSecret(): string {
   );
 }
 
-/** Hash a manager password using random 16-byte salt + scrypt (N=16384). */
+function getEncryptionKey(): Buffer {
+  return createHash("sha256").update(getSigningSecret()).digest();
+}
+
+/**
+ * Hash a manager password with scrypt AND append an AES-256-GCM encrypted copy
+ * so only the server (for the owner view) can reveal forgotten manager passwords.
+ */
 export function hashManagerPassword(password: string): string {
   const salt = randomBytes(16).toString("hex");
   const derived = scryptSync(password, salt, 64).toString("hex");
-  return `scrypt$${salt}$${derived}`;
+
+  const iv = randomBytes(12);
+  const cipher = createCipheriv("aes-256-gcm", getEncryptionKey(), iv);
+  const encrypted = Buffer.concat([
+    cipher.update(password, "utf8"),
+    cipher.final(),
+  ]);
+  const tag = cipher.getAuthTag();
+
+  return `scrypt$${salt}$${derived}$aes$${iv.toString("hex")}$${tag.toString("hex")}$${encrypted.toString("hex")}`;
 }
 
-/** Timing-safe verification against a `scrypt$salt$hash` string. */
+/** Decrypts the AES-256-GCM portion if present (owner-only server view). */
+export function decryptManagerPassword(stored: string): string | null {
+  const parts = stored.split("$");
+  if (parts.length !== 7 || parts[3] !== "aes") return null;
+  const [, , , , ivHex, tagHex, dataHex] = parts;
+  if (!ivHex || !tagHex || !dataHex) return null;
+
+  try {
+    const decipher = createDecipheriv(
+      "aes-256-gcm",
+      getEncryptionKey(),
+      Buffer.from(ivHex, "hex")
+    );
+    decipher.setAuthTag(Buffer.from(tagHex, "hex"));
+    const decrypted = Buffer.concat([
+      decipher.update(Buffer.from(dataHex, "hex")),
+      decipher.final(),
+    ]);
+    return decrypted.toString("utf8");
+  } catch {
+    return null;
+  }
+}
+
+/** Timing-safe verification against a `scrypt$salt$hash[...]` string. */
 export function verifyManagerPassword(password: string, stored: string): boolean {
   const parts = stored.split("$");
-  if (parts.length !== 3 || parts[0] !== "scrypt") return false;
+  if (parts.length < 3 || parts[0] !== "scrypt") return false;
   const [, salt, hashHex] = parts;
   if (!salt || !hashHex) return false;
 

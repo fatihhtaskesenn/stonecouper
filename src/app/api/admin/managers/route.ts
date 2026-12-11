@@ -7,10 +7,10 @@ import {
   localUpdate,
 } from "@/lib/admin/local-store";
 import {
+  decryptManagerPassword,
   hashManagerPassword,
   verifyManagerPassword,
 } from "@/lib/admin/subadmin-auth";
-import { recordAdminActivity } from "@/lib/admin/activity-log";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import {
   getAdminDbClient,
@@ -50,6 +50,7 @@ function sanitizeManager(row: RawManagerRow) {
     full_name: row.full_name,
     role_note: row.role_note ?? null,
     is_active: row.is_active !== false,
+    visible_password: decryptManagerPassword(row.password_hash),
     last_login_at: row.last_login_at ?? null,
     created_at: row.created_at,
   };
@@ -59,7 +60,7 @@ async function requireOwner() {
   const { isOwner } = await getAdminUser();
   if (!isOwner) {
     return NextResponse.json(
-      { error: "Bu işlem yalnızca ana yönetici (Supabase hesabı) tarafından yapılabilir." },
+      { error: "Bu işlem için yetkiniz bulunmamaktadır." },
       { status: 403, headers: NO_STORE_HEADERS }
     );
   }
@@ -88,8 +89,9 @@ export async function GET() {
 
   const { data, error } = await db
     .from("admin_access_keys")
-    .select("id, full_name, role_note, is_active, last_login_at, created_at")
-    .order("created_at", { ascending: false });
+    .select("id, full_name, role_note, password_hash, is_active, last_login_at, created_at")
+    .order("created_at", { ascending: false })
+    .returns<RawManagerRow[]>();
 
   if (error) {
     return NextResponse.json(
@@ -98,7 +100,10 @@ export async function GET() {
     );
   }
 
-  return NextResponse.json({ data: data ?? [] }, { headers: NO_STORE_HEADERS });
+  return NextResponse.json(
+    { data: (data ?? []).map(sanitizeManager) },
+    { headers: NO_STORE_HEADERS }
+  );
 }
 
 export async function POST(req: Request) {
@@ -134,14 +139,6 @@ export async function POST(req: Request) {
       last_login_at: null,
     }) as unknown as RawManagerRow;
 
-    await recordAdminActivity({
-      actorName: "Ana Yönetici",
-      actorRole: "owner",
-      actionType: "manager",
-      summary: "Yeni yönetici hesabı oluşturdu",
-      targetLabel: full_name,
-    });
-
     return NextResponse.json(
       { data: sanitizeManager(created) },
       { status: 201, headers: NO_STORE_HEADERS }
@@ -156,7 +153,6 @@ export async function POST(req: Request) {
     );
   }
 
-  // Ensure no duplicate password across existing managers
   const { data: existing } = await db
     .from("admin_access_keys")
     .select("id, password_hash")
@@ -179,26 +175,18 @@ export async function POST(req: Request) {
       password_hash,
       is_active: true,
     })
-    .select("id, full_name, role_note, is_active, last_login_at, created_at")
-    .single();
+    .select("id, full_name, role_note, password_hash, is_active, last_login_at, created_at")
+    .single<RawManagerRow>();
 
-  if (error) {
+  if (error || !data) {
     return NextResponse.json(
-      { error: error.message },
+      { error: error?.message || "Yönetici kaydedilemedi." },
       { status: 500, headers: NO_STORE_HEADERS }
     );
   }
 
-  await recordAdminActivity({
-    actorName: "Ana Yönetici",
-    actorRole: "owner",
-    actionType: "manager",
-    summary: "Yeni yönetici hesabı oluşturdu",
-    targetLabel: full_name,
-  });
-
   return NextResponse.json(
-    { data },
+    { data: sanitizeManager(data) },
     { status: 201, headers: NO_STORE_HEADERS }
   );
 }
@@ -235,6 +223,7 @@ export async function PATCH(req: Request) {
         { status: 404, headers: NO_STORE_HEADERS }
       );
     }
+    invalidateManagerAuthCache(id);
     return NextResponse.json(
       { data: sanitizeManager(updated) },
       { headers: NO_STORE_HEADERS }
@@ -272,35 +261,21 @@ export async function PATCH(req: Request) {
     .from("admin_access_keys")
     .update(updatePayload)
     .eq("id", id)
-    .select("id, full_name, role_note, is_active, last_login_at, created_at")
-    .single();
+    .select("id, full_name, role_note, password_hash, is_active, last_login_at, created_at")
+    .single<RawManagerRow>();
 
-  if (error) {
+  if (error || !data) {
     return NextResponse.json(
-      { error: error.message },
+      { error: error?.message || "Yönetici güncellenemedi." },
       { status: 500, headers: NO_STORE_HEADERS }
     );
   }
 
   invalidateManagerAuthCache(id);
-
-  const patchSummary = password
-    ? "Yönetici şifresini değiştirdi"
-    : is_active === false
-      ? "Yönetici erişimini durdurdu"
-      : is_active === true
-        ? "Yönetici erişimini aktif etti"
-        : "Yönetici bilgilerini güncelledi";
-
-  await recordAdminActivity({
-    actorName: "Ana Yönetici",
-    actorRole: "owner",
-    actionType: "manager",
-    summary: patchSummary,
-    targetLabel: (data as { full_name?: string })?.full_name || "Yönetici",
-  });
-
-  return NextResponse.json({ data }, { headers: NO_STORE_HEADERS });
+  return NextResponse.json(
+    { data: sanitizeManager(data) },
+    { headers: NO_STORE_HEADERS }
+  );
 }
 
 export async function DELETE(req: Request) {
@@ -318,6 +293,7 @@ export async function DELETE(req: Request) {
 
   if (!isSupabaseConfigured()) {
     localDelete("admin_access_keys", id);
+    invalidateManagerAuthCache(id);
     return NextResponse.json({ ok: true }, { headers: NO_STORE_HEADERS });
   }
 
@@ -329,12 +305,7 @@ export async function DELETE(req: Request) {
     );
   }
 
-  const { data: deleted, error } = await db
-    .from("admin_access_keys")
-    .delete()
-    .eq("id", id)
-    .select("full_name")
-    .maybeSingle();
+  const { error } = await db.from("admin_access_keys").delete().eq("id", id);
   if (error) {
     return NextResponse.json(
       { error: error.message },
@@ -343,14 +314,5 @@ export async function DELETE(req: Request) {
   }
 
   invalidateManagerAuthCache(id);
-
-  await recordAdminActivity({
-    actorName: "Ana Yönetici",
-    actorRole: "owner",
-    actionType: "manager",
-    summary: "Yönetici hesabını sildi",
-    targetLabel: (deleted as { full_name?: string } | null)?.full_name || "Yönetici",
-  });
-
   return NextResponse.json({ ok: true }, { headers: NO_STORE_HEADERS });
 }

@@ -37,7 +37,7 @@ async function AdminGuard({ children }: { children: React.ReactNode }) {
   }
 
   const actorName = isOwner
-    ? "Ana Yönetici"
+    ? "Fatih"
     : profile?.full_name || user.email || "Yönetici";
 
   return (

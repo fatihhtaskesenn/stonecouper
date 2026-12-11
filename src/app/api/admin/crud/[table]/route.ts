@@ -47,7 +47,7 @@ function validatePayload(table: string, body: unknown, isPatch = false) {
 function getActorMeta(auth: Awaited<ReturnType<typeof getAdminUser>>) {
   const actorRole: "owner" | "manager" = auth.isOwner ? "owner" : "manager";
   const actorName = auth.isOwner
-    ? "Ana Yönetici"
+    ? "Fatih"
     : auth.profile?.full_name || auth.user?.email || "Yönetici";
   return { actorName, actorRole };
 }

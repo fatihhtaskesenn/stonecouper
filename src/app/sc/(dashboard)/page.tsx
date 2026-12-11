@@ -21,8 +21,9 @@ async function AdminDashboardContent() {
     getAdminUser(),
     getAdminDbClient(),
   ]);
-  const welcomeName =
-    !auth.isOwner && auth.profile?.full_name ? auth.profile.full_name : null;
+  const welcomeName = auth.isOwner
+    ? "Fatih"
+    : auth.profile?.full_name || null;
 
   let totalProducts = 0;
   let totalProjects = 0;

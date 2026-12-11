@@ -13,6 +13,15 @@ export async function GET() {
     );
   }
 
-  const data = await listAdminActivity(200);
+  const all = await listAdminActivity(200);
+  // Hide manager-management / password-change actions from shared activity history
+  const data = all
+    .filter((row) => row.action_type !== "manager")
+    .map((row) => ({
+      ...row,
+      actor_name:
+        row.actor_name === "Ana Yönetici" ? "Fatih" : row.actor_name,
+    }));
+
   return NextResponse.json({ data }, { headers: NO_STORE_HEADERS });
 }
