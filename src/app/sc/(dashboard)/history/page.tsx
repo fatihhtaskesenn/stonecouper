@@ -69,14 +69,14 @@ const TYPE_META: Record<
 };
 
 const ACTOR_PALETTE = [
-  { pill: "bg-[#05192D] text-white", icon: "text-[#38BDF8]" },
-  { pill: "bg-[#143528] text-[#ECFDF5]", icon: "text-[#6EE7B7]" },
-  { pill: "bg-[#3B1E4A] text-[#FAF5FF]", icon: "text-[#D8B4FE]" },
-  { pill: "bg-[#452710] text-[#FFFBEB]", icon: "text-[#FCD34D]" },
-  { pill: "bg-[#0E3A47] text-[#ECFEFF]", icon: "text-[#67E8F9]" },
-  { pill: "bg-[#4C1829] text-[#FFF1F2]", icon: "text-[#FDA4AF]" },
-  { pill: "bg-[#1E2356] text-[#EEF2FF]", icon: "text-[#A5B4FC]" },
-  { pill: "bg-[#272D38] text-[#F8FAFC]", icon: "text-[#CBD5E1]" },
+  { pill: "bg-[#0284C7] text-white shadow-xs", icon: "text-white/90" },
+  { pill: "bg-[#059669] text-white shadow-xs", icon: "text-white/90" },
+  { pill: "bg-[#7C3AED] text-white shadow-xs", icon: "text-white/90" },
+  { pill: "bg-[#EA580C] text-white shadow-xs", icon: "text-white/90" },
+  { pill: "bg-[#E11D48] text-white shadow-xs", icon: "text-white/90" },
+  { pill: "bg-[#0D9488] text-white shadow-xs", icon: "text-white/90" },
+  { pill: "bg-[#4F46E5] text-white shadow-xs", icon: "text-white/90" },
+  { pill: "bg-[#C026D3] text-white shadow-xs", icon: "text-white/90" },
 ];
 
 function formatDateTime(iso: string) {
