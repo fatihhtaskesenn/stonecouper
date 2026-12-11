@@ -1,5 +1,6 @@
-import { createClient } from "@/lib/supabase/server";
-import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { createClient as createSupabaseClient } from "@supabase/supabase-js";
+import { cacheLife } from "next/cache";
+import { getSupabaseEnv, isSupabaseConfigured } from "@/lib/supabase/config";
 import type {
   BlogPost,
   PageRecord,
@@ -8,6 +9,17 @@ import type {
   Service,
   SiteSettings,
 } from "@/types/database";
+
+function createPublicClient() {
+  if (!isSupabaseConfigured()) return null;
+  const { url, anonKey } = getSupabaseEnv();
+  return createSupabaseClient(url, anonKey, {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+    },
+  });
+}
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   id: "default",
@@ -169,137 +181,182 @@ export const DEFAULT_SERVICES: Service[] = [
 ];
 
 export async function getSiteSettings(): Promise<SiteSettings> {
-  if (!isSupabaseConfigured()) return DEFAULT_SITE_SETTINGS;
-  const supabase = await createClient();
+  "use cache";
+  cacheLife("minutes");
+  const supabase = createPublicClient();
   if (!supabase) return DEFAULT_SITE_SETTINGS;
 
-  const { data } = await supabase
-    .from("site_settings")
-    .select("*")
-    .limit(1)
-    .single<SiteSettings>();
+  try {
+    const { data } = await supabase
+      .from("site_settings")
+      .select("*")
+      .limit(1)
+      .single<SiteSettings>();
 
-  return data ?? DEFAULT_SITE_SETTINGS;
+    return data ?? DEFAULT_SITE_SETTINGS;
+  } catch {
+    return DEFAULT_SITE_SETTINGS;
+  }
 }
 
 export async function getPublishedServices(): Promise<Service[]> {
-  if (!isSupabaseConfigured()) return DEFAULT_SERVICES;
-  const supabase = await createClient();
+  "use cache";
+  cacheLife("minutes");
+  const supabase = createPublicClient();
   if (!supabase) return DEFAULT_SERVICES;
 
-  const { data } = await supabase
-    .from("services")
-    .select("*")
-    .eq("status", "published")
-    .order("sort_order", { ascending: true })
-    .returns<Service[]>();
+  try {
+    const { data } = await supabase
+      .from("services")
+      .select("*")
+      .eq("status", "published")
+      .order("sort_order", { ascending: true })
+      .returns<Service[]>();
 
-  return data && data.length > 0 ? data : DEFAULT_SERVICES;
+    return data && data.length > 0 ? data : DEFAULT_SERVICES;
+  } catch {
+    return DEFAULT_SERVICES;
+  }
 }
 
 export async function getPublishedProducts(): Promise<Product[]> {
-  if (!isSupabaseConfigured()) return [];
-  const supabase = await createClient();
+  "use cache";
+  cacheLife("minutes");
+  const supabase = createPublicClient();
   if (!supabase) return [];
 
-  const { data } = await supabase
-    .from("products")
-    .select("*")
-    .eq("status", "published")
-    .order("featured", { ascending: false })
-    .order("created_at", { ascending: false })
-    .returns<Product[]>();
+  try {
+    const { data } = await supabase
+      .from("products")
+      .select("*")
+      .eq("status", "published")
+      .order("featured", { ascending: false })
+      .order("created_at", { ascending: false })
+      .returns<Product[]>();
 
-  return data ?? [];
+    return data ?? [];
+  } catch {
+    return [];
+  }
 }
 
 export async function getProductBySlug(slug: string): Promise<Product | null> {
-  if (!isSupabaseConfigured()) return null;
-  const supabase = await createClient();
+  "use cache";
+  cacheLife("minutes");
+  const supabase = createPublicClient();
   if (!supabase) return null;
 
-  const { data } = await supabase
-    .from("products")
-    .select("*")
-    .eq("slug", slug)
-    .eq("status", "published")
-    .single<Product>();
+  try {
+    const { data } = await supabase
+      .from("products")
+      .select("*")
+      .eq("slug", slug)
+      .eq("status", "published")
+      .single<Product>();
 
-  return data ?? null;
+    return data ?? null;
+  } catch {
+    return null;
+  }
 }
 
 export async function getPublishedProjects(): Promise<Project[]> {
-  if (!isSupabaseConfigured()) return [];
-  const supabase = await createClient();
+  "use cache";
+  cacheLife("minutes");
+  const supabase = createPublicClient();
   if (!supabase) return [];
 
-  const { data } = await supabase
-    .from("projects")
-    .select("*")
-    .eq("status", "published")
-    .order("featured", { ascending: false })
-    .order("created_at", { ascending: false })
-    .returns<Project[]>();
+  try {
+    const { data } = await supabase
+      .from("projects")
+      .select("*")
+      .eq("status", "published")
+      .order("featured", { ascending: false })
+      .order("created_at", { ascending: false })
+      .returns<Project[]>();
 
-  return data ?? [];
+    return data ?? [];
+  } catch {
+    return [];
+  }
 }
 
 export async function getProjectBySlug(slug: string): Promise<Project | null> {
-  if (!isSupabaseConfigured()) return null;
-  const supabase = await createClient();
+  "use cache";
+  cacheLife("minutes");
+  const supabase = createPublicClient();
   if (!supabase) return null;
 
-  const { data } = await supabase
-    .from("projects")
-    .select("*")
-    .eq("slug", slug)
-    .eq("status", "published")
-    .single<Project>();
+  try {
+    const { data } = await supabase
+      .from("projects")
+      .select("*")
+      .eq("slug", slug)
+      .eq("status", "published")
+      .single<Project>();
 
-  return data ?? null;
+    return data ?? null;
+  } catch {
+    return null;
+  }
 }
 
 export async function getPublishedBlogPosts(): Promise<BlogPost[]> {
-  if (!isSupabaseConfigured()) return [];
-  const supabase = await createClient();
+  "use cache";
+  cacheLife("minutes");
+  const supabase = createPublicClient();
   if (!supabase) return [];
 
-  const { data } = await supabase
-    .from("blog_posts")
-    .select("*")
-    .eq("status", "published")
-    .order("published_at", { ascending: false })
-    .returns<BlogPost[]>();
+  try {
+    const { data } = await supabase
+      .from("blog_posts")
+      .select("*")
+      .eq("status", "published")
+      .order("published_at", { ascending: false })
+      .returns<BlogPost[]>();
 
-  return data ?? [];
+    return data ?? [];
+  } catch {
+    return [];
+  }
 }
 
 export async function getBlogPostBySlug(slug: string): Promise<BlogPost | null> {
-  if (!isSupabaseConfigured()) return null;
-  const supabase = await createClient();
+  "use cache";
+  cacheLife("minutes");
+  const supabase = createPublicClient();
   if (!supabase) return null;
 
-  const { data } = await supabase
-    .from("blog_posts")
-    .select("*")
-    .eq("slug", slug)
-    .eq("status", "published")
-    .single<BlogPost>();
+  try {
+    const { data } = await supabase
+      .from("blog_posts")
+      .select("*")
+      .eq("slug", slug)
+      .eq("status", "published")
+      .single<BlogPost>();
 
-  return data ?? null;
+    return data ?? null;
+  } catch {
+    return null;
+  }
 }
 
 export async function getPageBySlug(slug: string): Promise<PageRecord | null> {
-  if (!isSupabaseConfigured()) return null;
-  const supabase = await createClient();
+  "use cache";
+  cacheLife("minutes");
+  const supabase = createPublicClient();
   if (!supabase) return null;
 
-  const { data } = await supabase
-    .from("pages")
-    .select("*")
-    .eq("slug", slug)
-    .eq("status", "published")
-    .single<PageRecord>();
+  try {
+    const { data } = await supabase
+      .from("pages")
+      .select("*")
+      .eq("slug", slug)
+      .eq("status", "published")
+      .single<PageRecord>();
 
-  return data ?? null;
+    return data ?? null;
+  } catch {
+    return null;
+  }
 }
