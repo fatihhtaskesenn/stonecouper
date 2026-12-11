@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { NextResponse } from "next/server";
-import { createClient, getAdminUser } from "@/lib/supabase/server";
+import { getAdminDbClient, getAdminUser } from "@/lib/supabase/server";
 
 const ALLOWED_TYPES = new Set([
   "image/png",
@@ -42,7 +42,7 @@ export async function POST(req: Request) {
     );
   }
 
-  const supabase = await createClient();
+  const supabase = await getAdminDbClient();
   const rawExt = file.name.split(".").pop()?.toLowerCase() || "png";
   const ext = ALLOWED_EXTS.has(rawExt) ? rawExt : "png";
   const fileBase = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;

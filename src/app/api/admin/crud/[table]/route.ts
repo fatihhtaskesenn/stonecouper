@@ -1,6 +1,6 @@
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
-import { createClient, getAdminUser } from "@/lib/supabase/server";
+import { getAdminDbClient, getAdminUser } from "@/lib/supabase/server";
 import {
   localDelete,
   localInsert,
@@ -68,7 +68,7 @@ export async function GET(
     );
   }
 
-  const supabase = await createClient();
+  const supabase = await getAdminDbClient();
   if (!supabase) {
     return NextResponse.json(
       { data: localList(table) },
@@ -111,7 +111,7 @@ export async function POST(
     );
   }
 
-  const supabase = await createClient();
+  const supabase = await getAdminDbClient();
 
   const body = await req.json();
   const parsed = validatePayload(table, body, false);
@@ -175,7 +175,7 @@ export async function PATCH(
     );
   }
 
-  const supabase = await createClient();
+  const supabase = await getAdminDbClient();
 
   const body = (await req.json()) as Record<string, unknown>;
   const id = typeof body.id === "string" ? body.id.trim() : "";
@@ -254,7 +254,7 @@ export async function DELETE(
     );
   }
 
-  const supabase = await createClient();
+  const supabase = await getAdminDbClient();
 
   const { searchParams } = new URL(req.url);
   const id = searchParams.get("id")?.trim();

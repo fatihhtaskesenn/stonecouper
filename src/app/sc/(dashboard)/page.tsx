@@ -9,14 +9,14 @@ import {
   Phone,
   Tag,
 } from "lucide-react";
-import { createClient } from "@/lib/supabase/server";
+import { getAdminDbClient } from "@/lib/supabase/server";
 import { localList } from "@/lib/admin/local-store";
 import { formatDate } from "@/lib/utils/cn";
 import type { ContactMessage } from "@/types/database";
 
 export default async function AdminDashboardPage() {
   await connection();
-  const supabase = await createClient();
+  const supabase = await getAdminDbClient();
 
   let totalProducts = 0;
   let totalProjects = 0;

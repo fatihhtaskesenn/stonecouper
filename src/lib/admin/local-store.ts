@@ -11,7 +11,8 @@ type StoreTable =
   | "pages"
   | "contact_messages"
   | "site_settings"
-  | "system_credentials";
+  | "system_credentials"
+  | "admin_access_keys";
 
 type StoreRow = Record<string, unknown> & {
   id: string;
@@ -107,6 +108,7 @@ function createInitialStore(): StoreData {
     pages: [],
     contact_messages: [],
     system_credentials: [],
+    admin_access_keys: [],
     site_settings: [
       {
         id: "default-settings",
@@ -155,6 +157,8 @@ function readStore(): StoreData {
         contact_messages: parsed.contact_messages ?? base.contact_messages,
         system_credentials:
           parsed.system_credentials ?? base.system_credentials,
+        admin_access_keys:
+          parsed.admin_access_keys ?? base.admin_access_keys,
         site_settings:
           parsed.site_settings && parsed.site_settings.length > 0
             ? parsed.site_settings

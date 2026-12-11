@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { LOCAL_ADMIN_COOKIE } from "@/lib/admin/local-auth";
+import { SUBADMIN_COOKIE } from "@/lib/admin/subadmin-auth";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 
@@ -15,12 +16,14 @@ export async function POST() {
     { ok: true },
     { headers: { "Cache-Control": "no-store" } }
   );
-  res.cookies.set(LOCAL_ADMIN_COOKIE, "", {
+  const expiredOpts = {
     httpOnly: true,
-    sameSite: "lax",
+    sameSite: "lax" as const,
     secure: process.env.NODE_ENV === "production",
     path: "/",
     maxAge: 0,
-  });
+  };
+  res.cookies.set(LOCAL_ADMIN_COOKIE, "", expiredOpts);
+  res.cookies.set(SUBADMIN_COOKIE, "", expiredOpts);
   return res;
 }

@@ -3,6 +3,13 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getSupabaseEnv, isSupabaseConfigured } from "./config";
 import { LOCAL_ADMIN_COOKIE, LOCAL_ADMIN_TOKEN } from "@/lib/admin/local-auth";
 
+const SUBADMIN_COOKIE = "sc_manager_session";
+
+function hasSubAdminCookieShape(request: NextRequest): boolean {
+  const token = request.cookies.get(SUBADMIN_COOKIE)?.value;
+  return Boolean(token && token.includes(".") && token.length > 20);
+}
+
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
 
@@ -11,17 +18,23 @@ export async function updateSession(request: NextRequest) {
     request.nextUrl.pathname.startsWith("/sc/");
   const isLoginRoute = request.nextUrl.pathname === "/sc/login";
 
+  if (!isAdminRoute) {
+    return supabaseResponse;
+  }
+
+  const hasManagerCookie = hasSubAdminCookieShape(request);
+
   if (!isSupabaseConfigured()) {
     const hasLocalSession =
       request.cookies.get(LOCAL_ADMIN_COOKIE)?.value === LOCAL_ADMIN_TOKEN;
 
-    if (isAdminRoute && !isLoginRoute && !hasLocalSession) {
+    if (!isLoginRoute && !hasLocalSession && !hasManagerCookie) {
       const url = request.nextUrl.clone();
       url.pathname = "/sc/login";
       return NextResponse.redirect(url);
     }
 
-    if (isLoginRoute && hasLocalSession) {
+    if (isLoginRoute && (hasLocalSession || hasManagerCookie)) {
       const url = request.nextUrl.clone();
       url.pathname = "/sc";
       return NextResponse.redirect(url);
@@ -50,7 +63,7 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (isAdminRoute && !isLoginRoute && !user) {
+  if (!isLoginRoute && !user && !hasManagerCookie) {
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = "/sc/login";
     return NextResponse.redirect(redirectUrl);

@@ -7,7 +7,7 @@ import Link from "next/link";
 
 async function AdminGuard({ children }: { children: React.ReactNode }) {
   await connection();
-  const { user, profile, isAuthorized } = await getAdminUser();
+  const { user, profile, isAuthorized, isOwner } = await getAdminUser();
 
   if (!user) {
     redirect("/sc/login");
@@ -37,7 +37,10 @@ async function AdminGuard({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <AdminShell userEmail={profile?.email || user.email || "Admin"}>
+    <AdminShell
+      userEmail={profile?.email || user.email || "Admin"}
+      isOwner={isOwner}
+    >
       {children}
     </AdminShell>
   );

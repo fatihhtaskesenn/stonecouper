@@ -11,6 +11,7 @@ import {
   LayoutDashboard,
   LogOut,
   Mail,
+  UserCog,
 } from "lucide-react";
 import { toast } from "sonner";
 import { BrandLogo } from "@/components/layout/brand-logo";
@@ -18,7 +19,7 @@ import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { cn } from "@/lib/utils/cn";
 
-const ADMIN_NAV = [
+const BASE_ADMIN_NAV = [
   { href: "/sc", label: "Genel Bakış", mobileLabel: "Özet", icon: LayoutDashboard },
   { href: "/sc/messages", label: "Gelen Talepler", mobileLabel: "Talepler", icon: Mail },
   { href: "/sc/products", label: "Ürünler", mobileLabel: "Ürünler", icon: Box },
@@ -26,20 +27,33 @@ const ADMIN_NAV = [
   { href: "/sc/vault", label: "Sistem Şifreleri", mobileLabel: "Şifreler", icon: KeyRound },
 ];
 
+const OWNER_ONLY_NAV = {
+  href: "/sc/admins",
+  label: "Yöneticiler",
+  mobileLabel: "Yönetici",
+  icon: UserCog,
+};
+
 export function AdminShell({
+  isOwner = false,
   children,
 }: {
   userEmail?: string;
+  isOwner?: boolean;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const navItems = React.useMemo(
+    () => (isOwner ? [...BASE_ADMIN_NAV, OWNER_ONLY_NAV] : BASE_ADMIN_NAV),
+    [isOwner]
+  );
 
   const activeNav =
-    ADMIN_NAV.find((item) =>
+    navItems.find((item) =>
       item.href === "/sc"
         ? pathname === "/sc"
         : pathname.startsWith(item.href)
-    ) ?? ADMIN_NAV[0];
+    ) ?? navItems[0];
 
   const handleLogout = async () => {
     try {
@@ -90,7 +104,7 @@ export function AdminShell({
             Yönetim
           </p>
           <nav className="space-y-1.5">
-            {ADMIN_NAV.map((item) => {
+            {navItems.map((item) => {
               const Icon = item.icon;
               const active =
                 item.href === "/sc"
@@ -225,8 +239,13 @@ export function AdminShell({
         aria-label="Yönetim Menüsü"
         className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[#DEC17A]/18 bg-[#05192D]/95 backdrop-blur-md shadow-[0_-10px_30px_-10px_rgba(5,25,45,0.45)] pb-[env(safe-area-inset-bottom)]"
       >
-        <div className="mx-auto grid max-w-md grid-cols-5 px-1.5 py-1.5">
-          {ADMIN_NAV.map((item) => {
+        <div
+          className={cn(
+            "mx-auto grid max-w-md px-1 py-1.5",
+            navItems.length === 6 ? "grid-cols-6" : "grid-cols-5"
+          )}
+        >
+          {navItems.map((item) => {
             const Icon = item.icon;
             const active =
               item.href === "/sc"
