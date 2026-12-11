@@ -12,6 +12,8 @@ import {
   LayoutDashboard,
   LogOut,
   Mail,
+  Moon,
+  Sun,
   User,
   UserCog,
 } from "lucide-react";
@@ -37,6 +39,30 @@ const OWNER_ONLY_NAV = {
   icon: UserCog,
 };
 
+const THEME_STORAGE_KEY = "sc_admin_theme";
+const THEME_EVENT = "sc-admin-theme-change";
+
+function subscribeAdminTheme(callback: () => void) {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("storage", callback);
+  window.addEventListener(THEME_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(THEME_EVENT, callback);
+  };
+}
+
+function getAdminThemeSnapshot(): "light" | "dark" {
+  if (typeof window === "undefined") return "light";
+  return window.localStorage.getItem(THEME_STORAGE_KEY) === "dark"
+    ? "dark"
+    : "light";
+}
+
+function getAdminThemeServerSnapshot(): "light" | "dark" {
+  return "light";
+}
+
 export function AdminShell({
   actorName = "Fatih",
   isOwner = false,
@@ -48,6 +74,18 @@ export function AdminShell({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const theme = React.useSyncExternalStore(
+    subscribeAdminTheme,
+    getAdminThemeSnapshot,
+    getAdminThemeServerSnapshot
+  );
+  const darkMode = theme === "dark";
+
+  const toggleDarkMode = () => {
+    const next = darkMode ? "light" : "dark";
+    window.localStorage.setItem(THEME_STORAGE_KEY, next);
+    window.dispatchEvent(new Event(THEME_EVENT));
+  };
   const navItems = React.useMemo(
     () => (isOwner ? [...BASE_ADMIN_NAV, OWNER_ONLY_NAV] : BASE_ADMIN_NAV),
     [isOwner]
@@ -197,7 +235,10 @@ export function AdminShell({
   );
 
   return (
-    <div className="flex min-h-screen bg-[#F6F5F1] text-[#05192D]">
+    <div
+      data-admin-theme={theme}
+      className="admin-root flex min-h-screen bg-[#F6F5F1] text-[#05192D] transition-colors duration-200"
+    >
       {/* Desktop Executive Sidebar */}
       <aside className="hidden lg:block w-[272px] shrink-0 border-r border-[#DEC17A]/12 bg-gradient-to-b from-[#081F36] via-[#05192D] to-[#03101E] shadow-[10px_0_36px_-14px_rgba(5,25,45,0.42)]">
         <div className="sticky top-0 h-screen">{navContent}</div>
@@ -205,14 +246,18 @@ export function AdminShell({
 
       <div className="flex flex-1 flex-col min-w-0">
         {/* Clean Minimal Top Bar */}
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#05192D]/8 bg-[#F6F5F1]/85 px-4 sm:px-6 lg:px-10 backdrop-blur-xl">
+        <header className="admin-topbar sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#05192D]/8 bg-[#F6F5F1]/85 px-4 sm:px-6 lg:px-10 backdrop-blur-xl transition-colors duration-200">
           <div className="flex items-center gap-3">
             <Link
               href="/sc"
               aria-label="STONE COUPER"
               className="lg:hidden shrink-0"
             >
-              <BrandLogo variant="light-bg" size="sm" priority />
+              <BrandLogo
+                variant={darkMode ? "dark-bg" : "light-bg"}
+                size="sm"
+                priority
+              />
             </Link>
             <span
               aria-hidden="true"
@@ -224,6 +269,26 @@ export function AdminShell({
           </div>
 
           <div className="flex items-center gap-2">
+            {/* Eye-Friendly Dark Mode Toggle (Admin Panel Only) */}
+            <button
+              type="button"
+              onClick={toggleDarkMode}
+              title={darkMode ? "Açık Moda Geç" : "Koyu Moda Geç"}
+              aria-label={darkMode ? "Açık Moda Geç" : "Koyu Moda Geç"}
+              className={cn(
+                "inline-flex h-9 w-9 items-center justify-center rounded-[10px] border transition-colors shadow-xs cursor-pointer",
+                darkMode
+                  ? "border-[#DEC17A]/30 bg-[#152130] text-[#DEC17A] hover:bg-[#1C2B3E]"
+                  : "border-[#05192D]/12 bg-white text-[#05192D] hover:border-[#0284C7]/45 hover:text-[#0284C7]"
+              )}
+            >
+              {darkMode ? (
+                <Sun className="h-4 w-4" />
+              ) : (
+                <Moon className="h-4 w-4" />
+              )}
+            </button>
+
             {/* Active Logged-In Admin Name Badge (uniform style) */}
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#05192D]/15 bg-[#05192D] px-3 py-1 text-[11.5px] font-bold text-white shadow-2xs">
               <User className="h-3.5 w-3.5 text-[#38BDF8]" />

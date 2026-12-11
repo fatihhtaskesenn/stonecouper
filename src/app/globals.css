@@ -243,3 +243,144 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   ADMIN PANEL ONLY — Eye-Friendly Soft Slate Dark Mode (/sc)
+   Completely isolated from the public website.
+   ========================================================================== */
+.admin-root[data-admin-theme="dark"] {
+  background-color: #0b121b;
+  color: #e6edf5;
+  color-scheme: dark;
+}
+
+.admin-root[data-admin-theme="dark"] .admin-topbar {
+  background-color: rgba(11, 18, 27, 0.88);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Elevated surfaces & cards */
+.admin-root[data-admin-theme="dark"] main .bg-white,
+.admin-root[data-admin-theme="dark"] header .bg-white,
+.admin-root[data-admin-theme="dark"] main .bg-white\/70,
+.admin-root[data-admin-theme="dark"] main .bg-white\/85,
+.admin-root[data-admin-theme="dark"] main .bg-white\/90 {
+  background-color: #121c29;
+}
+
+/* Subtle alternating rows & secondary panels */
+.admin-root[data-admin-theme="dark"] main .bg-\[\#FAF9F6\],
+.admin-root[data-admin-theme="dark"] main .bg-\[\#F8F7F3\],
+.admin-root[data-admin-theme="dark"] main .bg-\[\#F6F5F0\],
+.admin-root[data-admin-theme="dark"] main .bg-\[\#F6F5F0\]\/90,
+.admin-root[data-admin-theme="dark"] main .bg-\[\#F6F5F1\],
+.admin-root[data-admin-theme="dark"] main .bg-\[\#F4F3EF\] {
+  background-color: #162232;
+}
+
+.admin-root[data-admin-theme="dark"] main .hover\:bg-\[\#FAF9F6\]:hover,
+.admin-root[data-admin-theme="dark"] main .hover\:bg-\[\#F8F7F3\]:hover,
+.admin-root[data-admin-theme="dark"] main .hover\:bg-sky-50\/35:hover,
+.admin-root[data-admin-theme="dark"] main .hover\:bg-sky-50\/45:hover,
+.admin-root[data-admin-theme="dark"] main .hover\:bg-neutral-100:hover {
+  background-color: #1b2a3d;
+}
+
+/* Soft readable typography */
+.admin-root[data-admin-theme="dark"] main .text-\[\#05192D\],
+.admin-root[data-admin-theme="dark"] header .text-\[\#05192D\] {
+  color: #e6edf5;
+}
+
+.admin-root[data-admin-theme="dark"] main .text-neutral-700,
+.admin-root[data-admin-theme="dark"] main .text-neutral-600 {
+  color: #a9b7c8;
+}
+
+.admin-root[data-admin-theme="dark"] main .text-neutral-500,
+.admin-root[data-admin-theme="dark"] main .text-neutral-400 {
+  color: #7d8fa6;
+}
+
+/* Subtle low-glare borders & dividers */
+.admin-root[data-admin-theme="dark"] main [class*="border-\[\#05192D\]"],
+.admin-root[data-admin-theme="dark"] header [class*="border-\[\#05192D\]"],
+.admin-root[data-admin-theme="dark"] main [class*="border-neutral-950"],
+.admin-root[data-admin-theme="dark"] main .border-neutral-200 {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.admin-root[data-admin-theme="dark"] main [class*="divide-\[\#05192D\]"] > :not([hidden]) ~ :not([hidden]),
+.admin-root[data-admin-theme="dark"] main [class*="divide-neutral-950"] > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Form inputs, textareas & selects inside admin dark mode */
+.admin-root[data-admin-theme="dark"] main input:not([type="checkbox"]):not([type="radio"]),
+.admin-root[data-admin-theme="dark"] main textarea,
+.admin-root[data-admin-theme="dark"] main select {
+  background-color: #0d1520;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #e6edf5;
+}
+
+.admin-root[data-admin-theme="dark"] main input::placeholder,
+.admin-root[data-admin-theme="dark"] main textarea::placeholder {
+  color: #64748b;
+}
+
+/* Soften light pastel badges inside dark mode so they never glare */
+.admin-root[data-admin-theme="dark"] main .bg-sky-50,
+.admin-root[data-admin-theme="dark"] main .bg-blue-50\/70,
+.admin-root[data-admin-theme="dark"] main .bg-blue-50\/80 {
+  background-color: rgba(2, 132, 199, 0.16);
+  border-color: rgba(56, 189, 248, 0.28);
+  color: #7dd3fc;
+}
+
+.admin-root[data-admin-theme="dark"] main .bg-emerald-50,
+.admin-root[data-admin-theme="dark"] main .bg-emerald-50\/70 {
+  background-color: rgba(16, 185, 129, 0.15);
+  border-color: rgba(52, 211, 153, 0.28);
+  color: #6ee7b7;
+}
+
+.admin-root[data-admin-theme="dark"] main .bg-amber-50,
+.admin-root[data-admin-theme="dark"] main .bg-amber-50\/70 {
+  background-color: rgba(245, 158, 11, 0.15);
+  border-color: rgba(251, 191, 36, 0.28);
+  color: #fcd34d;
+}
+
+.admin-root[data-admin-theme="dark"] main .bg-red-50\/70,
+.admin-root[data-admin-theme="dark"] main .bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.14);
+  border-color: rgba(248, 113, 113, 0.28);
+  color: #fca5a5;
+}
+
+.admin-root[data-admin-theme="dark"] main .bg-indigo-50 {
+  background-color: rgba(99, 102, 241, 0.16);
+  border-color: rgba(129, 140, 248, 0.28);
+  color: #a5b4fc;
+}
+
+.admin-root[data-admin-theme="dark"] main .bg-slate-100,
+.admin-root[data-admin-theme="dark"] main .bg-neutral-100 {
+  background-color: rgba(148, 163, 184, 0.14);
+  border-color: rgba(148, 163, 184, 0.24);
+  color: #cbd5e1;
+}
+
+.admin-root[data-admin-theme="dark"] main .bg-pink-50 {
+  background-color: rgba(236, 72, 153, 0.15);
+  border-color: rgba(244, 114, 182, 0.28);
+  color: #f9a8d4;
+}
+
+/* Primary action buttons stay crisp in dark mode */
+.admin-root[data-admin-theme="dark"] main .btn-sc-primary {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  color: #ffffff;
+  border-color: rgba(56, 189, 248, 0.35);
+}
